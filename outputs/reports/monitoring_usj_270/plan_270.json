@@ -1,0 +1,1698 @@
+{
+ "points": [
+  {
+   "name": "narrow_spaces_001_z1p5",
+   "category": "narrow_spaces",
+   "x": -274.029,
+   "y": -36.291,
+   "z_agl": 1.5,
+   "inside_evaluation_area": true,
+   "source": "geometry",
+   "note": "notch, width < 8 m, building height 45.1 m"
+  },
+  {
+   "name": "narrow_spaces_001_z22p5328",
+   "category": "narrow_spaces",
+   "x": -274.029,
+   "y": -36.291,
+   "z_agl": 22.533,
+   "inside_evaluation_area": true,
+   "source": "geometry",
+   "note": "notch, width < 8 m, building height 45.1 m"
+  },
+  {
+   "name": "narrow_spaces_001_z40p5591",
+   "category": "narrow_spaces",
+   "x": -274.029,
+   "y": -36.291,
+   "z_agl": 40.559,
+   "inside_evaluation_area": true,
+   "source": "geometry",
+   "note": "notch, width < 8 m, building height 45.1 m"
+  },
+  {
+   "name": "corners_001_z1p5",
+   "category": "corners",
+   "x": -304.286,
+   "y": 9.549,
+   "z_agl": 1.5,
+   "inside_evaluation_area": true,
+   "source": "geometry",
+   "note": "separation corner of a 45.1 m building"
+  },
+  {
+   "name": "wakes_001_z1p5",
+   "category": "wakes",
+   "x": -191.346,
+   "y": -29.724,
+   "z_agl": 1.5,
+   "inside_evaluation_area": true,
+   "source": "geometry",
+   "note": "1 H downstream of a 45.1 m building"
+  },
+  {
+   "name": "open_001_z1p5",
+   "category": "open",
+   "x": 1.5,
+   "y": -46.5,
+   "z_agl": 1.5,
+   "inside_evaluation_area": true,
+   "source": "geometry",
+   "note": "75 m from the nearest building"
+  },
+  {
+   "name": "narrow_spaces_002_z1p5",
+   "category": "narrow_spaces",
+   "x": -258.688,
+   "y": -52.507,
+   "z_agl": 1.5,
+   "inside_evaluation_area": true,
+   "source": "geometry",
+   "note": "notch, width < 8 m, building height 45.1 m"
+  },
+  {
+   "name": "narrow_spaces_002_z22p5328",
+   "category": "narrow_spaces",
+   "x": -258.688,
+   "y": -52.507,
+   "z_agl": 22.533,
+   "inside_evaluation_area": true,
+   "source": "geometry",
+   "note": "notch, width < 8 m, building height 45.1 m"
+  },
+  {
+   "name": "narrow_spaces_002_z40p5591",
+   "category": "narrow_spaces",
+   "x": -258.688,
+   "y": -52.507,
+   "z_agl": 40.559,
+   "inside_evaluation_area": true,
+   "source": "geometry",
+   "note": "notch, width < 8 m, building height 45.1 m"
+  },
+  {
+   "name": "corners_002_z1p5",
+   "category": "corners",
+   "x": 524.681,
+   "y": 319.099,
+   "z_agl": 1.5,
+   "inside_evaluation_area": false,
+   "source": "geometry",
+   "note": "separation corner of a 149.1 m building"
+  },
+  {
+   "name": "wakes_002_z1p5",
+   "category": "wakes",
+   "x": 345.1,
+   "y": -273.292,
+   "z_agl": 1.5,
+   "inside_evaluation_area": false,
+   "source": "geometry",
+   "note": "3 H downstream of a 23.5 m building"
+  },
+  {
+   "name": "open_002_z1p5",
+   "category": "open",
+   "x": -40.5,
+   "y": -49.5,
+   "z_agl": 1.5,
+   "inside_evaluation_area": true,
+   "source": "geometry",
+   "note": "62 m from the nearest building"
+  },
+  {
+   "name": "narrow_spaces_003_z1p5",
+   "category": "narrow_spaces",
+   "x": 485.393,
+   "y": 266.47,
+   "z_agl": 1.5,
+   "inside_evaluation_area": false,
+   "source": "geometry",
+   "note": "gap between buildings, width 4.0 m, lower building 116.7 m"
+  },
+  {
+   "name": "narrow_spaces_003_z58p3715",
+   "category": "narrow_spaces",
+   "x": 485.393,
+   "y": 266.47,
+   "z_agl": 58.371,
+   "inside_evaluation_area": false,
+   "source": "geometry",
+   "note": "gap between buildings, width 4.0 m, lower building 116.7 m"
+  },
+  {
+   "name": "narrow_spaces_003_z105p069",
+   "category": "narrow_spaces",
+   "x": 485.393,
+   "y": 266.47,
+   "z_agl": 105.069,
+   "inside_evaluation_area": false,
+   "source": "geometry",
+   "note": "gap between buildings, width 4.0 m, lower building 116.7 m"
+  },
+  {
+   "name": "corners_003_z1p5",
+   "category": "corners",
+   "x": -246.941,
+   "y": -81.989,
+   "z_agl": 1.5,
+   "inside_evaluation_area": true,
+   "source": "geometry",
+   "note": "separation corner of a 45.1 m building"
+  },
+  {
+   "name": "wakes_003_z1p5",
+   "category": "wakes",
+   "x": -101.215,
+   "y": -29.724,
+   "z_agl": 1.5,
+   "inside_evaluation_area": true,
+   "source": "geometry",
+   "note": "3 H downstream of a 45.1 m building"
+  },
+  {
+   "name": "narrow_spaces_004_z1p5",
+   "category": "narrow_spaces",
+   "x": -264.504,
+   "y": -60.765,
+   "z_agl": 1.5,
+   "inside_evaluation_area": true,
+   "source": "geometry",
+   "note": "notch, width < 8 m, building height 45.1 m"
+  },
+  {
+   "name": "narrow_spaces_004_z22p5328",
+   "category": "narrow_spaces",
+   "x": -264.504,
+   "y": -60.765,
+   "z_agl": 22.533,
+   "inside_evaluation_area": true,
+   "source": "geometry",
+   "note": "notch, width < 8 m, building height 45.1 m"
+  },
+  {
+   "name": "narrow_spaces_004_z40p5591",
+   "category": "narrow_spaces",
+   "x": -264.504,
+   "y": -60.765,
+   "z_agl": 40.559,
+   "inside_evaluation_area": true,
+   "source": "geometry",
+   "note": "notch, width < 8 m, building height 45.1 m"
+  },
+  {
+   "name": "corners_004_z1p5",
+   "category": "corners",
+   "x": 511.017,
+   "y": 223.247,
+   "z_agl": 1.5,
+   "inside_evaluation_area": false,
+   "source": "geometry",
+   "note": "separation corner of a 149.1 m building"
+  },
+  {
+   "name": "wakes_004_z1p5",
+   "category": "wakes",
+   "x": 390.553,
+   "y": -250.165,
+   "z_agl": 1.5,
+   "inside_evaluation_area": false,
+   "source": "geometry",
+   "note": "1 H downstream of a 19.5 m building"
+  },
+  {
+   "name": "narrow_spaces_005_z1p5",
+   "category": "narrow_spaces",
+   "x": 354.837,
+   "y": 305.158,
+   "z_agl": 1.5,
+   "inside_evaluation_area": false,
+   "source": "geometry",
+   "note": "notch, width < 8 m, building height 100.9 m"
+  },
+  {
+   "name": "narrow_spaces_005_z50p4697",
+   "category": "narrow_spaces",
+   "x": 354.837,
+   "y": 305.158,
+   "z_agl": 50.47,
+   "inside_evaluation_area": false,
+   "source": "geometry",
+   "note": "notch, width < 8 m, building height 100.9 m"
+  },
+  {
+   "name": "narrow_spaces_005_z90p8456",
+   "category": "narrow_spaces",
+   "x": 354.837,
+   "y": 305.158,
+   "z_agl": 90.846,
+   "inside_evaluation_area": false,
+   "source": "geometry",
+   "note": "notch, width < 8 m, building height 100.9 m"
+  },
+  {
+   "name": "corners_005_z1p5",
+   "category": "corners",
+   "x": 2.241,
+   "y": -244.924,
+   "z_agl": 1.5,
+   "inside_evaluation_area": true,
+   "source": "geometry",
+   "note": "separation corner of a 30.7 m building"
+  },
+  {
+   "name": "wakes_005_z1p5",
+   "category": "wakes",
+   "x": 429.647,
+   "y": -250.165,
+   "z_agl": 1.5,
+   "inside_evaluation_area": false,
+   "source": "geometry",
+   "note": "3 H downstream of a 19.5 m building"
+  },
+  {
+   "name": "narrow_spaces_006_z1p5",
+   "category": "narrow_spaces",
+   "x": -289.66,
+   "y": -45.491,
+   "z_agl": 1.5,
+   "inside_evaluation_area": true,
+   "source": "geometry",
+   "note": "notch, width < 8 m, building height 45.1 m"
+  },
+  {
+   "name": "narrow_spaces_006_z22p5328",
+   "category": "narrow_spaces",
+   "x": -289.66,
+   "y": -45.491,
+   "z_agl": 22.533,
+   "inside_evaluation_area": true,
+   "source": "geometry",
+   "note": "notch, width < 8 m, building height 45.1 m"
+  },
+  {
+   "name": "narrow_spaces_006_z40p5591",
+   "category": "narrow_spaces",
+   "x": -289.66,
+   "y": -45.491,
+   "z_agl": 40.559,
+   "inside_evaluation_area": true,
+   "source": "geometry",
+   "note": "notch, width < 8 m, building height 45.1 m"
+  },
+  {
+   "name": "corners_006_z1p5",
+   "category": "corners",
+   "x": 18.717,
+   "y": -310.491,
+   "z_agl": 1.5,
+   "inside_evaluation_area": true,
+   "source": "geometry",
+   "note": "separation corner of a 30.7 m building"
+  },
+  {
+   "name": "wakes_006_z1p5",
+   "category": "wakes",
+   "x": 138.315,
+   "y": -280.06,
+   "z_agl": 1.5,
+   "inside_evaluation_area": true,
+   "source": "geometry",
+   "note": "3 H downstream of a 30.7 m building"
+  },
+  {
+   "name": "narrow_spaces_007_z1p5",
+   "category": "narrow_spaces",
+   "x": 412.755,
+   "y": 339.728,
+   "z_agl": 1.5,
+   "inside_evaluation_area": false,
+   "source": "geometry",
+   "note": "notch, width < 8 m, building height 100.9 m"
+  },
+  {
+   "name": "narrow_spaces_007_z50p4697",
+   "category": "narrow_spaces",
+   "x": 412.755,
+   "y": 339.728,
+   "z_agl": 50.47,
+   "inside_evaluation_area": false,
+   "source": "geometry",
+   "note": "notch, width < 8 m, building height 100.9 m"
+  },
+  {
+   "name": "narrow_spaces_007_z90p8456",
+   "category": "narrow_spaces",
+   "x": 412.755,
+   "y": 339.728,
+   "z_agl": 90.846,
+   "inside_evaluation_area": false,
+   "source": "geometry",
+   "note": "notch, width < 8 m, building height 100.9 m"
+  },
+  {
+   "name": "corners_007_z1p5",
+   "category": "corners",
+   "x": 502.859,
+   "y": 216.168,
+   "z_agl": 1.5,
+   "inside_evaluation_area": false,
+   "source": "geometry",
+   "note": "separation corner of a 135.9 m building"
+  },
+  {
+   "name": "wakes_007_z1p5",
+   "category": "wakes",
+   "x": -163.147,
+   "y": 354.42,
+   "z_agl": 1.5,
+   "inside_evaluation_area": false,
+   "source": "geometry",
+   "note": "1 H downstream of a 19.2 m building"
+  },
+  {
+   "name": "narrow_spaces_008_z1p5",
+   "category": "narrow_spaces",
+   "x": -8.773,
+   "y": -258.428,
+   "z_agl": 1.5,
+   "inside_evaluation_area": true,
+   "source": "geometry",
+   "note": "notch, width < 8 m, building height 30.7 m"
+  },
+  {
+   "name": "narrow_spaces_008_z15p3374",
+   "category": "narrow_spaces",
+   "x": -8.773,
+   "y": -258.428,
+   "z_agl": 15.337,
+   "inside_evaluation_area": true,
+   "source": "geometry",
+   "note": "notch, width < 8 m, building height 30.7 m"
+  },
+  {
+   "name": "narrow_spaces_008_z27p6072",
+   "category": "narrow_spaces",
+   "x": -8.773,
+   "y": -258.428,
+   "z_agl": 27.607,
+   "inside_evaluation_area": true,
+   "source": "geometry",
+   "note": "notch, width < 8 m, building height 30.7 m"
+  },
+  {
+   "name": "corners_008_z1p5",
+   "category": "corners",
+   "x": 270.158,
+   "y": -263.906,
+   "z_agl": 1.5,
+   "inside_evaluation_area": true,
+   "source": "geometry",
+   "note": "separation corner of a 23.5 m building"
+  },
+  {
+   "name": "wakes_008_z1p5",
+   "category": "wakes",
+   "x": -124.736,
+   "y": 354.42,
+   "z_agl": 1.5,
+   "inside_evaluation_area": false,
+   "source": "geometry",
+   "note": "3 H downstream of a 19.2 m building"
+  },
+  {
+   "name": "narrow_spaces_009_z1p5",
+   "category": "narrow_spaces",
+   "x": 478.046,
+   "y": 382.033,
+   "z_agl": 1.5,
+   "inside_evaluation_area": false,
+   "source": "geometry",
+   "note": "notch, width < 8 m, building height 100.9 m"
+  },
+  {
+   "name": "narrow_spaces_009_z50p4697",
+   "category": "narrow_spaces",
+   "x": 478.046,
+   "y": 382.033,
+   "z_agl": 50.47,
+   "inside_evaluation_area": false,
+   "source": "geometry",
+   "note": "notch, width < 8 m, building height 100.9 m"
+  },
+  {
+   "name": "narrow_spaces_009_z90p8456",
+   "category": "narrow_spaces",
+   "x": 478.046,
+   "y": 382.033,
+   "z_agl": 90.846,
+   "inside_evaluation_area": false,
+   "source": "geometry",
+   "note": "notch, width < 8 m, building height 100.9 m"
+  },
+  {
+   "name": "corners_009_z1p5",
+   "category": "corners",
+   "x": 484.758,
+   "y": 313.494,
+   "z_agl": 1.5,
+   "inside_evaluation_area": false,
+   "source": "geometry",
+   "note": "separation corner of a 116.7 m building"
+  },
+  {
+   "name": "wakes_009_z1p5",
+   "category": "wakes",
+   "x": 297.642,
+   "y": 121.905,
+   "z_agl": 1.5,
+   "inside_evaluation_area": true,
+   "source": "geometry",
+   "note": "1 H downstream of a 19.1 m building"
+  },
+  {
+   "name": "narrow_spaces_010_z1p5",
+   "category": "narrow_spaces",
+   "x": 23.651,
+   "y": -263.815,
+   "z_agl": 1.5,
+   "inside_evaluation_area": true,
+   "source": "geometry",
+   "note": "notch, width < 8 m, building height 30.7 m"
+  },
+  {
+   "name": "narrow_spaces_010_z15p3374",
+   "category": "narrow_spaces",
+   "x": 23.651,
+   "y": -263.815,
+   "z_agl": 15.337,
+   "inside_evaluation_area": true,
+   "source": "geometry",
+   "note": "notch, width < 8 m, building height 30.7 m"
+  },
+  {
+   "name": "narrow_spaces_010_z27p6072",
+   "category": "narrow_spaces",
+   "x": 23.651,
+   "y": -263.815,
+   "z_agl": 27.607,
+   "inside_evaluation_area": true,
+   "source": "geometry",
+   "note": "notch, width < 8 m, building height 30.7 m"
+  },
+  {
+   "name": "corners_010_z1p5",
+   "category": "corners",
+   "x": 454.237,
+   "y": 225.266,
+   "z_agl": 1.5,
+   "inside_evaluation_area": false,
+   "source": "geometry",
+   "note": "separation corner of a 116.7 m building"
+  },
+  {
+   "name": "wakes_010_z1p5",
+   "category": "wakes",
+   "x": 136.001,
+   "y": 289.538,
+   "z_agl": 1.5,
+   "inside_evaluation_area": true,
+   "source": "geometry",
+   "note": "1 H downstream of a 15.2 m building"
+  },
+  {
+   "name": "narrow_spaces_011_z1p5",
+   "category": "narrow_spaces",
+   "x": 533.094,
+   "y": 358.606,
+   "z_agl": 1.5,
+   "inside_evaluation_area": false,
+   "source": "geometry",
+   "note": "notch, width < 8 m, building height 100.9 m"
+  },
+  {
+   "name": "narrow_spaces_011_z50p4697",
+   "category": "narrow_spaces",
+   "x": 533.094,
+   "y": 358.606,
+   "z_agl": 50.47,
+   "inside_evaluation_area": false,
+   "source": "geometry",
+   "note": "notch, width < 8 m, building height 100.9 m"
+  },
+  {
+   "name": "narrow_spaces_011_z90p8456",
+   "category": "narrow_spaces",
+   "x": 533.094,
+   "y": 358.606,
+   "z_agl": 90.846,
+   "inside_evaluation_area": false,
+   "source": "geometry",
+   "note": "notch, width < 8 m, building height 100.9 m"
+  },
+  {
+   "name": "corners_011_z1p5",
+   "category": "corners",
+   "x": 346.299,
+   "y": -194.827,
+   "z_agl": 1.5,
+   "inside_evaluation_area": true,
+   "source": "geometry",
+   "note": "separation corner of a 19.5 m building"
+  },
+  {
+   "name": "wakes_011_z1p5",
+   "category": "wakes",
+   "x": 166.464,
+   "y": 289.538,
+   "z_agl": 1.5,
+   "inside_evaluation_area": true,
+   "source": "geometry",
+   "note": "3 H downstream of a 15.2 m building"
+  },
+  {
+   "name": "narrow_spaces_012_z1p5",
+   "category": "narrow_spaces",
+   "x": 277.232,
+   "y": -119.901,
+   "z_agl": 1.5,
+   "inside_evaluation_area": true,
+   "source": "geometry",
+   "note": "notch, width < 8 m, building height 15.6 m"
+  },
+  {
+   "name": "narrow_spaces_012_z7p8125",
+   "category": "narrow_spaces",
+   "x": 277.232,
+   "y": -119.901,
+   "z_agl": 7.812,
+   "inside_evaluation_area": true,
+   "source": "geometry",
+   "note": "notch, width < 8 m, building height 15.6 m"
+  },
+  {
+   "name": "narrow_spaces_012_z14p0625",
+   "category": "narrow_spaces",
+   "x": 277.232,
+   "y": -119.901,
+   "z_agl": 14.062,
+   "inside_evaluation_area": true,
+   "source": "geometry",
+   "note": "notch, width < 8 m, building height 15.6 m"
+  },
+  {
+   "name": "corners_012_z1p5",
+   "category": "corners",
+   "x": 514.342,
+   "y": 416.961,
+   "z_agl": 1.5,
+   "inside_evaluation_area": false,
+   "source": "geometry",
+   "note": "separation corner of a 100.9 m building"
+  },
+  {
+   "name": "wakes_012_z1p5",
+   "category": "wakes",
+   "x": 321.577,
+   "y": -112.261,
+   "z_agl": 1.5,
+   "inside_evaluation_area": false,
+   "source": "geometry",
+   "note": "1 H downstream of a 15.6 m building"
+  },
+  {
+   "name": "narrow_spaces_013_z1p5",
+   "category": "narrow_spaces",
+   "x": 478.577,
+   "y": 334.576,
+   "z_agl": 1.5,
+   "inside_evaluation_area": false,
+   "source": "geometry",
+   "note": "notch, width < 8 m, building height 100.9 m"
+  },
+  {
+   "name": "narrow_spaces_013_z50p4697",
+   "category": "narrow_spaces",
+   "x": 478.577,
+   "y": 334.576,
+   "z_agl": 50.47,
+   "inside_evaluation_area": false,
+   "source": "geometry",
+   "note": "notch, width < 8 m, building height 100.9 m"
+  },
+  {
+   "name": "narrow_spaces_013_z90p8456",
+   "category": "narrow_spaces",
+   "x": 478.577,
+   "y": 334.576,
+   "z_agl": 90.846,
+   "inside_evaluation_area": false,
+   "source": "geometry",
+   "note": "notch, width < 8 m, building height 100.9 m"
+  },
+  {
+   "name": "corners_013_z1p5",
+   "category": "corners",
+   "x": 282.796,
+   "y": -306.521,
+   "z_agl": 1.5,
+   "inside_evaluation_area": true,
+   "source": "geometry",
+   "note": "separation corner of a 19.5 m building"
+  },
+  {
+   "name": "wakes_013_z1p5",
+   "category": "wakes",
+   "x": 352.827,
+   "y": -112.261,
+   "z_agl": 1.5,
+   "inside_evaluation_area": false,
+   "source": "geometry",
+   "note": "3 H downstream of a 15.6 m building"
+  },
+  {
+   "name": "narrow_spaces_014_z1p5",
+   "category": "narrow_spaces",
+   "x": 248.58,
+   "y": -148.826,
+   "z_agl": 1.5,
+   "inside_evaluation_area": true,
+   "source": "geometry",
+   "note": "notch, width < 8 m, building height 15.6 m"
+  },
+  {
+   "name": "narrow_spaces_014_z7p8125",
+   "category": "narrow_spaces",
+   "x": 248.58,
+   "y": -148.826,
+   "z_agl": 7.812,
+   "inside_evaluation_area": true,
+   "source": "geometry",
+   "note": "notch, width < 8 m, building height 15.6 m"
+  },
+  {
+   "name": "narrow_spaces_014_z14p0625",
+   "category": "narrow_spaces",
+   "x": 248.58,
+   "y": -148.826,
+   "z_agl": 14.062,
+   "inside_evaluation_area": true,
+   "source": "geometry",
+   "note": "notch, width < 8 m, building height 15.6 m"
+  },
+  {
+   "name": "corners_014_z1p5",
+   "category": "corners",
+   "x": 370.083,
+   "y": 283.821,
+   "z_agl": 1.5,
+   "inside_evaluation_area": false,
+   "source": "geometry",
+   "note": "separation corner of a 100.9 m building"
+  },
+  {
+   "name": "narrow_spaces_015_z1p5",
+   "category": "narrow_spaces",
+   "x": 531.936,
+   "y": 411.693,
+   "z_agl": 1.5,
+   "inside_evaluation_area": false,
+   "source": "geometry",
+   "note": "gap between buildings, width 6.6 m, lower building 73.7 m"
+  },
+  {
+   "name": "narrow_spaces_015_z36p8646",
+   "category": "narrow_spaces",
+   "x": 531.936,
+   "y": 411.693,
+   "z_agl": 36.865,
+   "inside_evaluation_area": false,
+   "source": "geometry",
+   "note": "gap between buildings, width 6.6 m, lower building 73.7 m"
+  },
+  {
+   "name": "narrow_spaces_015_z66p3564",
+   "category": "narrow_spaces",
+   "x": 531.936,
+   "y": 411.693,
+   "z_agl": 66.356,
+   "inside_evaluation_area": false,
+   "source": "geometry",
+   "note": "gap between buildings, width 6.6 m, lower building 73.7 m"
+  },
+  {
+   "name": "corners_015_z1p5",
+   "category": "corners",
+   "x": -220.375,
+   "y": 417.758,
+   "z_agl": 1.5,
+   "inside_evaluation_area": true,
+   "source": "geometry",
+   "note": "separation corner of a 19.2 m building"
+  },
+  {
+   "name": "narrow_spaces_016_z1p5",
+   "category": "narrow_spaces",
+   "x": 113.847,
+   "y": 106.589,
+   "z_agl": 1.5,
+   "inside_evaluation_area": true,
+   "source": "geometry",
+   "note": "notch, width < 8 m, building height 14.8 m"
+  },
+  {
+   "name": "narrow_spaces_016_z7p3948",
+   "category": "narrow_spaces",
+   "x": 113.847,
+   "y": 106.589,
+   "z_agl": 7.395,
+   "inside_evaluation_area": true,
+   "source": "geometry",
+   "note": "notch, width < 8 m, building height 14.8 m"
+  },
+  {
+   "name": "narrow_spaces_016_z13p3106",
+   "category": "narrow_spaces",
+   "x": 113.847,
+   "y": 106.589,
+   "z_agl": 13.311,
+   "inside_evaluation_area": true,
+   "source": "geometry",
+   "note": "notch, width < 8 m, building height 14.8 m"
+  },
+  {
+   "name": "corners_016_z1p5",
+   "category": "corners",
+   "x": 638.223,
+   "y": 240.765,
+   "z_agl": 1.5,
+   "inside_evaluation_area": false,
+   "source": "geometry",
+   "note": "separation corner of a 91.6 m building"
+  },
+  {
+   "name": "narrow_spaces_017_z1p5",
+   "category": "narrow_spaces",
+   "x": 555.447,
+   "y": 426.02,
+   "z_agl": 1.5,
+   "inside_evaluation_area": false,
+   "source": "geometry",
+   "note": "notch, width < 8 m, building height 73.7 m"
+  },
+  {
+   "name": "narrow_spaces_017_z36p8646",
+   "category": "narrow_spaces",
+   "x": 555.447,
+   "y": 426.02,
+   "z_agl": 36.865,
+   "inside_evaluation_area": false,
+   "source": "geometry",
+   "note": "notch, width < 8 m, building height 73.7 m"
+  },
+  {
+   "name": "narrow_spaces_017_z66p3564",
+   "category": "narrow_spaces",
+   "x": 555.447,
+   "y": 426.02,
+   "z_agl": 66.356,
+   "inside_evaluation_area": false,
+   "source": "geometry",
+   "note": "notch, width < 8 m, building height 73.7 m"
+  },
+  {
+   "name": "corners_017_z1p5",
+   "category": "corners",
+   "x": -245.622,
+   "y": 290.807,
+   "z_agl": 1.5,
+   "inside_evaluation_area": true,
+   "source": "geometry",
+   "note": "separation corner of a 19.2 m building"
+  },
+  {
+   "name": "narrow_spaces_018_z1p5",
+   "category": "narrow_spaces",
+   "x": 95.376,
+   "y": -139.361,
+   "z_agl": 1.5,
+   "inside_evaluation_area": true,
+   "source": "geometry",
+   "note": "notch, width < 8 m, building height 14.6 m"
+  },
+  {
+   "name": "narrow_spaces_018_z7p2992",
+   "category": "narrow_spaces",
+   "x": 95.376,
+   "y": -139.361,
+   "z_agl": 7.299,
+   "inside_evaluation_area": true,
+   "source": "geometry",
+   "note": "notch, width < 8 m, building height 14.6 m"
+  },
+  {
+   "name": "narrow_spaces_018_z13p1386",
+   "category": "narrow_spaces",
+   "x": 95.376,
+   "y": -139.361,
+   "z_agl": 13.139,
+   "inside_evaluation_area": true,
+   "source": "geometry",
+   "note": "notch, width < 8 m, building height 14.6 m"
+  },
+  {
+   "name": "corners_018_z1p5",
+   "category": "corners",
+   "x": 585.081,
+   "y": 137.685,
+   "z_agl": 1.5,
+   "inside_evaluation_area": false,
+   "source": "geometry",
+   "note": "separation corner of a 91.6 m building"
+  },
+  {
+   "name": "narrow_spaces_019_z1p5",
+   "category": "narrow_spaces",
+   "x": 562.245,
+   "y": 436.046,
+   "z_agl": 1.5,
+   "inside_evaluation_area": false,
+   "source": "geometry",
+   "note": "notch, width < 8 m, building height 73.7 m"
+  },
+  {
+   "name": "narrow_spaces_019_z36p8646",
+   "category": "narrow_spaces",
+   "x": 562.245,
+   "y": 436.046,
+   "z_agl": 36.865,
+   "inside_evaluation_area": false,
+   "source": "geometry",
+   "note": "notch, width < 8 m, building height 73.7 m"
+  },
+  {
+   "name": "narrow_spaces_019_z66p3564",
+   "category": "narrow_spaces",
+   "x": 562.245,
+   "y": 436.046,
+   "z_agl": 66.356,
+   "inside_evaluation_area": false,
+   "source": "geometry",
+   "note": "notch, width < 8 m, building height 73.7 m"
+  },
+  {
+   "name": "corners_019_z1p5",
+   "category": "corners",
+   "x": 234.037,
+   "y": 179.2,
+   "z_agl": 1.5,
+   "inside_evaluation_area": true,
+   "source": "geometry",
+   "note": "separation corner of a 19.1 m building"
+  },
+  {
+   "name": "narrow_spaces_020_z1p5",
+   "category": "narrow_spaces",
+   "x": 105.679,
+   "y": -141.206,
+   "z_agl": 1.5,
+   "inside_evaluation_area": true,
+   "source": "geometry",
+   "note": "notch, width < 8 m, building height 14.6 m"
+  },
+  {
+   "name": "narrow_spaces_020_z7p2992",
+   "category": "narrow_spaces",
+   "x": 105.679,
+   "y": -141.206,
+   "z_agl": 7.299,
+   "inside_evaluation_area": true,
+   "source": "geometry",
+   "note": "notch, width < 8 m, building height 14.6 m"
+  },
+  {
+   "name": "narrow_spaces_020_z13p1386",
+   "category": "narrow_spaces",
+   "x": 105.679,
+   "y": -141.206,
+   "z_agl": 13.139,
+   "inside_evaluation_area": true,
+   "source": "geometry",
+   "note": "notch, width < 8 m, building height 14.6 m"
+  },
+  {
+   "name": "corners_020_z1p5",
+   "category": "corners",
+   "x": 622.822,
+   "y": 432.204,
+   "z_agl": 1.5,
+   "inside_evaluation_area": false,
+   "source": "geometry",
+   "note": "separation corner of a 74.3 m building"
+  },
+  {
+   "name": "narrow_spaces_021_z1p5",
+   "category": "narrow_spaces",
+   "x": 547.851,
+   "y": 408.466,
+   "z_agl": 1.5,
+   "inside_evaluation_area": false,
+   "source": "geometry",
+   "note": "notch, width < 8 m, building height 73.7 m"
+  },
+  {
+   "name": "narrow_spaces_021_z36p8646",
+   "category": "narrow_spaces",
+   "x": 547.851,
+   "y": 408.466,
+   "z_agl": 36.865,
+   "inside_evaluation_area": false,
+   "source": "geometry",
+   "note": "notch, width < 8 m, building height 73.7 m"
+  },
+  {
+   "name": "narrow_spaces_021_z66p3564",
+   "category": "narrow_spaces",
+   "x": 547.851,
+   "y": 408.466,
+   "z_agl": 66.356,
+   "inside_evaluation_area": false,
+   "source": "geometry",
+   "note": "notch, width < 8 m, building height 73.7 m"
+  },
+  {
+   "name": "corners_021_z1p5",
+   "category": "corners",
+   "x": 611.181,
+   "y": 343.02,
+   "z_agl": 1.5,
+   "inside_evaluation_area": false,
+   "source": "geometry",
+   "note": "separation corner of a 74.3 m building"
+  },
+  {
+   "name": "narrow_spaces_022_z1p5",
+   "category": "narrow_spaces",
+   "x": 104.126,
+   "y": -180.029,
+   "z_agl": 1.5,
+   "inside_evaluation_area": true,
+   "source": "geometry",
+   "note": "notch, width < 8 m, building height 14.6 m"
+  },
+  {
+   "name": "narrow_spaces_022_z7p2992",
+   "category": "narrow_spaces",
+   "x": 104.126,
+   "y": -180.029,
+   "z_agl": 7.299,
+   "inside_evaluation_area": true,
+   "source": "geometry",
+   "note": "notch, width < 8 m, building height 14.6 m"
+  },
+  {
+   "name": "narrow_spaces_022_z13p1386",
+   "category": "narrow_spaces",
+   "x": 104.126,
+   "y": -180.029,
+   "z_agl": 13.139,
+   "inside_evaluation_area": true,
+   "source": "geometry",
+   "note": "notch, width < 8 m, building height 14.6 m"
+  },
+  {
+   "name": "corners_022_z1p5",
+   "category": "corners",
+   "x": 577.817,
+   "y": 458.751,
+   "z_agl": 1.5,
+   "inside_evaluation_area": false,
+   "source": "geometry",
+   "note": "separation corner of a 73.7 m building"
+  },
+  {
+   "name": "narrow_spaces_023_z1p5",
+   "category": "narrow_spaces",
+   "x": 547.343,
+   "y": 323.897,
+   "z_agl": 1.5,
+   "inside_evaluation_area": false,
+   "source": "geometry",
+   "note": "gap between buildings, width 4.3 m, lower building 63.1 m"
+  },
+  {
+   "name": "narrow_spaces_023_z31p5468",
+   "category": "narrow_spaces",
+   "x": 547.343,
+   "y": 323.897,
+   "z_agl": 31.547,
+   "inside_evaluation_area": false,
+   "source": "geometry",
+   "note": "gap between buildings, width 4.3 m, lower building 63.1 m"
+  },
+  {
+   "name": "narrow_spaces_023_z56p7843",
+   "category": "narrow_spaces",
+   "x": 547.343,
+   "y": 323.897,
+   "z_agl": 56.784,
+   "inside_evaluation_area": false,
+   "source": "geometry",
+   "note": "gap between buildings, width 4.3 m, lower building 63.1 m"
+  },
+  {
+   "name": "corners_023_z1p5",
+   "category": "corners",
+   "x": 307.946,
+   "y": 38.409,
+   "z_agl": 1.5,
+   "inside_evaluation_area": true,
+   "source": "geometry",
+   "note": "separation corner of a 15.7 m building"
+  },
+  {
+   "name": "narrow_spaces_024_z1p5",
+   "category": "narrow_spaces",
+   "x": 89.837,
+   "y": -96.328,
+   "z_agl": 1.5,
+   "inside_evaluation_area": true,
+   "source": "geometry",
+   "note": "notch, width < 8 m, building height 14.1 m"
+  },
+  {
+   "name": "narrow_spaces_024_z7p06425",
+   "category": "narrow_spaces",
+   "x": 89.837,
+   "y": -96.328,
+   "z_agl": 7.064,
+   "inside_evaluation_area": true,
+   "source": "geometry",
+   "note": "notch, width < 8 m, building height 14.1 m"
+  },
+  {
+   "name": "narrow_spaces_024_z12p7157",
+   "category": "narrow_spaces",
+   "x": 89.837,
+   "y": -96.328,
+   "z_agl": 12.716,
+   "inside_evaluation_area": true,
+   "source": "geometry",
+   "note": "notch, width < 8 m, building height 14.1 m"
+  },
+  {
+   "name": "corners_024_z1p5",
+   "category": "corners",
+   "x": 246.097,
+   "y": -65.786,
+   "z_agl": 1.5,
+   "inside_evaluation_area": true,
+   "source": "geometry",
+   "note": "separation corner of a 15.6 m building"
+  },
+  {
+   "name": "narrow_spaces_025_z1p5",
+   "category": "narrow_spaces",
+   "x": 591.864,
+   "y": 352.677,
+   "z_agl": 1.5,
+   "inside_evaluation_area": false,
+   "source": "geometry",
+   "note": "gap between buildings, width 4.7 m, lower building 63.1 m"
+  },
+  {
+   "name": "narrow_spaces_025_z31p5468",
+   "category": "narrow_spaces",
+   "x": 591.864,
+   "y": 352.677,
+   "z_agl": 31.547,
+   "inside_evaluation_area": false,
+   "source": "geometry",
+   "note": "gap between buildings, width 4.7 m, lower building 63.1 m"
+  },
+  {
+   "name": "narrow_spaces_025_z56p7843",
+   "category": "narrow_spaces",
+   "x": 591.864,
+   "y": 352.677,
+   "z_agl": 56.784,
+   "inside_evaluation_area": false,
+   "source": "geometry",
+   "note": "gap between buildings, width 4.7 m, lower building 63.1 m"
+  },
+  {
+   "name": "corners_025_z1p5",
+   "category": "corners",
+   "x": 89.464,
+   "y": -384.05,
+   "z_agl": 1.5,
+   "inside_evaluation_area": false,
+   "source": "geometry",
+   "note": "separation corner of a 71.8 m building"
+  },
+  {
+   "name": "narrow_spaces_026_z1p5",
+   "category": "narrow_spaces",
+   "x": -9.22,
+   "y": 141.53,
+   "z_agl": 1.5,
+   "inside_evaluation_area": true,
+   "source": "geometry",
+   "note": "notch, width < 8 m, building height 13.7 m"
+  },
+  {
+   "name": "narrow_spaces_026_z6p8342",
+   "category": "narrow_spaces",
+   "x": -9.22,
+   "y": 141.53,
+   "z_agl": 6.834,
+   "inside_evaluation_area": true,
+   "source": "geometry",
+   "note": "notch, width < 8 m, building height 13.7 m"
+  },
+  {
+   "name": "narrow_spaces_026_z12p3016",
+   "category": "narrow_spaces",
+   "x": -9.22,
+   "y": 141.53,
+   "z_agl": 12.302,
+   "inside_evaluation_area": true,
+   "source": "geometry",
+   "note": "notch, width < 8 m, building height 13.7 m"
+  },
+  {
+   "name": "corners_026_z1p5",
+   "category": "corners",
+   "x": 218.561,
+   "y": -167.134,
+   "z_agl": 1.5,
+   "inside_evaluation_area": true,
+   "source": "geometry",
+   "note": "separation corner of a 15.6 m building"
+  },
+  {
+   "name": "narrow_spaces_027_z1p5",
+   "category": "narrow_spaces",
+   "x": 579.52,
+   "y": 362.551,
+   "z_agl": 1.5,
+   "inside_evaluation_area": false,
+   "source": "geometry",
+   "note": "gap between buildings, width 5.4 m, lower building 52.8 m"
+  },
+  {
+   "name": "narrow_spaces_027_z26p4058",
+   "category": "narrow_spaces",
+   "x": 579.52,
+   "y": 362.551,
+   "z_agl": 26.406,
+   "inside_evaluation_area": false,
+   "source": "geometry",
+   "note": "gap between buildings, width 5.4 m, lower building 52.8 m"
+  },
+  {
+   "name": "narrow_spaces_027_z47p5304",
+   "category": "narrow_spaces",
+   "x": 579.52,
+   "y": 362.551,
+   "z_agl": 47.53,
+   "inside_evaluation_area": false,
+   "source": "geometry",
+   "note": "gap between buildings, width 5.4 m, lower building 52.8 m"
+  },
+  {
+   "name": "corners_027_z1p5",
+   "category": "corners",
+   "x": -33.331,
+   "y": -508.777,
+   "z_agl": 1.5,
+   "inside_evaluation_area": false,
+   "source": "geometry",
+   "note": "separation corner of a 71.8 m building"
+  },
+  {
+   "name": "narrow_spaces_028_z1p5",
+   "category": "narrow_spaces",
+   "x": -11.864,
+   "y": 218.134,
+   "z_agl": 1.5,
+   "inside_evaluation_area": true,
+   "source": "geometry",
+   "note": "notch, width < 8 m, building height 13.7 m"
+  },
+  {
+   "name": "narrow_spaces_028_z6p8342",
+   "category": "narrow_spaces",
+   "x": -11.864,
+   "y": 218.134,
+   "z_agl": 6.834,
+   "inside_evaluation_area": true,
+   "source": "geometry",
+   "note": "notch, width < 8 m, building height 13.7 m"
+  },
+  {
+   "name": "narrow_spaces_028_z12p3016",
+   "category": "narrow_spaces",
+   "x": -11.864,
+   "y": 218.134,
+   "z_agl": 12.302,
+   "inside_evaluation_area": true,
+   "source": "geometry",
+   "note": "notch, width < 8 m, building height 13.7 m"
+  },
+  {
+   "name": "corners_028_z1p5",
+   "category": "corners",
+   "x": 533.133,
+   "y": 139.047,
+   "z_agl": 1.5,
+   "inside_evaluation_area": false,
+   "source": "geometry",
+   "note": "separation corner of a 66.2 m building"
+  },
+  {
+   "name": "narrow_spaces_029_z1p5",
+   "category": "narrow_spaces",
+   "x": 564.575,
+   "y": 398.372,
+   "z_agl": 1.5,
+   "inside_evaluation_area": false,
+   "source": "geometry",
+   "note": "gap between buildings, width 1.0 m, lower building 52.8 m"
+  },
+  {
+   "name": "narrow_spaces_029_z26p4058",
+   "category": "narrow_spaces",
+   "x": 564.575,
+   "y": 398.372,
+   "z_agl": 26.406,
+   "inside_evaluation_area": false,
+   "source": "geometry",
+   "note": "gap between buildings, width 1.0 m, lower building 52.8 m"
+  },
+  {
+   "name": "narrow_spaces_029_z47p5304",
+   "category": "narrow_spaces",
+   "x": 564.575,
+   "y": 398.372,
+   "z_agl": 47.53,
+   "inside_evaluation_area": false,
+   "source": "geometry",
+   "note": "gap between buildings, width 1.0 m, lower building 52.8 m"
+  },
+  {
+   "name": "corners_029_z1p5",
+   "category": "corners",
+   "x": 489.74,
+   "y": 20.42,
+   "z_agl": 1.5,
+   "inside_evaluation_area": false,
+   "source": "geometry",
+   "note": "separation corner of a 66.2 m building"
+  },
+  {
+   "name": "narrow_spaces_030_z1p5",
+   "category": "narrow_spaces",
+   "x": -271.805,
+   "y": 180.807,
+   "z_agl": 1.5,
+   "inside_evaluation_area": true,
+   "source": "geometry",
+   "note": "gap between buildings, width 3.3 m, lower building 13.6 m"
+  },
+  {
+   "name": "narrow_spaces_030_z6p7776",
+   "category": "narrow_spaces",
+   "x": -271.805,
+   "y": 180.807,
+   "z_agl": 6.778,
+   "inside_evaluation_area": true,
+   "source": "geometry",
+   "note": "gap between buildings, width 3.3 m, lower building 13.6 m"
+  },
+  {
+   "name": "narrow_spaces_030_z12p1997",
+   "category": "narrow_spaces",
+   "x": -271.805,
+   "y": 180.807,
+   "z_agl": 12.2,
+   "inside_evaluation_area": true,
+   "source": "geometry",
+   "note": "gap between buildings, width 3.3 m, lower building 13.6 m"
+  },
+  {
+   "name": "corners_030_z1p5",
+   "category": "corners",
+   "x": 62.923,
+   "y": 324.381,
+   "z_agl": 1.5,
+   "inside_evaluation_area": true,
+   "source": "geometry",
+   "note": "separation corner of a 15.2 m building"
+  },
+  {
+   "name": "narrow_spaces_031_z1p5",
+   "category": "narrow_spaces",
+   "x": 597.556,
+   "y": 367.084,
+   "z_agl": 1.5,
+   "inside_evaluation_area": false,
+   "source": "geometry",
+   "note": "gap between buildings, width 1.2 m, lower building 52.8 m"
+  },
+  {
+   "name": "narrow_spaces_031_z26p4058",
+   "category": "narrow_spaces",
+   "x": 597.556,
+   "y": 367.084,
+   "z_agl": 26.406,
+   "inside_evaluation_area": false,
+   "source": "geometry",
+   "note": "gap between buildings, width 1.2 m, lower building 52.8 m"
+  },
+  {
+   "name": "narrow_spaces_031_z47p5304",
+   "category": "narrow_spaces",
+   "x": 597.556,
+   "y": 367.084,
+   "z_agl": 47.53,
+   "inside_evaluation_area": false,
+   "source": "geometry",
+   "note": "gap between buildings, width 1.2 m, lower building 52.8 m"
+  },
+  {
+   "name": "corners_031_z1p5",
+   "category": "corners",
+   "x": 112.914,
+   "y": 254.582,
+   "z_agl": 1.5,
+   "inside_evaluation_area": true,
+   "source": "geometry",
+   "note": "separation corner of a 15.2 m building"
+  },
+  {
+   "name": "narrow_spaces_032_z1p5",
+   "category": "narrow_spaces",
+   "x": 142.144,
+   "y": -52.117,
+   "z_agl": 1.5,
+   "inside_evaluation_area": true,
+   "source": "geometry",
+   "note": "notch, width < 8 m, building height 12.8 m"
+  },
+  {
+   "name": "narrow_spaces_032_z6p3899",
+   "category": "narrow_spaces",
+   "x": 142.144,
+   "y": -52.117,
+   "z_agl": 6.39,
+   "inside_evaluation_area": true,
+   "source": "geometry",
+   "note": "notch, width < 8 m, building height 12.8 m"
+  },
+  {
+   "name": "narrow_spaces_032_z11p5018",
+   "category": "narrow_spaces",
+   "x": 142.144,
+   "y": -52.117,
+   "z_agl": 11.502,
+   "inside_evaluation_area": true,
+   "source": "geometry",
+   "note": "notch, width < 8 m, building height 12.8 m"
+  },
+  {
+   "name": "corners_032_z1p5",
+   "category": "corners",
+   "x": 571.597,
+   "y": 301.228,
+   "z_agl": 1.5,
+   "inside_evaluation_area": false,
+   "source": "geometry",
+   "note": "separation corner of a 63.1 m building"
+  },
+  {
+   "name": "narrow_spaces_033_z1p5",
+   "category": "narrow_spaces",
+   "x": 560.027,
+   "y": 388.362,
+   "z_agl": 1.5,
+   "inside_evaluation_area": false,
+   "source": "geometry",
+   "note": "notch, width < 8 m, building height 52.8 m"
+  },
+  {
+   "name": "narrow_spaces_033_z26p4058",
+   "category": "narrow_spaces",
+   "x": 560.027,
+   "y": 388.362,
+   "z_agl": 26.406,
+   "inside_evaluation_area": false,
+   "source": "geometry",
+   "note": "notch, width < 8 m, building height 52.8 m"
+  },
+  {
+   "name": "narrow_spaces_033_z47p5304",
+   "category": "narrow_spaces",
+   "x": 560.027,
+   "y": 388.362,
+   "z_agl": 47.53,
+   "inside_evaluation_area": false,
+   "source": "geometry",
+   "note": "notch, width < 8 m, building height 52.8 m"
+  },
+  {
+   "name": "narrow_spaces_034_z1p5",
+   "category": "narrow_spaces",
+   "x": 182.74,
+   "y": -196.044,
+   "z_agl": 1.5,
+   "inside_evaluation_area": true,
+   "source": "geometry",
+   "note": "gap between buildings, width 1.0 m, lower building 11.5 m"
+  },
+  {
+   "name": "narrow_spaces_034_z5p77235",
+   "category": "narrow_spaces",
+   "x": 182.74,
+   "y": -196.044,
+   "z_agl": 5.772,
+   "inside_evaluation_area": true,
+   "source": "geometry",
+   "note": "gap between buildings, width 1.0 m, lower building 11.5 m"
+  },
+  {
+   "name": "narrow_spaces_034_z10p3902",
+   "category": "narrow_spaces",
+   "x": 182.74,
+   "y": -196.044,
+   "z_agl": 10.39,
+   "inside_evaluation_area": true,
+   "source": "geometry",
+   "note": "gap between buildings, width 1.0 m, lower building 11.5 m"
+  },
+  {
+   "name": "narrow_spaces_035_z1p5",
+   "category": "narrow_spaces",
+   "x": 271.569,
+   "y": 171.456,
+   "z_agl": 1.5,
+   "inside_evaluation_area": true,
+   "source": "geometry",
+   "note": "gap between buildings, width 4.1 m, lower building 11.5 m"
+  },
+  {
+   "name": "narrow_spaces_035_z5p765",
+   "category": "narrow_spaces",
+   "x": 271.569,
+   "y": 171.456,
+   "z_agl": 5.765,
+   "inside_evaluation_area": true,
+   "source": "geometry",
+   "note": "gap between buildings, width 4.1 m, lower building 11.5 m"
+  },
+  {
+   "name": "narrow_spaces_035_z10p377",
+   "category": "narrow_spaces",
+   "x": 271.569,
+   "y": 171.456,
+   "z_agl": 10.377,
+   "inside_evaluation_area": true,
+   "source": "geometry",
+   "note": "gap between buildings, width 4.1 m, lower building 11.5 m"
+  },
+  {
+   "name": "narrow_spaces_036_z1p5",
+   "category": "narrow_spaces",
+   "x": 46.318,
+   "y": -152.713,
+   "z_agl": 1.5,
+   "inside_evaluation_area": true,
+   "source": "geometry",
+   "note": "notch, width < 8 m, building height 11.4 m"
+  },
+  {
+   "name": "narrow_spaces_036_z5p6815",
+   "category": "narrow_spaces",
+   "x": 46.318,
+   "y": -152.713,
+   "z_agl": 5.681,
+   "inside_evaluation_area": true,
+   "source": "geometry",
+   "note": "notch, width < 8 m, building height 11.4 m"
+  },
+  {
+   "name": "narrow_spaces_036_z10p2267",
+   "category": "narrow_spaces",
+   "x": 46.318,
+   "y": -152.713,
+   "z_agl": 10.227,
+   "inside_evaluation_area": true,
+   "source": "geometry",
+   "note": "notch, width < 8 m, building height 11.4 m"
+  },
+  {
+   "name": "narrow_spaces_037_z1p5",
+   "category": "narrow_spaces",
+   "x": 156.393,
+   "y": 139.091,
+   "z_agl": 1.5,
+   "inside_evaluation_area": true,
+   "source": "geometry",
+   "note": "gap between buildings, width 6.4 m, lower building 11.3 m"
+  },
+  {
+   "name": "narrow_spaces_037_z5p6604",
+   "category": "narrow_spaces",
+   "x": 156.393,
+   "y": 139.091,
+   "z_agl": 5.66,
+   "inside_evaluation_area": true,
+   "source": "geometry",
+   "note": "gap between buildings, width 6.4 m, lower building 11.3 m"
+  },
+  {
+   "name": "narrow_spaces_037_z10p1887",
+   "category": "narrow_spaces",
+   "x": 156.393,
+   "y": 139.091,
+   "z_agl": 10.189,
+   "inside_evaluation_area": true,
+   "source": "geometry",
+   "note": "gap between buildings, width 6.4 m, lower building 11.3 m"
+  },
+  {
+   "name": "narrow_spaces_038_z1p5",
+   "category": "narrow_spaces",
+   "x": -93.075,
+   "y": -177.493,
+   "z_agl": 1.5,
+   "inside_evaluation_area": true,
+   "source": "geometry",
+   "note": "notch, width < 8 m, building height 11.2 m"
+  },
+  {
+   "name": "narrow_spaces_038_z5p585",
+   "category": "narrow_spaces",
+   "x": -93.075,
+   "y": -177.493,
+   "z_agl": 5.585,
+   "inside_evaluation_area": true,
+   "source": "geometry",
+   "note": "notch, width < 8 m, building height 11.2 m"
+  },
+  {
+   "name": "narrow_spaces_038_z10p053",
+   "category": "narrow_spaces",
+   "x": -93.075,
+   "y": -177.493,
+   "z_agl": 10.053,
+   "inside_evaluation_area": true,
+   "source": "geometry",
+   "note": "notch, width < 8 m, building height 11.2 m"
+  },
+  {
+   "name": "narrow_spaces_039_z1p5",
+   "category": "narrow_spaces",
+   "x": -6.045,
+   "y": -181.256,
+   "z_agl": 1.5,
+   "inside_evaluation_area": true,
+   "source": "geometry",
+   "note": "notch, width < 8 m, building height 11.2 m"
+  },
+  {
+   "name": "narrow_spaces_039_z5p585",
+   "category": "narrow_spaces",
+   "x": -6.045,
+   "y": -181.256,
+   "z_agl": 5.585,
+   "inside_evaluation_area": true,
+   "source": "geometry",
+   "note": "notch, width < 8 m, building height 11.2 m"
+  },
+  {
+   "name": "narrow_spaces_039_z10p053",
+   "category": "narrow_spaces",
+   "x": -6.045,
+   "y": -181.256,
+   "z_agl": 10.053,
+   "inside_evaluation_area": true,
+   "source": "geometry",
+   "note": "notch, width < 8 m, building height 11.2 m"
+  },
+  {
+   "name": "narrow_spaces_040_z1p5",
+   "category": "narrow_spaces",
+   "x": -54.437,
+   "y": -222.5,
+   "z_agl": 1.5,
+   "inside_evaluation_area": true,
+   "source": "geometry",
+   "note": "notch, width < 8 m, building height 11.2 m"
+  },
+  {
+   "name": "narrow_spaces_040_z5p585",
+   "category": "narrow_spaces",
+   "x": -54.437,
+   "y": -222.5,
+   "z_agl": 5.585,
+   "inside_evaluation_area": true,
+   "source": "geometry",
+   "note": "notch, width < 8 m, building height 11.2 m"
+  },
+  {
+   "name": "narrow_spaces_040_z10p053",
+   "category": "narrow_spaces",
+   "x": -54.437,
+   "y": -222.5,
+   "z_agl": 10.053,
+   "inside_evaluation_area": true,
+   "source": "geometry",
+   "note": "notch, width < 8 m, building height 11.2 m"
+  }
+ ],
+ "stats": {
+  "candidates": {
+   "narrow_spaces": 502,
+   "high_sigma": 0,
+   "high_speed": 0,
+   "corners": 40,
+   "wakes": 20,
+   "open": 150
+  },
+  "accepted": {
+   "narrow_spaces": 40,
+   "high_sigma": 0,
+   "high_speed": 0,
+   "corners": 32,
+   "wakes": 13,
+   "open": 2
+  },
+  "dropped_inside_building": 20,
+  "n_points": 167,
+  "max_points": 150,
+  "n_reserve": 17,
+  "n_locations_outside_evaluation_area": 40,
+  "use_for_convergence": false
+ }
+}

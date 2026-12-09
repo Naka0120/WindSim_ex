@@ -1,0 +1,34 @@
+# 検証ケース: USJ と同じ鉛直格子・地面付近の細分化 (データ取得範囲 L2 / 評価範囲 L3) で建物なしの空領域とし、
+# 流入 ABL の水平一様性を z0 ごとに確認する (2026-12-07 ユーザー承認, z0 感度検証の前段)。
+# 物理条件・数値条件は usj.yaml と同一。変えるのは建物を置かないことと、空領域で領域寸法を USJ に合わせるための
+# domain.* のみ (領域の大きさは建物が無いと reference_height から決まるため)。
+#   USJ (西風): 流入口 x = -1,345 m (データ取得範囲西端 -600 m - 5H)、流出口 x = +2,836 m (東端 +600 m + 15H)、
+#   H = 149.1 m。評価範囲中心までの吹走距離を同じにするため upstream_H = 1345/149.1、downstream_H = 2836/149.1。
+#   側方は slip のため一様性への影響は小さいとして評価範囲を含む最小限 (2.5H) に縮める (セル数の節約)。
+extends: usj.yaml
+
+target:
+  region_name: USJ_abl_empty
+  # 評価範囲 (= L3 細分化の範囲) の東西 600 m (流れ方向) は USJ と同じ。南北幅だけ 100 m に縮めてセル数を
+  # 抑える (空領域なので横方向には一様。L2 のデータ取得範囲も余白 300 m を保って縮む)。
+  target_area: {type: center_rect, width_ew_m: 600.0, width_ns_m: 100.0}
+
+geometry:
+  source_type: synthetic
+  buildings: []
+  allow_empty: true
+
+domain:
+  reference_height: 149.1
+  upstream_H: 9.0208
+  downstream_H: 19.0208
+  lateral_H: 2.5
+
+monitoring:
+  enabled: false               # 建物が無いので隙間・角などの自動モニター点は作らない
+
+storage:
+  plane_snapshot_interval: null   # 収束した定常解を見るので反復スナップショットは不要
+
+output:
+  label_suffix: z0_0p05

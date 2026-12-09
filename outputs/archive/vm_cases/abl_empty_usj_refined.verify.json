@@ -1,0 +1,35 @@
+{
+ "files": {
+  "manifest": 470,
+  "archive": 470,
+  "mismatched": [],
+  "missing": [],
+  "extra": []
+ },
+ "symlinks": {
+  "manifest": 0,
+  "archive": 0,
+  "mismatched": [],
+  "missing": [],
+  "extra": []
+ },
+ "dirs": {
+  "manifest": 149,
+  "archive": 149,
+  "missing": [],
+  "extra": []
+ },
+ "other_entries": [],
+ "ok": true,
+ "archive": "outputs/archive/vm_cases/abl_empty_usj_refined.tar.zst",
+ "archive_bytes": 578232542,
+ "source_bytes": 955084169,
+ "cases": [
+  "USJ_abl_empty_270deg_0bc248c6",
+  "USJ_abl_empty_270deg_4d5f1e5d",
+  "USJ_abl_empty_270deg_8314fdfe"
+ ],
+ "workdir": "/home/ubuntu/windhazard_cases",
+ "seconds": 7.3,
+ "created": "2026-12-07 14:07:34"
+}

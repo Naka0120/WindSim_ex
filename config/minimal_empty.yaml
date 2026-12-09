@@ -1,0 +1,21 @@
+# 検証ケース: 建物なしの空領域で ABL 流入プロファイルの水平一様性を確認する。
+# minimal_box で下流側方列の地上付近風速が理論値より 9〜16% 低かったため (2026-11-21)。
+# 領域・基本格子 (4 m, 第1層 0.6 m) は minimal_box と同一。建物と細分化は無し。
+extends: minimal_box.yaml
+
+target:
+  region_name: minimal_empty
+
+geometry:
+  buildings: []
+  allow_empty: true
+
+domain:
+  reference_height: 20.0       # minimal_box の建物高さ H と同じ領域寸法にする
+
+mesh:
+  refinement_boxes: []
+
+solver:
+  max_iterations: 2000
+  averaging: {enabled: false}  # 建物が無いので定常解に収束するはず

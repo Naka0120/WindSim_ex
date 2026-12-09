@@ -1,0 +1,21 @@
+{
+ "config": "config/usj.yaml",
+ "direction": 270,
+ "start": 2001,
+ "end": 3000,
+ "reference": {
+  "name": "z0=0.05 (reference)",
+  "snap_dir": "ref_snap/postProcessing/sample_eval",
+  "inflow_1p5": 12.95,
+  "snap_dir_note": "ref_snap/ is not in the repository: extract outputs/reports/notch_L4_usj_270/raw_cont/cont3000_pp.tgz (not in Git either; see docs/data_management.md) into ref_snap/ and run compare.py from the repository root"
+ },
+ "variants": [
+  {
+   "name": "z0=0.01",
+   "snap_dir": "cases/USJ_270deg_b9aff25a/postProcessing/sample_snapshots",
+   "inflow_1p5": 14.524,
+   "monitors": "cases/USJ_270deg_b9aff25a/postProcessing/monitors/0/U",
+   "case_json": "cases/USJ_270deg_b9aff25a/windhazard_case.json"
+  }
+ ]
+}

@@ -1,0 +1,37 @@
+2026-12-07 12:34:23,741 WARNING windhazard.pipeline: no buildings: empty-domain verification run
+2026-12-07 12:34:24,880 INFO windhazard.pipeline: OpenFOAM: foundation 13 (/opt/openfoam13/etc/bashrc)
+2026-12-07 12:34:26,538 INFO windhazard.pipeline: mesh: est. cells 638,241 (peak 638,241), snappy 0.83 GB, solver 1.19 GB, mesh 0.08 GB on the VM
+2026-12-07 12:34:26,538 INFO windhazard.cfd.runner: [blockMesh] blockMesh
+2026-12-07 12:34:27,948 INFO windhazard.cfd.runner: [snappyHexMesh] snappyHexMesh
+2026-12-07 12:35:00,681 INFO windhazard.cfd.runner: [checkMesh] checkMesh
+2026-12-07 12:35:05,836 INFO windhazard.pipeline: disk: VM needs 0.31 GB (free 5.73), host needs 0.13 GB (free 18.07)
+2026-12-07 12:35:05,837 INFO windhazard.cfd.runner: [decomposePar] decomposePar -force
+2026-12-07 12:35:10,327 INFO windhazard.cfd.runner: [solver] mpirun -np 4 foamRun -parallel
+2026-12-07 13:02:48,692 INFO windhazard.cfd.runner: [reconstructPar] reconstructPar -latestTime
+{
+  "status": "completed",
+  "post": {
+    "label": "USJ_abl_empty_270W_z0_0p05",
+    "status": "ok",
+    "method": "steady",
+    "files": {
+      "png": "outputs/maps/USJ_abl_empty_270W_z0_0p05_1p5m.png",
+      "csv": "outputs/fields/USJ_abl_empty_270W_z0_0p05_1p5m.csv",
+      "geotiff": "outputs/fields/USJ_abl_empty_270W_z0_0p05_1p5m.tif"
+    },
+    "n_surface_samples": 23150,
+    "grid": {
+      "nx": 300,
+      "ny": 50,
+      "res": 2.0
+    },
+    "masked_fraction": 0.0,
+    "V_stats": {
+      "min": 12.126849382979268,
+      "max": 12.37890526030845,
+      "mean": 12.284740162010165
+    },
+    "inflow_speed_at_eval_height": 12.950366852438549,
+    "confidence": null
+  }
+}

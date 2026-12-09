@@ -1,0 +1,127 @@
+{
+ "plan_stats": {
+  "candidates": {
+   "narrow_spaces": 502,
+   "high_sigma": 114,
+   "high_speed": 114,
+   "corners": 40,
+   "wakes": 20,
+   "open": 150
+  },
+  "accepted": {
+   "narrow_spaces": 26,
+   "high_sigma": 20,
+   "high_speed": 20,
+   "corners": 33,
+   "wakes": 13,
+   "open": 2
+  },
+  "dropped_inside_building": 20,
+  "preliminary_result": {
+   "path": "data/preliminary/USJ_270W_snapavg2001-3000_1p5m.csv",
+   "sha256": "ca9e3a7770b6b78ba6452bca15f8ef5db54bbd82c8162b674713b481eeefac8e"
+  },
+  "points_by_category": {
+   "narrow_spaces": 78,
+   "high_sigma": 20,
+   "high_speed": 20,
+   "corners": 33,
+   "wakes": 13,
+   "open": 2
+  },
+  "points_inside_evaluation_area": 105,
+  "points_outside_evaluation_area": 61,
+  "candidates_skipped": {
+   "outside_evaluation_area_cap": 0,
+   "too_close_to_accepted_point": 151,
+   "all_heights_inside_building": 16
+  },
+  "max_category_share": 0.4,
+  "selection_order": "fewest points first (category priority on ties): narrow_spaces, high_sigma, high_speed, corners, wakes, open",
+  "n_points": 166,
+  "max_points": 150,
+  "n_reserve": 16,
+  "n_locations_outside_evaluation_area": 37,
+  "use_for_convergence": false
+ },
+ "fluid_check": {
+  "n_checked": 166,
+  "n_in_fluid_cells": 152,
+  "n_used": 150,
+  "n_reserve_unused": 2,
+  "dropped_not_in_mesh": [
+   "narrow_spaces_009_z1p5",
+   "narrow_spaces_009_z50p4697",
+   "narrow_spaces_009_z90p8456",
+   "narrow_spaces_012_z1p5",
+   "narrow_spaces_012_z7p8125",
+   "narrow_spaces_012_z14p0625",
+   "narrow_spaces_014_z1p5",
+   "narrow_spaces_014_z7p8125",
+   "narrow_spaces_014_z14p0625",
+   "narrow_spaces_020_z1p5",
+   "narrow_spaces_020_z7p2992",
+   "narrow_spaces_020_z13p1386",
+   "narrow_spaces_026_z1p5",
+   "narrow_spaces_026_z6p8342"
+  ],
+  "method": "foamPostProcess probes at time 0 on the actual mesh"
+ },
+ "used_by_category": {
+  "narrow_spaces": 62,
+  "high_sigma": 20,
+  "high_speed": 20,
+  "corners": 33,
+  "wakes": 13,
+  "open": 2
+ },
+ "used_inside": 93,
+ "used_outside": 57,
+ "used_by_category_inside_outside": {
+  "narrow_spaces|inside": 30,
+  "high_sigma|inside": 20,
+  "high_speed|inside": 20,
+  "corners|inside": 15,
+  "wakes|inside": 6,
+  "open|inside": 2,
+  "corners|outside": 18,
+  "wakes|outside": 7,
+  "narrow_spaces|outside": 32
+ },
+ "mesh_check": {
+  "ok": true,
+  "n_cells": 2588895,
+  "max_non_orthogonality": 72.136231,
+  "max_skewness": 3.5710911,
+  "failed_checks": 0,
+  "flagged_lines": [],
+  "inherited_from": "USJ_270deg_80994664_cont"
+ },
+ "restart": {
+  "source": "USJ_270deg_80994664_cont",
+  "start_time": 3000,
+  "end_time": 4000,
+  "identical_files_checked": [
+   "system/blockMeshDict",
+   "system/snappyHexMeshDict",
+   "system/fvSchemes",
+   "system/fvSolution",
+   "system/decomposeParDict",
+   "constant/momentumTransport",
+   "constant/physicalProperties",
+   "0/U",
+   "0/epsilon",
+   "0/k",
+   "0/nut",
+   "0/p",
+   "constant/geometry/buildings.stl",
+   "constant/geometry/gaps.stl",
+   "constant/geometry/notches.stl"
+  ],
+  "n_procs": 4,
+  "start_fields": "copied (sha256 verified)",
+  "mesh": "hard-linked from the source (read only); checkMesh sets kept separate",
+  "n_cells": 2588895
+ },
+ "monitors_png": "outputs/reports/usj_270_cont4000/monitors_used_270.png"
+}

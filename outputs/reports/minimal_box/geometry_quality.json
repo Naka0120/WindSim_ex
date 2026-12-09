@@ -1,0 +1,22 @@
+{
+  "ok": true,
+  "stats": {
+    "n_buildings": 1,
+    "max_height_m": 20.0,
+    "bounds_xy_m": [
+      -10.0,
+      10.0,
+      -10.0,
+      10.0
+    ],
+    "terrain": "flat"
+  },
+  "issues": [
+    {
+      "severity": "info",
+      "building": "B1",
+      "check": "assumption",
+      "message": "base extended 1.0 m below ground to avoid coincident faces"
+    }
+  ]
+}

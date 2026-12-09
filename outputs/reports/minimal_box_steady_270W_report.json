@@ -1,0 +1,563 @@
+{
+  "config": {
+    "target": {
+      "region_name": "minimal_box_steady",
+      "center_lat": 34.6654,
+      "center_lon": 135.4323,
+      "target_area": {
+        "type": "bbox_local",
+        "xmin": -60.0,
+        "xmax": 160.0,
+        "ymin": -70.0,
+        "ymax": 70.0,
+        "path": null
+      },
+      "crs": "auto",
+      "model_origin": null
+    },
+    "geometry": {
+      "source_type": "synthetic",
+      "length_unit": "m",
+      "vertical_datum": null,
+      "terrain": "flat",
+      "buildings": [
+        {
+          "type": "box",
+          "name": "B1",
+          "center": [
+            0.0,
+            0.0
+          ],
+          "size": [
+            20.0,
+            20.0,
+            20.0
+          ],
+          "rotation_deg": 0.0,
+          "base_elevation": 0.0
+        }
+      ],
+      "missing_geometry_policy": "report",
+      "max_building_height": 400.0,
+      "allow_empty": false,
+      "building_lod": null,
+      "building_source": null
+    },
+    "wind": {
+      "reference_wind_speed": 20.0,
+      "reference_height": 10.0,
+      "wind_directions": [
+        270.0
+      ],
+      "inlet_velocity_profile": "logarithmic",
+      "roughness_length": 0.05,
+      "displacement_height": 0.0
+    },
+    "atmosphere": {
+      "atmospheric_stability": "neutral",
+      "kinematic_viscosity": 1.5e-05
+    },
+    "turbulence": {
+      "model": "kEpsilon",
+      "kappa": 0.41,
+      "Cmu": 0.09,
+      "C1": 1.44,
+      "C2": 1.92,
+      "sigma_epsilon": "default",
+      "epsilon_wall_function": "standard",
+      "nut_max_coeff": 100000000.0
+    },
+    "domain": {
+      "upstream_H": 5.0,
+      "downstream_H": 15.0,
+      "lateral_H": 5.0,
+      "top_H": 5.0,
+      "max_blockage_ratio": 0.03,
+      "reference_height": null,
+      "top_boundary": "slip"
+    },
+    "mesh": {
+      "base_cell_size": 4.0,
+      "first_cell_height": 0.6,
+      "vertical_cells": 30,
+      "building_level": [
+        2,
+        2
+      ],
+      "refinement_boxes": [
+        {
+          "name": "near",
+          "min": [
+            -40.0,
+            -40.0,
+            -1.0
+          ],
+          "max": [
+            140.0,
+            40.0,
+            30.0
+          ],
+          "level": 1
+        }
+      ],
+      "pedestrian_refinement": null,
+      "max_cells": 1000000,
+      "n_cells_between_levels": 3
+    },
+    "solver": {
+      "name": "simpleFoam",
+      "simulation_type": "steady_RANS",
+      "max_iterations": 2000,
+      "write_interval": 1000,
+      "convergence": {
+        "residuals": {
+          "p": 0.0001,
+          "U": 1e-05,
+          "k": 1e-05,
+          "epsilon": 1e-05
+        },
+        "probe_window": 200,
+        "probe_rel_tolerance": 0.01,
+        "max_continuity_error": 0.001,
+        "plateau_fields": [
+          "epsilon"
+        ],
+        "plateau_rel_tolerance": 0.001
+      },
+      "relaxation": {
+        "p": 0.3,
+        "U": 0.7,
+        "k": 0.5,
+        "epsilon": 0.5
+      },
+      "averaging": {
+        "enabled": false,
+        "spinup_iterations": 1000,
+        "average_iterations": 5000,
+        "mean_rel_tolerance": 0.02
+      },
+      "residual_control_factor": 0.1
+    },
+    "openfoam": {
+      "runner": "multipass",
+      "instance": "openfoam",
+      "bashrc": "auto",
+      "remote_workdir": "/home/ubuntu/windhazard_cases",
+      "n_procs": 2,
+      "write_format": "binary",
+      "retrieve_fields": true
+    },
+    "output": {
+      "evaluation_height": 1.5,
+      "wind_metric": "mean_wind_speed",
+      "direction_aggregation": "maximum",
+      "map_resolution": 1.0,
+      "output_crs": "auto",
+      "output_formats": [
+        "GeoTIFF",
+        "PNG",
+        "CSV"
+      ],
+      "building_mask": true,
+      "colormap": "viridis",
+      "vmax": null,
+      "unsteady_sigma_threshold": 0.5
+    },
+    "data_sources": null,
+    "source_files": [
+      "config/default.yaml",
+      "config/minimal_box.yaml",
+      "config/minimal_box_steady.yaml"
+    ]
+  },
+  "config_hash": "31c8fe4388a7552e",
+  "direction_deg": 270.0,
+  "provenance": {
+    "git": {
+      "commit": "dab7e5e90db40da2d221e8a16cab105cc1e1cb8d",
+      "dirty": true
+    },
+    "environment": {
+      "python": "3.13.0",
+      "platform": "macOS-26.2-arm64-arm-64bit-Mach-O",
+      "packages": {
+        "numpy": "2.5.5",
+        "scipy": "1.18.1",
+        "matplotlib": "3.11.2",
+        "trimesh": "5.2.1",
+        "shapely": "2.2.0",
+        "pyproj": "3.8.0",
+        "rasterio": "1.5.2",
+        "pydantic": "2.14.3",
+        "PyYAML": "6.0.3"
+      },
+      "timestamp_utc": "2026-11-25T09:02:49+00:00"
+    },
+    "openfoam": {
+      "flavor": "foundation",
+      "version": "13",
+      "bashrc": "/opt/openfoam13/etc/bashrc"
+    }
+  },
+  "frame": {
+    "crs": "EPSG:32653",
+    "crs_name": "WGS 84 / UTM zone 53N",
+    "origin_lat": 34.6654,
+    "origin_lon": 135.4323,
+    "origin_easting": 539608.1309011279,
+    "origin_northing": 3836023.2098254696,
+    "grid_convergence_deg": 0.2458880647900166,
+    "note": "local x/y = grid east/north of the projected CRS (not true north)"
+  },
+  "domain": {
+    "rotation_deg": -0.0,
+    "H": 20.0,
+    "extent": [
+      -110.0,
+      310.0,
+      -110.0,
+      110.0,
+      0.0,
+      120.0
+    ],
+    "cells_blockMesh": [
+      105,
+      55,
+      30
+    ],
+    "first_cell_height": 0.6,
+    "z_ratio": 1.1102559590019756,
+    "blockage_ratio": 0.015151515151515152,
+    "estimated_cells": 295330,
+    "min_ground_cell_center": 0.075,
+    "inside_point": [
+      -107.948,
+      -107.932,
+      118.52
+    ],
+    "warnings": []
+  },
+  "abl": {
+    "Uref": 20.0,
+    "Zref": 10.0,
+    "z0": 0.05,
+    "d": 0.0,
+    "kappa": 0.41,
+    "Cmu": 0.09,
+    "u_star": 1.5462056476404007,
+    "k": 7.9691730159835705,
+    "epsilon_at_Zref": 0.8971227029004208,
+    "warnings": []
+  },
+  "case_meta": {
+    "flavor": "foundation",
+    "version": "13",
+    "probe_groups": {
+      "inlet": [
+        [
+          -100.0,
+          0.0,
+          1.5
+        ],
+        [
+          -100.0,
+          0.0,
+          3.0
+        ],
+        [
+          -100.0,
+          0.0,
+          5.0
+        ],
+        [
+          -100.0,
+          0.0,
+          10.0
+        ],
+        [
+          -100.0,
+          0.0,
+          20.0
+        ],
+        [
+          -100.0,
+          0.0,
+          40.0
+        ],
+        [
+          -100.0,
+          0.0,
+          80.0
+        ]
+      ],
+      "far": [
+        [
+          300.0,
+          100.0,
+          1.5
+        ],
+        [
+          300.0,
+          100.0,
+          3.0
+        ],
+        [
+          300.0,
+          100.0,
+          5.0
+        ],
+        [
+          300.0,
+          100.0,
+          10.0
+        ],
+        [
+          300.0,
+          100.0,
+          20.0
+        ],
+        [
+          300.0,
+          100.0,
+          40.0
+        ],
+        [
+          300.0,
+          100.0,
+          80.0
+        ]
+      ],
+      "monitor": [
+        [
+          30.0,
+          0.0,
+          1.5
+        ],
+        [
+          0.0,
+          15.0,
+          1.5
+        ],
+        [
+          -20.0,
+          0.0,
+          1.5
+        ]
+      ]
+    },
+    "probe_order": [
+      "inlet",
+      "inlet",
+      "inlet",
+      "inlet",
+      "inlet",
+      "inlet",
+      "inlet",
+      "far",
+      "far",
+      "far",
+      "far",
+      "far",
+      "far",
+      "far",
+      "monitor",
+      "monitor",
+      "monitor"
+    ],
+    "eval_z": 1.5,
+    "averaging": {
+      "enabled": false,
+      "spinup_iterations": 1000,
+      "average_iterations": 5000,
+      "mean_rel_tolerance": 0.02
+    },
+    "domain": {
+      "rotation_deg": -0.0,
+      "H": 20.0,
+      "extent": [
+        -110.0,
+        310.0,
+        -110.0,
+        110.0,
+        0.0,
+        120.0
+      ],
+      "cells_blockMesh": [
+        105,
+        55,
+        30
+      ],
+      "first_cell_height": 0.6,
+      "z_ratio": 1.1102559590019756,
+      "blockage_ratio": 0.015151515151515152,
+      "estimated_cells": 295330,
+      "min_ground_cell_center": 0.075,
+      "inside_point": [
+        -107.948,
+        -107.932,
+        118.52
+      ],
+      "warnings": []
+    },
+    "abl": {
+      "Uref": 20.0,
+      "Zref": 10.0,
+      "z0": 0.05,
+      "d": 0.0,
+      "kappa": 0.41,
+      "Cmu": 0.09,
+      "u_star": 1.5462056476404007,
+      "k": 7.9691730159835705,
+      "epsilon_at_Zref": 0.8971227029004208
+    }
+  },
+  "status": "completed",
+  "mesh_check": {
+    "ok": true,
+    "n_cells": 300570,
+    "max_non_orthogonality": 71.750555,
+    "max_skewness": 0.54483861,
+    "failed_checks": 0,
+    "flagged_lines": []
+  },
+  "convergence": {
+    "converged": true,
+    "residuals_ok": true,
+    "probes_ok": true,
+    "continuity_ok": true,
+    "final_residuals": {
+      "p": 1.9641524e-06,
+      "U": 9.9098969e-07,
+      "k": 6.5184274e-07,
+      "epsilon": 5.8766446e-08
+    },
+    "probe_variation": [
+      0.0005896082497361474,
+      0.00036875884854333353,
+      0.0001227826118632822
+    ],
+    "n_iterations": 908,
+    "reasons": [],
+    "residual_status": {
+      "p": "below_threshold",
+      "U": "below_threshold",
+      "k": "below_threshold",
+      "epsilon": "below_threshold"
+    },
+    "notes": []
+  },
+  "abl_profile_check": {
+    "inlet": [
+      {
+        "z": 1.5,
+        "U_sim": 13.263717000000081,
+        "U_theory": 12.950366852438549,
+        "rel_error": 0.02419623715157759
+      },
+      {
+        "z": 3.0,
+        "U_sim": 15.832559000000048,
+        "U_theory": 15.503064354931931,
+        "rel_error": 0.021253517209537724
+      },
+      {
+        "z": 5.0,
+        "U_sim": 17.61815300000003,
+        "U_theory": 17.404696116295224,
+        "rel_error": 0.0122643269539741
+      },
+      {
+        "z": 10.0,
+        "U_sim": 19.704374000000023,
+        "U_theory": 20.0,
+        "rel_error": -0.014781299999998864
+      },
+      {
+        "z": 20.0,
+        "U_sim": 22.476517000000012,
+        "U_theory": 22.60462685521984,
+        "rel_error": -0.0056674173849610085
+      },
+      {
+        "z": 40.0,
+        "U_sim": 25.308554,
+        "U_theory": 25.213941355354866,
+        "rel_error": 0.0037523940946678543
+      },
+      {
+        "z": 80.0,
+        "U_sim": 27.907282,
+        "U_theory": 27.825606262179196,
+        "rel_error": 0.0029352725346299736
+      }
+    ],
+    "far": [
+      {
+        "z": 1.5,
+        "U_sim": 13.529732089185444,
+        "U_theory": 12.950366852438549,
+        "rel_error": 0.04473736098354626
+      },
+      {
+        "z": 3.0,
+        "U_sim": 16.262589050533652,
+        "U_theory": 15.503064354931931,
+        "rel_error": 0.048991907548916046
+      },
+      {
+        "z": 5.0,
+        "U_sim": 18.113467018362623,
+        "U_theory": 17.404696116295224,
+        "rel_error": 0.04072296909589877
+      },
+      {
+        "z": 10.0,
+        "U_sim": 20.2125060002672,
+        "U_theory": 20.0,
+        "rel_error": 0.01062530001336004
+      },
+      {
+        "z": 20.0,
+        "U_sim": 22.92442101816596,
+        "U_theory": 22.60462685521984,
+        "rel_error": 0.01414728785369312
+      },
+      {
+        "z": 40.0,
+        "U_sim": 25.645000187012293,
+        "U_theory": 25.213941355354866,
+        "rel_error": 0.017096051171939467
+      },
+      {
+        "z": 80.0,
+        "U_sim": 27.904979265717724,
+        "U_theory": 27.825606262179196,
+        "rel_error": 0.002852516591755721
+      }
+    ]
+  },
+  "post": {
+    "label": "minimal_box_steady_270W",
+    "status": "ok",
+    "method": "steady",
+    "files": {
+      "png": "outputs/maps/minimal_box_steady_270W_1p5m.png",
+      "csv": "outputs/fields/minimal_box_steady_270W_1p5m.csv",
+      "geotiff": "outputs/fields/minimal_box_steady_270W_1p5m.tif"
+    },
+    "n_surface_samples": 8974,
+    "grid": {
+      "nx": 220,
+      "ny": 140,
+      "res": 1.0
+    },
+    "masked_fraction": 0.012987012987012988,
+    "V_stats": {
+      "min": 0.22209965047627117,
+      "max": 17.976349638911483,
+      "mean": 11.489899510502125
+    },
+    "inflow_speed_at_eval_height": 12.950366852438549,
+    "confidence": null
+  }
+}

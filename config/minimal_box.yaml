@@ -1,0 +1,40 @@
+# Phase 2 最小検証ケース: 平坦地 + 直方体建物1棟 + 西風 20 m/s
+extends: default.yaml
+
+target:
+  region_name: minimal_box
+  # 合成ケースのため地理位置は意味を持たない。GeoTIFF 出力の形式確認用の仮配置 (要件上の地点ではない)。
+  center_lat: 34.6654
+  center_lon: 135.4323
+  target_area: {type: bbox_local, xmin: -60.0, xmax: 160.0, ymin: -70.0, ymax: 70.0}
+  target_area_confirmed: true   # 合成ケースの評価範囲 (地理的確認は不要)
+
+geometry:
+  source_type: synthetic
+  terrain: flat
+  buildings:
+    - {type: box, name: B1, center: [0.0, 0.0], size: [20.0, 20.0, 20.0], rotation_deg: 0.0}
+
+wind:
+  wind_directions: [270]       # 西風 (西から東へ吹く)
+  roughness_length: 0.05       # 平坦な開けた地表を仮定 (仮定値: development_plan.md に記録)
+  displacement_height: 0.0
+
+mesh:
+  base_cell_size: 4.0
+  first_cell_height: 0.6
+  vertical_cells: 30
+  building_level: [2, 2]       # 4 m → 1 m
+  refinement_boxes:
+    - {name: near, min: [-40.0, -40.0, -1.0], max: [140.0, 40.0, 30.0], level: 1}
+  max_cells: 1000000
+
+solver:
+  max_iterations: 2000
+  # 2026-11-25: νt 上限 (turbulence.nut_max_coeff) 修正後は定常計算で収束 (908 反復, 合否判定合格)。
+  # 以前の後流振動は νt 制限が原因だったため反復平均は使わない (development_plan.md)。
+  averaging:
+    enabled: false
+
+openfoam:
+  n_procs: 2

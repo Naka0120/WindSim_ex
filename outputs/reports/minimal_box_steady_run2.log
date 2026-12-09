@@ -1,0 +1,34 @@
+2026-11-25 18:02:49,634 INFO windhazard.pipeline: OpenFOAM: foundation 13 (/opt/openfoam13/etc/bashrc)
+2026-11-25 18:02:50,217 INFO windhazard.cfd.runner: [blockMesh] blockMesh
+2026-11-25 18:02:52,273 INFO windhazard.cfd.runner: [snappyHexMesh] snappyHexMesh
+2026-11-25 18:03:23,473 INFO windhazard.cfd.runner: [checkMesh] checkMesh
+2026-11-25 18:03:26,294 INFO windhazard.cfd.runner: [decomposePar] decomposePar -force
+2026-11-25 18:03:27,656 INFO windhazard.cfd.runner: [solver] mpirun -np 2 foamRun -parallel
+2026-11-25 18:09:27,639 INFO windhazard.cfd.runner: [reconstructPar] reconstructPar -latestTime
+{
+  "status": "completed",
+  "post": {
+    "label": "minimal_box_steady_270W",
+    "status": "ok",
+    "method": "steady",
+    "files": {
+      "png": "outputs/maps/minimal_box_steady_270W_1p5m.png",
+      "csv": "outputs/fields/minimal_box_steady_270W_1p5m.csv",
+      "geotiff": "outputs/fields/minimal_box_steady_270W_1p5m.tif"
+    },
+    "n_surface_samples": 8974,
+    "grid": {
+      "nx": 220,
+      "ny": 140,
+      "res": 1.0
+    },
+    "masked_fraction": 0.012987012987012988,
+    "V_stats": {
+      "min": 0.22209965047627117,
+      "max": 17.976349638911483,
+      "mean": 11.489899510502125
+    },
+    "inflow_speed_at_eval_height": 12.950366852438549,
+    "confidence": null
+  }
+}

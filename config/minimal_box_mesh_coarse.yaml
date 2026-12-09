@@ -1,0 +1,12 @@
+# メッシュ依存性の検証 (2026-11-25): minimal_box (中格子 4 m / 0.6 m / 30 層) に対し全方向を約 1.33 倍で粗く/細かくした格子。
+# 細分化レベル (建物・領域ボックス) は同じなので、建物近傍のセル幅も同じ比率で変わる。
+extends: minimal_box.yaml
+
+target:
+  region_name: minimal_box_mesh_coarse
+
+mesh:
+  base_cell_size: 5.5
+  first_cell_height: 0.825
+  vertical_cells: 24
+  max_cells: 1000000

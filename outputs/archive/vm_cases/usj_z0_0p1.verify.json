@@ -1,0 +1,33 @@
+{
+ "files": {
+  "manifest": 104,
+  "archive": 104,
+  "mismatched": [],
+  "missing": [],
+  "extra": []
+ },
+ "symlinks": {
+  "manifest": 0,
+  "archive": 0,
+  "mismatched": [],
+  "missing": [],
+  "extra": []
+ },
+ "dirs": {
+  "manifest": 76,
+  "archive": 76,
+  "missing": [],
+  "extra": []
+ },
+ "other_entries": [],
+ "ok": true,
+ "archive": "outputs/archive/vm_cases/usj_z0_0p1.tar.zst",
+ "archive_bytes": 584528776,
+ "source_bytes": 1253246827,
+ "cases": [
+  "USJ_270deg_f06bd406"
+ ],
+ "workdir": "/home/ubuntu/windhazard_cases",
+ "seconds": 8.7,
+ "created": "2026-12-09 10:17:16"
+}

@@ -1,0 +1,57 @@
+{
+  "source_url": "https://assets.cms.plateau.reearth.io/assets/cd/ece22b-6f97-45ee-ab58-51676c60fc2f/27100_osaka-shi_city_2022_citygml_3_op.zip",
+  "archive_bytes": 1424905408,
+  "etag": "\"fdcb3252bdd14d6975d369e346031c03\"",
+  "last_modified": "Thu, 28 Mar 2024 07:12:33 GMT",
+  "meshes_requested": [
+    "51357394",
+    "51357395",
+    "52350304",
+    "52350305"
+  ],
+  "meshes_without_buildings": [],
+  "files": [
+    {
+      "mesh": "51357394",
+      "member": "udx/bldg/51357394_bldg_6697_op.gml",
+      "local": "51357394_bldg_6697_op.gml",
+      "compressed_bytes": 416855,
+      "bytes": 6747290,
+      "crc32": "14a99a12",
+      "sha256": "7a0a103b4e8040a8f4df5230468280759e6aec8e53481dae638b9fce593a07a4",
+      "fetched_utc": "2026-11-25T13:10:30+00:00"
+    },
+    {
+      "mesh": "51357395",
+      "member": "udx/bldg/51357395_bldg_6697_op.gml",
+      "local": "51357395_bldg_6697_op.gml",
+      "compressed_bytes": 754245,
+      "bytes": 15517649,
+      "crc32": "f6ba2454",
+      "sha256": "a252a6bdbf28852b837619580382f24e2c4abc460f7d1ab1f950c1e53ff798bc",
+      "fetched_utc": "2026-11-25T13:10:30+00:00"
+    },
+    {
+      "mesh": "52350304",
+      "member": "udx/bldg/52350304_bldg_6697_op.gml",
+      "local": "52350304_bldg_6697_op.gml",
+      "compressed_bytes": 343490,
+      "bytes": 5774342,
+      "crc32": "2e1c21ee",
+      "sha256": "274c2a05439d2d1b657a8f75890bfbc379585270e7faf595dfcfced814bb8f6d",
+      "fetched_utc": "2026-11-25T13:10:31+00:00"
+    },
+    {
+      "mesh": "52350305",
+      "member": "udx/bldg/52350305_bldg_6697_op.gml",
+      "local": "52350305_bldg_6697_op.gml",
+      "compressed_bytes": 187078,
+      "bytes": 3525685,
+      "crc32": "dd180f78",
+      "sha256": "335137216ea6d545882db78237e52b3aba36e80e37d232932412867361ca0304",
+      "fetched_utc": "2026-11-25T13:10:31+00:00"
+    }
+  ],
+  "transferred_bytes": 3717209,
+  "dry_run": false
+}

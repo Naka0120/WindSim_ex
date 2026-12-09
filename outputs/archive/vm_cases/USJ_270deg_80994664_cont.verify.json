@@ -1,0 +1,24 @@
+{
+ "files": {
+  "manifest": 334,
+  "archive": 334,
+  "mismatched": [],
+  "missing": [],
+  "extra": []
+ },
+ "symlinks": {
+  "manifest": 4,
+  "archive": 4,
+  "mismatched": [],
+  "missing": [],
+  "extra": []
+ },
+ "dirs": {
+  "manifest": 127,
+  "archive": 127,
+  "missing": [],
+  "extra": []
+ },
+ "other_entries": [],
+ "ok": true
+}

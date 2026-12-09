@@ -1,0 +1,11 @@
+# 空領域 ABL 水平一様性の感度試験 (2026-11-25): 上空境界 abl_fixed + σε abl_consistent
+extends: minimal_empty.yaml
+
+target:
+  region_name: minimal_empty_both
+
+domain:
+  top_boundary: abl_fixed
+
+turbulence:
+  sigma_epsilon: abl_consistent

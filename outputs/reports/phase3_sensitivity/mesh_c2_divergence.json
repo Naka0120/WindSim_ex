@@ -1,0 +1,24 @@
+{
+ "case": "USJ_270deg_d1fa4bda",
+ "config": "config/usj_mesh_c2.yaml",
+ "status": "DIVERGED (stopped by the watchdog; no condition was changed)",
+ "iteration": 2617,
+ "criterion": "max |U| = 153.29 m/s >= threshold 110.8 m/s (3 x U at the domain top); 2618 (already computed when stopped): 102.9 m/s at the same cell",
+ "location_cfd_m": [554.609, 331.045, 3.862],
+ "precursor": "none: max |U| 37.80 m/s at another location (490.5, 266.3, 154.3) from iteration 50 to 2616; Ux initial residual 9.3e-7, epsilon 2.9e-6, continuity sum local 8.4e-8 at 2617",
+ "start_up_spikes_ignored_by_design": "iterations 2-36: up to 265 m/s at (181, -205, 0.4-3.2) and (486, 379), (619, 416); max-speed check starts after 50 iterations (convergence.divergence_speed_check_after)",
+ "mesh": {"n_cells": 1597750, "estimate_upper_cells": 1962417, "checkMesh": "Mesh OK", "max_non_orthogonality": 67.59, "max_skewness": 3.50, "gap_notch_cell_m": 2.38},
+ "geometry_at_location (constant/geometry/buildings.stl)": {
+   "distance_to_nearest_wall_m": 0.71, "distance_to_opposite_wall_m": 3.64, "gap_width_m": 4.35,
+   "inside_gaps_refinement_region": true,
+   "same_gap_as_mesh_c1_divergence": "11.3 m from the c1 point (560.5, 340.6, 47.4)",
+   "cells_across_gap": "about 1.8 at 2.38 m (reference 2.0 m: about 2.2)"},
+ "data_available": {
+   "plane_snapshots": "2020-2600 every 20 (30 of the 50 planned for 2001-3000): INCOMPLETE",
+   "3d_fields": "decomposed times 0, 2000, 2500 (no field at 2617)",
+   "monitors_probes_residuals": "0-2618"},
+ "vm_connection": "3 resource samples failed with 'ssh connection failed: Timeout connecting' at 17:55:56, 17:56:02, 18:01:07; the solver kept running; cause not identified",
+ "archive": "outputs/archive/vm_cases/usj_mesh_c2_diverged.tar.zst (verified, nothing deleted)",
+ "inference (not verified)": "a sudden single-location instability in the same 4.4 m gap between buildings up to 100.9 m high (east of the evaluation area) as mesh c1; whether it would have recovered (2618: 102.9 m/s) is unknown",
+ "recorded": "2026-12-07"
+}

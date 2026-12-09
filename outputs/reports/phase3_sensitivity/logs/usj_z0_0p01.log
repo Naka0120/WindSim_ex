@@ -1,0 +1,76 @@
+2026-12-07 18:44:37,889 INFO windhazard.pipeline: OpenFOAM: foundation 13 (/opt/openfoam13/etc/bashrc)
+2026-12-07 18:44:44,169 INFO windhazard.pipeline: monitor points: {'candidates': {'narrow_spaces': 502, 'high_sigma': 114, 'high_speed': 114, 'corners': 40, 'wakes': 20, 'open': 150}, 'accepted': {'narrow_spaces': 26, 'high_sigma': 20, 'high_speed': 20, 'corners': 33, 'wakes': 13, 'open': 2}, 'dropped_inside_building': 20, 'preliminary_result': {'path': 'data/preliminary/USJ_270W_snapavg2001-3000_1p5m.csv', 'sha256': 'ca9e3a7770b6b78ba6452bca15f8ef5db54bbd82c8162b674713b481eeefac8e'}, 'points_by_category': {'narrow_spaces': 78, 'high_sigma': 20, 'high_speed': 20, 'corners': 33, 'wakes': 13, 'open': 2}, 'points_inside_evaluation_area': 105, 'points_outside_evaluation_area': 61, 'candidates_skipped': {'outside_evaluation_area_cap': 0, 'too_close_to_accepted_point': 151, 'all_heights_inside_building': 16}, 'max_category_share': 0.4, 'selection_order': 'fewest points first (category priority on ties): narrow_spaces, high_sigma, high_speed, corners, wakes, open', 'n_points': 166, 'max_points': 150, 'n_reserve': 16, 'n_locations_outside_evaluation_area': 37, 'use_for_convergence': False}
+2026-12-07 18:44:45,494 WARNING windhazard.pipeline: snappyHexMesh: estimated memory 5.27 GB > available RAM 4.43 GB (swap will be used)
+2026-12-07 18:44:45,494 WARNING windhazard.pipeline: solver: estimated memory 5.74 GB > available RAM 4.43 GB (swap will be used)
+2026-12-07 18:44:45,494 INFO windhazard.pipeline: mesh: est. cells 3,080,333 (peak 4,040,957), snappy 5.27 GB, solver 5.74 GB, mesh 0.40 GB on the VM
+2026-12-07 18:44:53,928 INFO windhazard.cfd.runner: [checkMesh] checkMesh
+2026-12-07 18:45:57,256 INFO windhazard.cfd.runner: [monitorCheck] rm -rf postProcessing/monitorCheck && foamPostProcess -dict system/monitorCheck -time 0
+2026-12-07 18:46:24,412 WARNING windhazard.pipeline: 14 monitor points are not in a fluid cell and were dropped: ['narrow_spaces_009_z1p5', 'narrow_spaces_009_z50p4697', 'narrow_spaces_009_z90p8456', 'narrow_spaces_012_z1p5', 'narrow_spaces_012_z7p8125', 'narrow_spaces_012_z14p0625', 'narrow_spaces_014_z1p5', 'narrow_spaces_014_z7p8125', 'narrow_spaces_014_z14p0625', 'narrow_spaces_020_z1p5']
+2026-12-07 18:46:24,558 INFO windhazard.pipeline: disk: VM needs 1.93 GB (free 3.61), host needs 1.11 GB (free 14.99)
+2026-12-07 18:46:24,565 ERROR windhazard: not enough disk space to start the solve: VM: free 3.61 GB - needed 1.93 GB < minimum 2 GB
+2026-12-07 19:07:01,790 INFO windhazard.pipeline: OpenFOAM: foundation 13 (/opt/openfoam13/etc/bashrc)
+2026-12-07 19:07:06,114 INFO windhazard.pipeline: disk: VM needs 1.93 GB (free 5.77), host needs 1.11 GB (free 13.93)
+2026-12-07 19:07:06,116 INFO windhazard.cfd.runner: [decomposePar] decomposePar -force
+2026-12-07 19:07:46,559 INFO windhazard.cfd.runner: [solver] mpirun -np 4 foamRun -parallel
+2026-12-08 01:29:02,228 WARNING windhazard.storage: memory sample failed: command failed (2): free -m
+exec failed: ssh connection failed: 'Timeout connecting to 192.168.252.2'
+
+2026-12-08 17:15:37,204 WARNING windhazard.storage: memory sample failed: command failed (2): free -m
+exec failed: ssh connection failed: 'Timeout connecting to 192.168.252.2'
+
+2026-12-08 17:49:11,072 WARNING windhazard.storage: memory sample failed: command failed (2): free -m
+exec failed: ssh connection failed: 'Timeout connecting to 192.168.252.2'
+
+2026-12-08 18:40:28,173 WARNING windhazard.storage: memory sample failed: command failed (2): free -m
+exec failed: ssh connection failed: 'Timeout connecting to 192.168.252.2'
+
+2026-12-08 19:54:31,140 WARNING windhazard.storage: memory sample failed: command failed (2): free -m
+exec failed: ssh connection failed: 'Timeout connecting to 192.168.252.2'
+
+2026-12-08 20:16:44,735 WARNING windhazard.storage: memory sample failed: command failed (2): free -m
+exec failed: cannot connect to the multipass socket
+exec failed: cannot connect to the multipass socket
+
+2026-12-08 20:17:02,710 WARNING windhazard.storage: memory sample failed: command failed (2): free -m
+exec failed: ssh connection failed: 'Timeout connecting to 192.168.252.2'
+
+2026-12-08 20:17:23,483 WARNING windhazard.storage: memory sample failed: command failed (2): free -m
+exec failed: ssh connection failed: 'Timeout connecting to 192.168.252.2'
+
+2026-12-08 20:17:28,825 WARNING windhazard.storage: storage guard check failed: command failed (2): df -B1 --output=avail /home/ubuntu/windhazard_cases/USJ_270deg_b9aff25a | tail -1
+exec failed: ssh connection failed: 'Timeout connecting to 192.168.252.2'
+
+2026-12-08 20:29:10,922 WARNING windhazard.storage: memory sample failed: command failed (2): free -m
+exec failed: ssh connection failed: 'Timeout connecting to 192.168.252.2'
+
+2026-12-08 20:31:43,955 WARNING windhazard.storage: memory sample failed: command failed (2): free -m
+exec failed: ssh connection failed: 'Timeout connecting to 192.168.252.2'
+
+2026-12-09 01:08:38,982 INFO windhazard.cfd.runner: [reconstructPar] reconstructPar -latestTime
+{
+  "status": "completed_not_converged",
+  "post": {
+    "label": "USJ_270W_z0_0p01",
+    "status": "NOT CONVERGED",
+    "method": "steady",
+    "files": {
+      "png": "outputs/maps/USJ_270W_z0_0p01_1p5m.png",
+      "csv": "outputs/fields/USJ_270W_z0_0p01_1p5m.csv",
+      "geotiff": "outputs/fields/USJ_270W_z0_0p01_1p5m.tif"
+    },
+    "n_surface_samples": 95626,
+    "grid": {
+      "nx": 300,
+      "ny": 300,
+      "res": 2.0
+    },
+    "masked_fraction": 0.3212,
+    "V_stats": {
+      "min": 0.0,
+      "max": 15.01916501133162,
+      "mean": 4.777110070735239
+    },
+    "inflow_speed_at_eval_height": 14.524411408656842,
+    "confidence": null
+  }
+}

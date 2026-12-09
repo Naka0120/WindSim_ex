@@ -1,0 +1,9 @@
+# 空領域 ABL 水平一様性の検証 (2026-11-25): z0 対応 ε 壁関数 (epsilonAtmRoughWallFunction)
+# 上空 slip・σε 既定のまま、壁関数だけを変更して効果を確認する。
+extends: minimal_empty.yaml
+
+target:
+  region_name: minimal_empty_wf
+
+turbulence:
+  epsilon_wall_function: atm_rough

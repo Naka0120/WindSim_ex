@@ -1,0 +1,34 @@
+2026-11-25 16:59:45,931 WARNING windhazard.pipeline: no buildings: empty-domain verification run
+2026-11-25 16:59:47,077 INFO windhazard.pipeline: OpenFOAM: foundation 13 (/opt/openfoam13/etc/bashrc)
+2026-11-25 16:59:47,918 INFO windhazard.cfd.runner: [blockMesh] blockMesh
+2026-11-25 16:59:49,487 INFO windhazard.cfd.runner: [checkMesh] checkMesh
+2026-11-25 16:59:51,072 INFO windhazard.cfd.runner: [decomposePar] decomposePar -force
+2026-11-25 16:59:52,080 INFO windhazard.cfd.runner: [solver] mpirun -np 2 foamRun -parallel
+2026-11-25 17:28:20,925 INFO windhazard.cfd.runner: [reconstructPar] reconstructPar -latestTime
+{
+  "status": "completed_not_converged",
+  "post": {
+    "label": "minimal_empty_sigma_270W",
+    "status": "NOT CONVERGED",
+    "method": "steady",
+    "files": {
+      "png": "outputs/maps/minimal_empty_sigma_270W_1p5m.png",
+      "csv": "outputs/fields/minimal_empty_sigma_270W_1p5m.csv",
+      "geotiff": "outputs/fields/minimal_empty_sigma_270W_1p5m.tif"
+    },
+    "n_surface_samples": 5151,
+    "grid": {
+      "nx": 220,
+      "ny": 140,
+      "res": 1.0
+    },
+    "masked_fraction": 0.0,
+    "V_stats": {
+      "min": 10.924607762834198,
+      "max": 12.411536675082367,
+      "mean": 11.46283350928405
+    },
+    "inflow_speed_at_eval_height": 12.950366852438549,
+    "confidence": null
+  }
+}

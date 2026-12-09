@@ -1,0 +1,5282 @@
+{
+  "config": {
+    "target": {
+      "region_name": "USJ",
+      "center_lat": 34.6654,
+      "center_lon": 135.4323,
+      "target_area": {
+        "type": "center_rect",
+        "xmin": null,
+        "xmax": null,
+        "ymin": null,
+        "ymax": null,
+        "path": null,
+        "center_lat": null,
+        "center_lon": null,
+        "width_ew_m": 600.0,
+        "width_ns_m": 600.0
+      },
+      "target_area_confirmed": true,
+      "data_extent_buffer_m": 300.0,
+      "crs": "auto",
+      "model_origin": null
+    },
+    "geometry": {
+      "source_type": "PLATEAU",
+      "citygml": {
+        "clip_to": "data_extent",
+        "simplify_tolerance_m": 0.0,
+        "min_footprint_area_m2": 0.0,
+        "min_height_m": 0.0
+      },
+      "length_unit": "m",
+      "vertical_datum": "TP",
+      "terrain": "flat",
+      "buildings": [],
+      "missing_geometry_policy": "report",
+      "max_building_height": 400.0,
+      "allow_empty": false,
+      "building_lod": 1,
+      "building_source": "CityGML"
+    },
+    "wind": {
+      "reference_wind_speed": 20.0,
+      "reference_height": 10.0,
+      "wind_directions": [
+        270.0
+      ],
+      "inlet_velocity_profile": "logarithmic",
+      "roughness_length": 0.1,
+      "displacement_height": 0.0
+    },
+    "atmosphere": {
+      "atmospheric_stability": "neutral",
+      "kinematic_viscosity": 1.5e-05
+    },
+    "turbulence": {
+      "model": "kEpsilon",
+      "kappa": 0.41,
+      "Cmu": 0.09,
+      "C1": 1.44,
+      "C2": 1.92,
+      "sigma_epsilon": "default",
+      "epsilon_wall_function": "standard",
+      "nut_max_coeff": 100000000.0
+    },
+    "domain": {
+      "upstream_H": 5.0,
+      "downstream_H": 15.0,
+      "lateral_H": 5.0,
+      "top_H": 5.0,
+      "max_blockage_ratio": 0.03,
+      "reference_height": null,
+      "top_boundary": "slip"
+    },
+    "mesh": {
+      "base_cell_size": 32.0,
+      "first_cell_height": 8.0,
+      "vertical_cells": 24,
+      "building_level": [
+        3,
+        3
+      ],
+      "refinement_boxes": [],
+      "area_refinements": [
+        {
+          "name": "data_extent",
+          "area": "data_extent",
+          "margin_m": 0.0,
+          "z_max": 60.0,
+          "level": 2
+        },
+        {
+          "name": "evaluation",
+          "area": "evaluation_area",
+          "margin_m": 50.0,
+          "z_max": 30.0,
+          "level": 3
+        }
+      ],
+      "gap_refinement": {
+        "max_gap_m": 8.0,
+        "level": 4,
+        "margin_m": 2.0,
+        "height_margin_m": 4.0
+      },
+      "notch_refinement": {
+        "enabled": true,
+        "max_width_m": 8.0,
+        "level": 4,
+        "margin_m": 4.0,
+        "height_margin_m": 4.0,
+        "min_area_m2": 4.0
+      },
+      "max_cells": 3500000,
+      "cell_estimate_margin": 0.15,
+      "n_cells_between_levels": 3,
+      "max_skewness": 3.5
+    },
+    "solver": {
+      "name": "simpleFoam",
+      "simulation_type": "steady_RANS",
+      "max_iterations": 3000,
+      "write_interval": 500,
+      "convergence": {
+        "residuals": {
+          "p": 0.0001,
+          "U": 1e-05,
+          "k": 1e-05,
+          "epsilon": 1e-05
+        },
+        "probe_window": 200,
+        "probe_rel_tolerance": 0.01,
+        "max_continuity_error": 0.001,
+        "plateau_fields": [
+          "epsilon"
+        ],
+        "plateau_rel_tolerance": 0.001
+      },
+      "relaxation": {
+        "p": 0.3,
+        "U": 0.7,
+        "k": 0.5,
+        "epsilon": 0.5
+      },
+      "averaging": {
+        "enabled": false,
+        "spinup_iterations": 1000,
+        "average_iterations": 2000,
+        "mean_rel_tolerance": 0.02
+      },
+      "residual_control_factor": 0.1,
+      "divergence_max_speed_factor": 3.0,
+      "divergence_speed_check_after": 50
+    },
+    "openfoam": {
+      "runner": "multipass",
+      "instance": "openfoam",
+      "bashrc": "auto",
+      "remote_workdir": "/home/ubuntu/windhazard_cases",
+      "n_procs": 4,
+      "write_format": "binary",
+      "retrieve_fields": true
+    },
+    "output": {
+      "evaluation_height": 1.5,
+      "wind_metric": "mean_wind_speed",
+      "direction_aggregation": "maximum",
+      "map_resolution": 2.0,
+      "output_crs": "auto",
+      "output_formats": [
+        "GeoTIFF",
+        "PNG",
+        "CSV"
+      ],
+      "building_mask": true,
+      "colormap": "viridis",
+      "vmax": null,
+      "unsteady_sigma_threshold": 0.5,
+      "label_suffix": "z0_0p1"
+    },
+    "monitoring": {
+      "enabled": true,
+      "categories": {
+        "narrow_spaces": true,
+        "corners": true,
+        "wakes": true,
+        "open": true,
+        "high_speed": true,
+        "high_sigma": true
+      },
+      "max_points": 150,
+      "reserve_fraction": 0.3,
+      "max_points_per_category": 60,
+      "max_category_share": 0.4,
+      "min_spacing_m": 10.0,
+      "heights_m": [],
+      "narrow_space_max_width_m": 8.0,
+      "narrow_space_min_area_m2": 4.0,
+      "narrow_space_height_fractions": [
+        0.5,
+        0.9
+      ],
+      "n_tallest_buildings": 10,
+      "corner_offset_m": 4.0,
+      "wake_distances_H": [
+        1.0,
+        3.0
+      ],
+      "n_open": 3,
+      "outside_evaluation_area": true,
+      "outside_min_building_height_m": 30.0,
+      "max_points_outside": 40,
+      "preliminary_result": "data/preliminary/USJ_270W_snapavg2001-3000_1p5m.csv",
+      "n_high_speed": 20,
+      "n_high_sigma": 20,
+      "result_peak_radius_m": 20.0,
+      "fields": [
+        "U",
+        "p",
+        "k",
+        "epsilon"
+      ],
+      "use_for_convergence": false
+    },
+    "storage": {
+      "keep_latest": 2,
+      "keep_iterations": [],
+      "plane_snapshot_interval": 20,
+      "plane_snapshot_start": 2001,
+      "keep_decomposed": false,
+      "min_free_disk_gb_vm": 2.0,
+      "min_free_disk_gb_host": 5.0,
+      "disk_check_interval_s": 60.0,
+      "min_free_memory_mb": 100.0,
+      "archive": {
+        "target_dir": "outputs/archive/vm_cases",
+        "compress": "zstd",
+        "delete_after_verify": false
+      }
+    },
+    "data_sources": {
+      "buildings": {
+        "provider": "PLATEAU (国土交通省)",
+        "dataset": "大阪市 3D都市モデル 2022年度 CityGML v3 (LOD1 を使用)",
+        "catalog": "https://www.geospatial.jp/ckan/dataset/plateau-27100-osaka-shi-2022",
+        "url": "https://assets.cms.plateau.reearth.io/assets/cd/ece22b-6f97-45ee-ab58-51676c60fc2f/27100_osaka-shi_city_2022_citygml_3_op.zip",
+        "license": "G空間情報センターのデータセットページ記載の利用規約に従う (出典表示: 国土交通省 Project PLATEAU)",
+        "local_dir": "data/raw/plateau/27100_osaka-shi_2022_v3"
+      },
+      "terrain": {
+        "provider": "国土地理院 基盤地図情報 数値標高モデル",
+        "status": "not_downloaded"
+      }
+    },
+    "source_files": [
+      "config/default.yaml",
+      "config/usj.yaml",
+      "config/usj_z0_0p1.yaml"
+    ]
+  },
+  "config_hash": "f06bd4061d48065a",
+  "direction_deg": 270.0,
+  "provenance": {
+    "git": {
+      "commit": "dab7e5e90db40da2d221e8a16cab105cc1e1cb8d",
+      "dirty": true
+    },
+    "environment": {
+      "python": "3.13.0",
+      "platform": "macOS-26.2-arm64-arm-64bit-Mach-O",
+      "packages": {
+        "numpy": "2.5.5",
+        "scipy": "1.18.1",
+        "matplotlib": "3.11.2",
+        "trimesh": "5.2.1",
+        "shapely": "2.2.0",
+        "pyproj": "3.8.0",
+        "rasterio": "1.5.2",
+        "pydantic": "2.14.3",
+        "PyYAML": "6.0.3"
+      },
+      "timestamp_utc": "2026-12-08T16:11:45+00:00"
+    },
+    "openfoam": {
+      "flavor": "foundation",
+      "version": "13",
+      "bashrc": "/opt/openfoam13/etc/bashrc"
+    }
+  },
+  "frame": {
+    "crs": "EPSG:32653",
+    "crs_name": "WGS 84 / UTM zone 53N",
+    "origin_lat": 34.6654,
+    "origin_lon": 135.4323,
+    "origin_easting": 539608.1309011279,
+    "origin_northing": 3836023.2098254696,
+    "grid_convergence_deg": 0.2458880647900166,
+    "note": "local x/y = grid east/north of the projected CRS (not true north)"
+  },
+  "domain": {
+    "rotation_deg": -0.0,
+    "H": 149.059,
+    "extent": [
+      -1389.434168973663,
+      2898.565831026337,
+      -1370.256494388217,
+      1477.743505611783,
+      0.0,
+      894.3539999999999
+    ],
+    "cells_blockMesh": [
+      134,
+      89,
+      24
+    ],
+    "first_cell_height": 8.0,
+    "z_ratio": 1.116204183321714,
+    "blockage_ratio": 0.02852910566023594,
+    "estimated_cells": 3080333,
+    "cell_estimate": {
+      "cells": 2678550,
+      "cells_before_removal": 3513875,
+      "by_level": {
+        "0": 271560,
+        "1": 45797,
+        "2": 368005,
+        "3": 1027365,
+        "4": 965823
+      },
+      "pixel_m": 2.0,
+      "method": "level raster v2 (centre rule for regions, wall band + roof slab, transition shells)",
+      "margin": 0.15,
+      "cells_upper": 3080333,
+      "cells_before_removal_upper": 4040957
+    },
+    "min_ground_cell_center": 0.25,
+    "inside_point": [
+      -1373.018168973663,
+      -1353.712494388217,
+      880.5660425
+    ],
+    "warnings": [],
+    "gap_refinement": {
+      "n_gaps": 1090,
+      "max_gap_m": 8.0,
+      "level": 4,
+      "margin_m": 2.0,
+      "height_margin_m": 4.0,
+      "gap_width_m": {
+        "min": 0.012,
+        "max": 7.982
+      },
+      "n_regions": 202,
+      "volume_m3": 3334498
+    },
+    "notch_refinement": {
+      "n_notches": 96,
+      "max_width_m": 8.0,
+      "level": 4,
+      "margin_m": 4.0,
+      "height_margin_m": 4.0,
+      "min_area_m2": 4.0,
+      "notch_area_m2": 1925.7,
+      "n_regions_fully_inside_gap_regions": 0,
+      "n_regions": 81,
+      "volume_m3": 773974
+    },
+    "narrow_space_surfaces": [
+      {
+        "name": "gaps",
+        "level": 4,
+        "volume_m3": 3334498
+      },
+      {
+        "name": "notches",
+        "level": 4,
+        "volume_m3": 773974
+      }
+    ]
+  },
+  "abl": {
+    "Uref": 20.0,
+    "Zref": 10.0,
+    "z0": 0.1,
+    "d": 0.0,
+    "kappa": 0.41,
+    "Cmu": 0.09,
+    "u_star": 1.7767683357513595,
+    "k": 10.52301906309552,
+    "epsilon_at_Zref": 1.3545255059997143,
+    "warnings": []
+  },
+  "case_meta": {
+    "flavor": "foundation",
+    "version": "13",
+    "probe_groups": {
+      "inlet": [
+        [
+          -1309.434168973663,
+          0.0,
+          1.5
+        ],
+        [
+          -1309.434168973663,
+          0.0,
+          3.0
+        ],
+        [
+          -1309.434168973663,
+          0.0,
+          5.0
+        ],
+        [
+          -1309.434168973663,
+          0.0,
+          10.0
+        ],
+        [
+          -1309.434168973663,
+          0.0,
+          20.0
+        ],
+        [
+          -1309.434168973663,
+          0.0,
+          40.0
+        ],
+        [
+          -1309.434168973663,
+          0.0,
+          80.0
+        ]
+      ],
+      "far": [
+        [
+          2818.565831026337,
+          1397.743505611783,
+          1.5
+        ],
+        [
+          2818.565831026337,
+          1397.743505611783,
+          3.0
+        ],
+        [
+          2818.565831026337,
+          1397.743505611783,
+          5.0
+        ],
+        [
+          2818.565831026337,
+          1397.743505611783,
+          10.0
+        ],
+        [
+          2818.565831026337,
+          1397.743505611783,
+          20.0
+        ],
+        [
+          2818.565831026337,
+          1397.743505611783,
+          40.0
+        ],
+        [
+          2818.565831026337,
+          1397.743505611783,
+          80.0
+        ]
+      ],
+      "monitor": [
+        [
+          798.9529726364333,
+          53.74350561178289,
+          1.5
+        ],
+        [
+          2.877401831385214,
+          765.8638822542541,
+          1.5
+        ],
+        [
+          -718.6686689736629,
+          53.74350561178289,
+          1.5
+        ]
+      ]
+    },
+    "probe_order": [
+      "inlet",
+      "inlet",
+      "inlet",
+      "inlet",
+      "inlet",
+      "inlet",
+      "inlet",
+      "far",
+      "far",
+      "far",
+      "far",
+      "far",
+      "far",
+      "far",
+      "monitor",
+      "monitor",
+      "monitor"
+    ],
+    "eval_z": 1.5,
+    "averaging": {
+      "enabled": false,
+      "spinup_iterations": 1000,
+      "average_iterations": 2000,
+      "mean_rel_tolerance": 0.02
+    },
+    "domain": {
+      "rotation_deg": -0.0,
+      "H": 149.059,
+      "extent": [
+        -1389.434168973663,
+        2898.565831026337,
+        -1370.256494388217,
+        1477.743505611783,
+        0.0,
+        894.3539999999999
+      ],
+      "cells_blockMesh": [
+        134,
+        89,
+        24
+      ],
+      "first_cell_height": 8.0,
+      "z_ratio": 1.116204183321714,
+      "blockage_ratio": 0.02852910566023594,
+      "estimated_cells": 3080333,
+      "cell_estimate": {
+        "cells": 2678550,
+        "cells_before_removal": 3513875,
+        "by_level": {
+          "0": 271560,
+          "1": 45797,
+          "2": 368005,
+          "3": 1027365,
+          "4": 965823
+        },
+        "pixel_m": 2.0,
+        "method": "level raster v2 (centre rule for regions, wall band + roof slab, transition shells)",
+        "margin": 0.15,
+        "cells_upper": 3080333,
+        "cells_before_removal_upper": 4040957
+      },
+      "min_ground_cell_center": 0.25,
+      "inside_point": [
+        -1373.018168973663,
+        -1353.712494388217,
+        880.5660425
+      ],
+      "warnings": [],
+      "gap_refinement": {
+        "n_gaps": 1090,
+        "max_gap_m": 8.0,
+        "level": 4,
+        "margin_m": 2.0,
+        "height_margin_m": 4.0,
+        "gap_width_m": {
+          "min": 0.012,
+          "max": 7.982
+        },
+        "n_regions": 202,
+        "volume_m3": 3334498
+      },
+      "notch_refinement": {
+        "n_notches": 96,
+        "max_width_m": 8.0,
+        "level": 4,
+        "margin_m": 4.0,
+        "height_margin_m": 4.0,
+        "min_area_m2": 4.0,
+        "notch_area_m2": 1925.7,
+        "n_regions_fully_inside_gap_regions": 0,
+        "n_regions": 81,
+        "volume_m3": 773974
+      },
+      "narrow_space_surfaces": [
+        {
+          "name": "gaps",
+          "level": 4,
+          "volume_m3": 3334498
+        },
+        {
+          "name": "notches",
+          "level": 4,
+          "volume_m3": 773974
+        }
+      ]
+    },
+    "abl": {
+      "Uref": 20.0,
+      "Zref": 10.0,
+      "z0": 0.1,
+      "d": 0.0,
+      "kappa": 0.41,
+      "Cmu": 0.09,
+      "u_star": 1.7767683357513595,
+      "k": 10.52301906309552,
+      "epsilon_at_Zref": 1.3545255059997143
+    },
+    "monitors": {
+      "points": [
+        {
+          "name": "narrow_spaces_001_z1p5",
+          "category": "narrow_spaces",
+          "x": -274.029,
+          "y": -36.291,
+          "z_agl": 1.5,
+          "inside_evaluation_area": true,
+          "source": "geometry",
+          "note": "notch, width < 8 m, building height 45.1 m",
+          "cfd": [
+            -274.029,
+            -36.291,
+            1.5
+          ]
+        },
+        {
+          "name": "narrow_spaces_001_z22p5328",
+          "category": "narrow_spaces",
+          "x": -274.029,
+          "y": -36.291,
+          "z_agl": 22.533,
+          "inside_evaluation_area": true,
+          "source": "geometry",
+          "note": "notch, width < 8 m, building height 45.1 m",
+          "cfd": [
+            -274.029,
+            -36.291,
+            22.533
+          ]
+        },
+        {
+          "name": "narrow_spaces_001_z40p5591",
+          "category": "narrow_spaces",
+          "x": -274.029,
+          "y": -36.291,
+          "z_agl": 40.559,
+          "inside_evaluation_area": true,
+          "source": "geometry",
+          "note": "notch, width < 8 m, building height 45.1 m",
+          "cfd": [
+            -274.029,
+            -36.291,
+            40.559
+          ]
+        },
+        {
+          "name": "high_sigma_001_z1p5",
+          "category": "high_sigma",
+          "x": -245.0,
+          "y": 169.0,
+          "z_agl": 1.5,
+          "inside_evaluation_area": true,
+          "source": "preliminary_result",
+          "note": "local maximum (r = 20 m) of sigma_V_iter_m_s = 0.791 in USJ_270W_snapavg2001-3000_1p5m.csv",
+          "cfd": [
+            -245.0,
+            169.0,
+            1.5
+          ]
+        },
+        {
+          "name": "high_speed_001_z1p5",
+          "category": "high_speed",
+          "x": -271.0,
+          "y": -77.0,
+          "z_agl": 1.5,
+          "inside_evaluation_area": true,
+          "source": "preliminary_result",
+          "note": "local maximum (r = 20 m) of V_iter_mean_m_s = 13.9 in USJ_270W_snapavg2001-3000_1p5m.csv",
+          "cfd": [
+            -271.0,
+            -77.0,
+            1.5
+          ]
+        },
+        {
+          "name": "corners_001_z1p5",
+          "category": "corners",
+          "x": -304.286,
+          "y": 9.549,
+          "z_agl": 1.5,
+          "inside_evaluation_area": true,
+          "source": "geometry",
+          "note": "separation corner of a 45.1 m building",
+          "cfd": [
+            -304.286,
+            9.549,
+            1.5
+          ]
+        },
+        {
+          "name": "wakes_001_z1p5",
+          "category": "wakes",
+          "x": -191.346,
+          "y": -29.724,
+          "z_agl": 1.5,
+          "inside_evaluation_area": true,
+          "source": "geometry",
+          "note": "1 H downstream of a 45.1 m building",
+          "cfd": [
+            -191.346,
+            -29.724,
+            1.5
+          ]
+        },
+        {
+          "name": "open_001_z1p5",
+          "category": "open",
+          "x": 1.5,
+          "y": -46.5,
+          "z_agl": 1.5,
+          "inside_evaluation_area": true,
+          "source": "geometry",
+          "note": "75 m from the nearest building",
+          "cfd": [
+            1.5,
+            -46.5,
+            1.5
+          ]
+        },
+        {
+          "name": "high_sigma_002_z1p5",
+          "category": "high_sigma",
+          "x": -193.0,
+          "y": 155.0,
+          "z_agl": 1.5,
+          "inside_evaluation_area": true,
+          "source": "preliminary_result",
+          "note": "local maximum (r = 20 m) of sigma_V_iter_m_s = 0.336 in USJ_270W_snapavg2001-3000_1p5m.csv",
+          "cfd": [
+            -193.0,
+            155.0,
+            1.5
+          ]
+        },
+        {
+          "name": "high_speed_002_z1p5",
+          "category": "high_speed",
+          "x": -235.0,
+          "y": 255.0,
+          "z_agl": 1.5,
+          "inside_evaluation_area": true,
+          "source": "preliminary_result",
+          "note": "local maximum (r = 20 m) of V_iter_mean_m_s = 13.7 in USJ_270W_snapavg2001-3000_1p5m.csv",
+          "cfd": [
+            -235.0,
+            255.0,
+            1.5
+          ]
+        },
+        {
+          "name": "corners_002_z1p5",
+          "category": "corners",
+          "x": 524.681,
+          "y": 319.099,
+          "z_agl": 1.5,
+          "inside_evaluation_area": false,
+          "source": "geometry",
+          "note": "separation corner of a 149.1 m building",
+          "cfd": [
+            524.681,
+            319.099,
+            1.5
+          ]
+        },
+        {
+          "name": "wakes_002_z1p5",
+          "category": "wakes",
+          "x": 345.1,
+          "y": -273.292,
+          "z_agl": 1.5,
+          "inside_evaluation_area": false,
+          "source": "geometry",
+          "note": "3 H downstream of a 23.5 m building",
+          "cfd": [
+            345.1,
+            -273.292,
+            1.5
+          ]
+        },
+        {
+          "name": "open_002_z1p5",
+          "category": "open",
+          "x": -40.5,
+          "y": -49.5,
+          "z_agl": 1.5,
+          "inside_evaluation_area": true,
+          "source": "geometry",
+          "note": "62 m from the nearest building",
+          "cfd": [
+            -40.5,
+            -49.5,
+            1.5
+          ]
+        },
+        {
+          "name": "high_sigma_003_z1p5",
+          "category": "high_sigma",
+          "x": -177.0,
+          "y": 139.0,
+          "z_agl": 1.5,
+          "inside_evaluation_area": true,
+          "source": "preliminary_result",
+          "note": "local maximum (r = 20 m) of sigma_V_iter_m_s = 0.316 in USJ_270W_snapavg2001-3000_1p5m.csv",
+          "cfd": [
+            -177.0,
+            139.0,
+            1.5
+          ]
+        },
+        {
+          "name": "high_speed_003_z1p5",
+          "category": "high_speed",
+          "x": 135.0,
+          "y": -65.0,
+          "z_agl": 1.5,
+          "inside_evaluation_area": true,
+          "source": "preliminary_result",
+          "note": "local maximum (r = 20 m) of V_iter_mean_m_s = 13.2 in USJ_270W_snapavg2001-3000_1p5m.csv",
+          "cfd": [
+            135.0,
+            -65.0,
+            1.5
+          ]
+        },
+        {
+          "name": "corners_003_z1p5",
+          "category": "corners",
+          "x": -246.941,
+          "y": -81.989,
+          "z_agl": 1.5,
+          "inside_evaluation_area": true,
+          "source": "geometry",
+          "note": "separation corner of a 45.1 m building",
+          "cfd": [
+            -246.941,
+            -81.989,
+            1.5
+          ]
+        },
+        {
+          "name": "wakes_003_z1p5",
+          "category": "wakes",
+          "x": -101.215,
+          "y": -29.724,
+          "z_agl": 1.5,
+          "inside_evaluation_area": true,
+          "source": "geometry",
+          "note": "3 H downstream of a 45.1 m building",
+          "cfd": [
+            -101.215,
+            -29.724,
+            1.5
+          ]
+        },
+        {
+          "name": "narrow_spaces_002_z1p5",
+          "category": "narrow_spaces",
+          "x": -258.688,
+          "y": -52.507,
+          "z_agl": 1.5,
+          "inside_evaluation_area": true,
+          "source": "geometry",
+          "note": "notch, width < 8 m, building height 45.1 m",
+          "cfd": [
+            -258.688,
+            -52.507,
+            1.5
+          ]
+        },
+        {
+          "name": "narrow_spaces_002_z22p5328",
+          "category": "narrow_spaces",
+          "x": -258.688,
+          "y": -52.507,
+          "z_agl": 22.533,
+          "inside_evaluation_area": true,
+          "source": "geometry",
+          "note": "notch, width < 8 m, building height 45.1 m",
+          "cfd": [
+            -258.688,
+            -52.507,
+            22.533
+          ]
+        },
+        {
+          "name": "narrow_spaces_002_z40p5591",
+          "category": "narrow_spaces",
+          "x": -258.688,
+          "y": -52.507,
+          "z_agl": 40.559,
+          "inside_evaluation_area": true,
+          "source": "geometry",
+          "note": "notch, width < 8 m, building height 45.1 m",
+          "cfd": [
+            -258.688,
+            -52.507,
+            40.559
+          ]
+        },
+        {
+          "name": "high_sigma_004_z1p5",
+          "category": "high_sigma",
+          "x": -211.0,
+          "y": 197.0,
+          "z_agl": 1.5,
+          "inside_evaluation_area": true,
+          "source": "preliminary_result",
+          "note": "local maximum (r = 20 m) of sigma_V_iter_m_s = 0.238 in USJ_270W_snapavg2001-3000_1p5m.csv",
+          "cfd": [
+            -211.0,
+            197.0,
+            1.5
+          ]
+        },
+        {
+          "name": "high_speed_004_z1p5",
+          "category": "high_speed",
+          "x": -233.0,
+          "y": -95.0,
+          "z_agl": 1.5,
+          "inside_evaluation_area": true,
+          "source": "preliminary_result",
+          "note": "local maximum (r = 20 m) of V_iter_mean_m_s = 12.7 in USJ_270W_snapavg2001-3000_1p5m.csv",
+          "cfd": [
+            -233.0,
+            -95.0,
+            1.5
+          ]
+        },
+        {
+          "name": "corners_004_z1p5",
+          "category": "corners",
+          "x": 511.017,
+          "y": 223.247,
+          "z_agl": 1.5,
+          "inside_evaluation_area": false,
+          "source": "geometry",
+          "note": "separation corner of a 149.1 m building",
+          "cfd": [
+            511.017,
+            223.247,
+            1.5
+          ]
+        },
+        {
+          "name": "wakes_004_z1p5",
+          "category": "wakes",
+          "x": 390.553,
+          "y": -250.165,
+          "z_agl": 1.5,
+          "inside_evaluation_area": false,
+          "source": "geometry",
+          "note": "1 H downstream of a 19.5 m building",
+          "cfd": [
+            390.553,
+            -250.165,
+            1.5
+          ]
+        },
+        {
+          "name": "high_sigma_005_z1p5",
+          "category": "high_sigma",
+          "x": 109.0,
+          "y": -89.0,
+          "z_agl": 1.5,
+          "inside_evaluation_area": true,
+          "source": "preliminary_result",
+          "note": "local maximum (r = 20 m) of sigma_V_iter_m_s = 0.133 in USJ_270W_snapavg2001-3000_1p5m.csv",
+          "cfd": [
+            109.0,
+            -89.0,
+            1.5
+          ]
+        },
+        {
+          "name": "high_speed_005_z1p5",
+          "category": "high_speed",
+          "x": -183.0,
+          "y": -263.0,
+          "z_agl": 1.5,
+          "inside_evaluation_area": true,
+          "source": "preliminary_result",
+          "note": "local maximum (r = 20 m) of V_iter_mean_m_s = 12.6 in USJ_270W_snapavg2001-3000_1p5m.csv",
+          "cfd": [
+            -183.0,
+            -263.0,
+            1.5
+          ]
+        },
+        {
+          "name": "corners_005_z1p5",
+          "category": "corners",
+          "x": 2.241,
+          "y": -244.924,
+          "z_agl": 1.5,
+          "inside_evaluation_area": true,
+          "source": "geometry",
+          "note": "separation corner of a 30.7 m building",
+          "cfd": [
+            2.241,
+            -244.924,
+            1.5
+          ]
+        },
+        {
+          "name": "wakes_005_z1p5",
+          "category": "wakes",
+          "x": 429.647,
+          "y": -250.165,
+          "z_agl": 1.5,
+          "inside_evaluation_area": false,
+          "source": "geometry",
+          "note": "3 H downstream of a 19.5 m building",
+          "cfd": [
+            429.647,
+            -250.165,
+            1.5
+          ]
+        },
+        {
+          "name": "high_sigma_006_z1p5",
+          "category": "high_sigma",
+          "x": -243.0,
+          "y": 135.0,
+          "z_agl": 1.5,
+          "inside_evaluation_area": true,
+          "source": "preliminary_result",
+          "note": "local maximum (r = 20 m) of sigma_V_iter_m_s = 0.0757 in USJ_270W_snapavg2001-3000_1p5m.csv",
+          "cfd": [
+            -243.0,
+            135.0,
+            1.5
+          ]
+        },
+        {
+          "name": "high_speed_006_z1p5",
+          "category": "high_speed",
+          "x": -37.0,
+          "y": -295.0,
+          "z_agl": 1.5,
+          "inside_evaluation_area": true,
+          "source": "preliminary_result",
+          "note": "local maximum (r = 20 m) of V_iter_mean_m_s = 12.4 in USJ_270W_snapavg2001-3000_1p5m.csv",
+          "cfd": [
+            -37.0,
+            -295.0,
+            1.5
+          ]
+        },
+        {
+          "name": "corners_006_z1p5",
+          "category": "corners",
+          "x": 18.717,
+          "y": -310.491,
+          "z_agl": 1.5,
+          "inside_evaluation_area": true,
+          "source": "geometry",
+          "note": "separation corner of a 30.7 m building",
+          "cfd": [
+            18.717,
+            -310.491,
+            1.5
+          ]
+        },
+        {
+          "name": "wakes_006_z1p5",
+          "category": "wakes",
+          "x": 138.315,
+          "y": -280.06,
+          "z_agl": 1.5,
+          "inside_evaluation_area": true,
+          "source": "geometry",
+          "note": "3 H downstream of a 30.7 m building",
+          "cfd": [
+            138.315,
+            -280.06,
+            1.5
+          ]
+        },
+        {
+          "name": "narrow_spaces_003_z1p5",
+          "category": "narrow_spaces",
+          "x": 485.393,
+          "y": 266.47,
+          "z_agl": 1.5,
+          "inside_evaluation_area": false,
+          "source": "geometry",
+          "note": "gap between buildings, width 4.0 m, lower building 116.7 m",
+          "cfd": [
+            485.393,
+            266.47,
+            1.5
+          ]
+        },
+        {
+          "name": "narrow_spaces_003_z58p3715",
+          "category": "narrow_spaces",
+          "x": 485.393,
+          "y": 266.47,
+          "z_agl": 58.371,
+          "inside_evaluation_area": false,
+          "source": "geometry",
+          "note": "gap between buildings, width 4.0 m, lower building 116.7 m",
+          "cfd": [
+            485.393,
+            266.47,
+            58.371
+          ]
+        },
+        {
+          "name": "narrow_spaces_003_z105p069",
+          "category": "narrow_spaces",
+          "x": 485.393,
+          "y": 266.47,
+          "z_agl": 105.069,
+          "inside_evaluation_area": false,
+          "source": "geometry",
+          "note": "gap between buildings, width 4.0 m, lower building 116.7 m",
+          "cfd": [
+            485.393,
+            266.47,
+            105.069
+          ]
+        },
+        {
+          "name": "high_sigma_007_z1p5",
+          "category": "high_sigma",
+          "x": -105.0,
+          "y": 143.0,
+          "z_agl": 1.5,
+          "inside_evaluation_area": true,
+          "source": "preliminary_result",
+          "note": "local maximum (r = 20 m) of sigma_V_iter_m_s = 0.0507 in USJ_270W_snapavg2001-3000_1p5m.csv",
+          "cfd": [
+            -105.0,
+            143.0,
+            1.5
+          ]
+        },
+        {
+          "name": "high_speed_007_z1p5",
+          "category": "high_speed",
+          "x": -243.0,
+          "y": 123.0,
+          "z_agl": 1.5,
+          "inside_evaluation_area": true,
+          "source": "preliminary_result",
+          "note": "local maximum (r = 20 m) of V_iter_mean_m_s = 12.3 in USJ_270W_snapavg2001-3000_1p5m.csv",
+          "cfd": [
+            -243.0,
+            123.0,
+            1.5
+          ]
+        },
+        {
+          "name": "corners_007_z1p5",
+          "category": "corners",
+          "x": 502.859,
+          "y": 216.168,
+          "z_agl": 1.5,
+          "inside_evaluation_area": false,
+          "source": "geometry",
+          "note": "separation corner of a 135.9 m building",
+          "cfd": [
+            502.859,
+            216.168,
+            1.5
+          ]
+        },
+        {
+          "name": "wakes_007_z1p5",
+          "category": "wakes",
+          "x": -163.147,
+          "y": 354.42,
+          "z_agl": 1.5,
+          "inside_evaluation_area": false,
+          "source": "geometry",
+          "note": "1 H downstream of a 19.2 m building",
+          "cfd": [
+            -163.147,
+            354.42,
+            1.5
+          ]
+        },
+        {
+          "name": "high_sigma_008_z1p5",
+          "category": "high_sigma",
+          "x": 131.0,
+          "y": -113.0,
+          "z_agl": 1.5,
+          "inside_evaluation_area": true,
+          "source": "preliminary_result",
+          "note": "local maximum (r = 20 m) of sigma_V_iter_m_s = 0.0327 in USJ_270W_snapavg2001-3000_1p5m.csv",
+          "cfd": [
+            131.0,
+            -113.0,
+            1.5
+          ]
+        },
+        {
+          "name": "high_speed_008_z1p5",
+          "category": "high_speed",
+          "x": 123.0,
+          "y": 13.0,
+          "z_agl": 1.5,
+          "inside_evaluation_area": true,
+          "source": "preliminary_result",
+          "note": "local maximum (r = 20 m) of V_iter_mean_m_s = 11.4 in USJ_270W_snapavg2001-3000_1p5m.csv",
+          "cfd": [
+            123.0,
+            13.0,
+            1.5
+          ]
+        },
+        {
+          "name": "corners_008_z1p5",
+          "category": "corners",
+          "x": 270.158,
+          "y": -263.906,
+          "z_agl": 1.5,
+          "inside_evaluation_area": true,
+          "source": "geometry",
+          "note": "separation corner of a 23.5 m building",
+          "cfd": [
+            270.158,
+            -263.906,
+            1.5
+          ]
+        },
+        {
+          "name": "wakes_008_z1p5",
+          "category": "wakes",
+          "x": -124.736,
+          "y": 354.42,
+          "z_agl": 1.5,
+          "inside_evaluation_area": false,
+          "source": "geometry",
+          "note": "3 H downstream of a 19.2 m building",
+          "cfd": [
+            -124.736,
+            354.42,
+            1.5
+          ]
+        },
+        {
+          "name": "high_sigma_009_z1p5",
+          "category": "high_sigma",
+          "x": 47.0,
+          "y": -259.0,
+          "z_agl": 1.5,
+          "inside_evaluation_area": true,
+          "source": "preliminary_result",
+          "note": "local maximum (r = 20 m) of sigma_V_iter_m_s = 0.019 in USJ_270W_snapavg2001-3000_1p5m.csv",
+          "cfd": [
+            47.0,
+            -259.0,
+            1.5
+          ]
+        },
+        {
+          "name": "high_speed_009_z1p5",
+          "category": "high_speed",
+          "x": -281.0,
+          "y": 77.0,
+          "z_agl": 1.5,
+          "inside_evaluation_area": true,
+          "source": "preliminary_result",
+          "note": "local maximum (r = 20 m) of V_iter_mean_m_s = 11.3 in USJ_270W_snapavg2001-3000_1p5m.csv",
+          "cfd": [
+            -281.0,
+            77.0,
+            1.5
+          ]
+        },
+        {
+          "name": "corners_009_z1p5",
+          "category": "corners",
+          "x": 484.758,
+          "y": 313.494,
+          "z_agl": 1.5,
+          "inside_evaluation_area": false,
+          "source": "geometry",
+          "note": "separation corner of a 116.7 m building",
+          "cfd": [
+            484.758,
+            313.494,
+            1.5
+          ]
+        },
+        {
+          "name": "wakes_009_z1p5",
+          "category": "wakes",
+          "x": 297.642,
+          "y": 121.905,
+          "z_agl": 1.5,
+          "inside_evaluation_area": true,
+          "source": "geometry",
+          "note": "1 H downstream of a 19.1 m building",
+          "cfd": [
+            297.642,
+            121.905,
+            1.5
+          ]
+        },
+        {
+          "name": "narrow_spaces_004_z1p5",
+          "category": "narrow_spaces",
+          "x": -264.504,
+          "y": -60.765,
+          "z_agl": 1.5,
+          "inside_evaluation_area": true,
+          "source": "geometry",
+          "note": "notch, width < 8 m, building height 45.1 m",
+          "cfd": [
+            -264.504,
+            -60.765,
+            1.5
+          ]
+        },
+        {
+          "name": "narrow_spaces_004_z22p5328",
+          "category": "narrow_spaces",
+          "x": -264.504,
+          "y": -60.765,
+          "z_agl": 22.533,
+          "inside_evaluation_area": true,
+          "source": "geometry",
+          "note": "notch, width < 8 m, building height 45.1 m",
+          "cfd": [
+            -264.504,
+            -60.765,
+            22.533
+          ]
+        },
+        {
+          "name": "narrow_spaces_004_z40p5591",
+          "category": "narrow_spaces",
+          "x": -264.504,
+          "y": -60.765,
+          "z_agl": 40.559,
+          "inside_evaluation_area": true,
+          "source": "geometry",
+          "note": "notch, width < 8 m, building height 45.1 m",
+          "cfd": [
+            -264.504,
+            -60.765,
+            40.559
+          ]
+        },
+        {
+          "name": "high_sigma_010_z1p5",
+          "category": "high_sigma",
+          "x": 173.0,
+          "y": -299.0,
+          "z_agl": 1.5,
+          "inside_evaluation_area": true,
+          "source": "preliminary_result",
+          "note": "local maximum (r = 20 m) of sigma_V_iter_m_s = 0.0126 in USJ_270W_snapavg2001-3000_1p5m.csv",
+          "cfd": [
+            173.0,
+            -299.0,
+            1.5
+          ]
+        },
+        {
+          "name": "high_speed_010_z1p5",
+          "category": "high_speed",
+          "x": -15.0,
+          "y": 129.0,
+          "z_agl": 1.5,
+          "inside_evaluation_area": true,
+          "source": "preliminary_result",
+          "note": "local maximum (r = 20 m) of V_iter_mean_m_s = 11.2 in USJ_270W_snapavg2001-3000_1p5m.csv",
+          "cfd": [
+            -15.0,
+            129.0,
+            1.5
+          ]
+        },
+        {
+          "name": "corners_010_z1p5",
+          "category": "corners",
+          "x": 454.237,
+          "y": 225.266,
+          "z_agl": 1.5,
+          "inside_evaluation_area": false,
+          "source": "geometry",
+          "note": "separation corner of a 116.7 m building",
+          "cfd": [
+            454.237,
+            225.266,
+            1.5
+          ]
+        },
+        {
+          "name": "wakes_010_z1p5",
+          "category": "wakes",
+          "x": 136.001,
+          "y": 289.538,
+          "z_agl": 1.5,
+          "inside_evaluation_area": true,
+          "source": "geometry",
+          "note": "1 H downstream of a 15.2 m building",
+          "cfd": [
+            136.001,
+            289.538,
+            1.5
+          ]
+        },
+        {
+          "name": "high_sigma_011_z1p5",
+          "category": "high_sigma",
+          "x": -237.0,
+          "y": 87.0,
+          "z_agl": 1.5,
+          "inside_evaluation_area": true,
+          "source": "preliminary_result",
+          "note": "local maximum (r = 20 m) of sigma_V_iter_m_s = 0.00992 in USJ_270W_snapavg2001-3000_1p5m.csv",
+          "cfd": [
+            -237.0,
+            87.0,
+            1.5
+          ]
+        },
+        {
+          "name": "high_speed_011_z1p5",
+          "category": "high_speed",
+          "x": -271.0,
+          "y": 107.0,
+          "z_agl": 1.5,
+          "inside_evaluation_area": true,
+          "source": "preliminary_result",
+          "note": "local maximum (r = 20 m) of V_iter_mean_m_s = 10.8 in USJ_270W_snapavg2001-3000_1p5m.csv",
+          "cfd": [
+            -271.0,
+            107.0,
+            1.5
+          ]
+        },
+        {
+          "name": "corners_011_z1p5",
+          "category": "corners",
+          "x": 346.299,
+          "y": -194.827,
+          "z_agl": 1.5,
+          "inside_evaluation_area": true,
+          "source": "geometry",
+          "note": "separation corner of a 19.5 m building",
+          "cfd": [
+            346.299,
+            -194.827,
+            1.5
+          ]
+        },
+        {
+          "name": "wakes_011_z1p5",
+          "category": "wakes",
+          "x": 166.464,
+          "y": 289.538,
+          "z_agl": 1.5,
+          "inside_evaluation_area": true,
+          "source": "geometry",
+          "note": "3 H downstream of a 15.2 m building",
+          "cfd": [
+            166.464,
+            289.538,
+            1.5
+          ]
+        },
+        {
+          "name": "high_sigma_012_z1p5",
+          "category": "high_sigma",
+          "x": 239.0,
+          "y": -295.0,
+          "z_agl": 1.5,
+          "inside_evaluation_area": true,
+          "source": "preliminary_result",
+          "note": "local maximum (r = 20 m) of sigma_V_iter_m_s = 0.00948 in USJ_270W_snapavg2001-3000_1p5m.csv",
+          "cfd": [
+            239.0,
+            -295.0,
+            1.5
+          ]
+        },
+        {
+          "name": "high_speed_012_z1p5",
+          "category": "high_speed",
+          "x": 263.0,
+          "y": -61.0,
+          "z_agl": 1.5,
+          "inside_evaluation_area": true,
+          "source": "preliminary_result",
+          "note": "local maximum (r = 20 m) of V_iter_mean_m_s = 10.6 in USJ_270W_snapavg2001-3000_1p5m.csv",
+          "cfd": [
+            263.0,
+            -61.0,
+            1.5
+          ]
+        },
+        {
+          "name": "corners_012_z1p5",
+          "category": "corners",
+          "x": 514.342,
+          "y": 416.961,
+          "z_agl": 1.5,
+          "inside_evaluation_area": false,
+          "source": "geometry",
+          "note": "separation corner of a 100.9 m building",
+          "cfd": [
+            514.342,
+            416.961,
+            1.5
+          ]
+        },
+        {
+          "name": "wakes_012_z1p5",
+          "category": "wakes",
+          "x": 321.577,
+          "y": -112.261,
+          "z_agl": 1.5,
+          "inside_evaluation_area": false,
+          "source": "geometry",
+          "note": "1 H downstream of a 15.6 m building",
+          "cfd": [
+            321.577,
+            -112.261,
+            1.5
+          ]
+        },
+        {
+          "name": "narrow_spaces_005_z1p5",
+          "category": "narrow_spaces",
+          "x": 354.837,
+          "y": 305.158,
+          "z_agl": 1.5,
+          "inside_evaluation_area": false,
+          "source": "geometry",
+          "note": "notch, width < 8 m, building height 100.9 m",
+          "cfd": [
+            354.837,
+            305.158,
+            1.5
+          ]
+        },
+        {
+          "name": "narrow_spaces_005_z50p4697",
+          "category": "narrow_spaces",
+          "x": 354.837,
+          "y": 305.158,
+          "z_agl": 50.47,
+          "inside_evaluation_area": false,
+          "source": "geometry",
+          "note": "notch, width < 8 m, building height 100.9 m",
+          "cfd": [
+            354.837,
+            305.158,
+            50.47
+          ]
+        },
+        {
+          "name": "narrow_spaces_005_z90p8456",
+          "category": "narrow_spaces",
+          "x": 354.837,
+          "y": 305.158,
+          "z_agl": 90.846,
+          "inside_evaluation_area": false,
+          "source": "geometry",
+          "note": "notch, width < 8 m, building height 100.9 m",
+          "cfd": [
+            354.837,
+            305.158,
+            90.846
+          ]
+        },
+        {
+          "name": "high_sigma_013_z1p5",
+          "category": "high_sigma",
+          "x": 153.0,
+          "y": -269.0,
+          "z_agl": 1.5,
+          "inside_evaluation_area": true,
+          "source": "preliminary_result",
+          "note": "local maximum (r = 20 m) of sigma_V_iter_m_s = 0.00849 in USJ_270W_snapavg2001-3000_1p5m.csv",
+          "cfd": [
+            153.0,
+            -269.0,
+            1.5
+          ]
+        },
+        {
+          "name": "high_speed_013_z1p5",
+          "category": "high_speed",
+          "x": -273.0,
+          "y": 147.0,
+          "z_agl": 1.5,
+          "inside_evaluation_area": true,
+          "source": "preliminary_result",
+          "note": "local maximum (r = 20 m) of V_iter_mean_m_s = 10.5 in USJ_270W_snapavg2001-3000_1p5m.csv",
+          "cfd": [
+            -273.0,
+            147.0,
+            1.5
+          ]
+        },
+        {
+          "name": "corners_013_z1p5",
+          "category": "corners",
+          "x": 282.796,
+          "y": -306.521,
+          "z_agl": 1.5,
+          "inside_evaluation_area": true,
+          "source": "geometry",
+          "note": "separation corner of a 19.5 m building",
+          "cfd": [
+            282.796,
+            -306.521,
+            1.5
+          ]
+        },
+        {
+          "name": "wakes_013_z1p5",
+          "category": "wakes",
+          "x": 352.827,
+          "y": -112.261,
+          "z_agl": 1.5,
+          "inside_evaluation_area": false,
+          "source": "geometry",
+          "note": "3 H downstream of a 15.6 m building",
+          "cfd": [
+            352.827,
+            -112.261,
+            1.5
+          ]
+        },
+        {
+          "name": "high_sigma_014_z1p5",
+          "category": "high_sigma",
+          "x": 51.0,
+          "y": -291.0,
+          "z_agl": 1.5,
+          "inside_evaluation_area": true,
+          "source": "preliminary_result",
+          "note": "local maximum (r = 20 m) of sigma_V_iter_m_s = 0.00817 in USJ_270W_snapavg2001-3000_1p5m.csv",
+          "cfd": [
+            51.0,
+            -291.0,
+            1.5
+          ]
+        },
+        {
+          "name": "high_speed_014_z1p5",
+          "category": "high_speed",
+          "x": -95.0,
+          "y": -163.0,
+          "z_agl": 1.5,
+          "inside_evaluation_area": true,
+          "source": "preliminary_result",
+          "note": "local maximum (r = 20 m) of V_iter_mean_m_s = 10.4 in USJ_270W_snapavg2001-3000_1p5m.csv",
+          "cfd": [
+            -95.0,
+            -163.0,
+            1.5
+          ]
+        },
+        {
+          "name": "corners_014_z1p5",
+          "category": "corners",
+          "x": 370.083,
+          "y": 283.821,
+          "z_agl": 1.5,
+          "inside_evaluation_area": false,
+          "source": "geometry",
+          "note": "separation corner of a 100.9 m building",
+          "cfd": [
+            370.083,
+            283.821,
+            1.5
+          ]
+        },
+        {
+          "name": "high_sigma_015_z1p5",
+          "category": "high_sigma",
+          "x": -281.0,
+          "y": -299.0,
+          "z_agl": 1.5,
+          "inside_evaluation_area": true,
+          "source": "preliminary_result",
+          "note": "local maximum (r = 20 m) of sigma_V_iter_m_s = 0.0069 in USJ_270W_snapavg2001-3000_1p5m.csv",
+          "cfd": [
+            -281.0,
+            -299.0,
+            1.5
+          ]
+        },
+        {
+          "name": "high_speed_015_z1p5",
+          "category": "high_speed",
+          "x": -107.0,
+          "y": -257.0,
+          "z_agl": 1.5,
+          "inside_evaluation_area": true,
+          "source": "preliminary_result",
+          "note": "local maximum (r = 20 m) of V_iter_mean_m_s = 10.3 in USJ_270W_snapavg2001-3000_1p5m.csv",
+          "cfd": [
+            -107.0,
+            -257.0,
+            1.5
+          ]
+        },
+        {
+          "name": "corners_015_z1p5",
+          "category": "corners",
+          "x": -220.375,
+          "y": 417.758,
+          "z_agl": 1.5,
+          "inside_evaluation_area": true,
+          "source": "geometry",
+          "note": "separation corner of a 19.2 m building",
+          "cfd": [
+            -220.375,
+            417.758,
+            1.5
+          ]
+        },
+        {
+          "name": "narrow_spaces_006_z1p5",
+          "category": "narrow_spaces",
+          "x": -289.66,
+          "y": -45.491,
+          "z_agl": 1.5,
+          "inside_evaluation_area": true,
+          "source": "geometry",
+          "note": "notch, width < 8 m, building height 45.1 m",
+          "cfd": [
+            -289.66,
+            -45.491,
+            1.5
+          ]
+        },
+        {
+          "name": "narrow_spaces_006_z22p5328",
+          "category": "narrow_spaces",
+          "x": -289.66,
+          "y": -45.491,
+          "z_agl": 22.533,
+          "inside_evaluation_area": true,
+          "source": "geometry",
+          "note": "notch, width < 8 m, building height 45.1 m",
+          "cfd": [
+            -289.66,
+            -45.491,
+            22.533
+          ]
+        },
+        {
+          "name": "narrow_spaces_006_z40p5591",
+          "category": "narrow_spaces",
+          "x": -289.66,
+          "y": -45.491,
+          "z_agl": 40.559,
+          "inside_evaluation_area": true,
+          "source": "geometry",
+          "note": "notch, width < 8 m, building height 45.1 m",
+          "cfd": [
+            -289.66,
+            -45.491,
+            40.559
+          ]
+        },
+        {
+          "name": "high_sigma_016_z1p5",
+          "category": "high_sigma",
+          "x": 79.0,
+          "y": -225.0,
+          "z_agl": 1.5,
+          "inside_evaluation_area": true,
+          "source": "preliminary_result",
+          "note": "local maximum (r = 20 m) of sigma_V_iter_m_s = 0.00656 in USJ_270W_snapavg2001-3000_1p5m.csv",
+          "cfd": [
+            79.0,
+            -225.0,
+            1.5
+          ]
+        },
+        {
+          "name": "high_speed_016_z1p5",
+          "category": "high_speed",
+          "x": 63.0,
+          "y": 69.0,
+          "z_agl": 1.5,
+          "inside_evaluation_area": true,
+          "source": "preliminary_result",
+          "note": "local maximum (r = 20 m) of V_iter_mean_m_s = 9.95 in USJ_270W_snapavg2001-3000_1p5m.csv",
+          "cfd": [
+            63.0,
+            69.0,
+            1.5
+          ]
+        },
+        {
+          "name": "corners_016_z1p5",
+          "category": "corners",
+          "x": 638.223,
+          "y": 240.765,
+          "z_agl": 1.5,
+          "inside_evaluation_area": false,
+          "source": "geometry",
+          "note": "separation corner of a 91.6 m building",
+          "cfd": [
+            638.223,
+            240.765,
+            1.5
+          ]
+        },
+        {
+          "name": "high_sigma_017_z1p5",
+          "category": "high_sigma",
+          "x": 223.0,
+          "y": -203.0,
+          "z_agl": 1.5,
+          "inside_evaluation_area": true,
+          "source": "preliminary_result",
+          "note": "local maximum (r = 20 m) of sigma_V_iter_m_s = 0.00645 in USJ_270W_snapavg2001-3000_1p5m.csv",
+          "cfd": [
+            223.0,
+            -203.0,
+            1.5
+          ]
+        },
+        {
+          "name": "high_speed_017_z1p5",
+          "category": "high_speed",
+          "x": 171.0,
+          "y": 19.0,
+          "z_agl": 1.5,
+          "inside_evaluation_area": true,
+          "source": "preliminary_result",
+          "note": "local maximum (r = 20 m) of V_iter_mean_m_s = 9.91 in USJ_270W_snapavg2001-3000_1p5m.csv",
+          "cfd": [
+            171.0,
+            19.0,
+            1.5
+          ]
+        },
+        {
+          "name": "corners_017_z1p5",
+          "category": "corners",
+          "x": -245.622,
+          "y": 290.807,
+          "z_agl": 1.5,
+          "inside_evaluation_area": true,
+          "source": "geometry",
+          "note": "separation corner of a 19.2 m building",
+          "cfd": [
+            -245.622,
+            290.807,
+            1.5
+          ]
+        },
+        {
+          "name": "high_sigma_018_z1p5",
+          "category": "high_sigma",
+          "x": 299.0,
+          "y": -299.0,
+          "z_agl": 1.5,
+          "inside_evaluation_area": true,
+          "source": "preliminary_result",
+          "note": "local maximum (r = 20 m) of sigma_V_iter_m_s = 0.00434 in USJ_270W_snapavg2001-3000_1p5m.csv",
+          "cfd": [
+            299.0,
+            -299.0,
+            1.5
+          ]
+        },
+        {
+          "name": "high_speed_018_z1p5",
+          "category": "high_speed",
+          "x": 45.0,
+          "y": -233.0,
+          "z_agl": 1.5,
+          "inside_evaluation_area": true,
+          "source": "preliminary_result",
+          "note": "local maximum (r = 20 m) of V_iter_mean_m_s = 9.91 in USJ_270W_snapavg2001-3000_1p5m.csv",
+          "cfd": [
+            45.0,
+            -233.0,
+            1.5
+          ]
+        },
+        {
+          "name": "corners_018_z1p5",
+          "category": "corners",
+          "x": 585.081,
+          "y": 137.685,
+          "z_agl": 1.5,
+          "inside_evaluation_area": false,
+          "source": "geometry",
+          "note": "separation corner of a 91.6 m building",
+          "cfd": [
+            585.081,
+            137.685,
+            1.5
+          ]
+        },
+        {
+          "name": "narrow_spaces_007_z1p5",
+          "category": "narrow_spaces",
+          "x": 412.755,
+          "y": 339.728,
+          "z_agl": 1.5,
+          "inside_evaluation_area": false,
+          "source": "geometry",
+          "note": "notch, width < 8 m, building height 100.9 m",
+          "cfd": [
+            412.755,
+            339.728,
+            1.5
+          ]
+        },
+        {
+          "name": "narrow_spaces_007_z50p4697",
+          "category": "narrow_spaces",
+          "x": 412.755,
+          "y": 339.728,
+          "z_agl": 50.47,
+          "inside_evaluation_area": false,
+          "source": "geometry",
+          "note": "notch, width < 8 m, building height 100.9 m",
+          "cfd": [
+            412.755,
+            339.728,
+            50.47
+          ]
+        },
+        {
+          "name": "narrow_spaces_007_z90p8456",
+          "category": "narrow_spaces",
+          "x": 412.755,
+          "y": 339.728,
+          "z_agl": 90.846,
+          "inside_evaluation_area": false,
+          "source": "geometry",
+          "note": "notch, width < 8 m, building height 100.9 m",
+          "cfd": [
+            412.755,
+            339.728,
+            90.846
+          ]
+        },
+        {
+          "name": "high_sigma_019_z1p5",
+          "category": "high_sigma",
+          "x": 97.0,
+          "y": -259.0,
+          "z_agl": 1.5,
+          "inside_evaluation_area": true,
+          "source": "preliminary_result",
+          "note": "local maximum (r = 20 m) of sigma_V_iter_m_s = 0.00408 in USJ_270W_snapavg2001-3000_1p5m.csv",
+          "cfd": [
+            97.0,
+            -259.0,
+            1.5
+          ]
+        },
+        {
+          "name": "high_speed_019_z1p5",
+          "category": "high_speed",
+          "x": -183.0,
+          "y": -155.0,
+          "z_agl": 1.5,
+          "inside_evaluation_area": true,
+          "source": "preliminary_result",
+          "note": "local maximum (r = 20 m) of V_iter_mean_m_s = 9.87 in USJ_270W_snapavg2001-3000_1p5m.csv",
+          "cfd": [
+            -183.0,
+            -155.0,
+            1.5
+          ]
+        },
+        {
+          "name": "corners_019_z1p5",
+          "category": "corners",
+          "x": 234.037,
+          "y": 179.2,
+          "z_agl": 1.5,
+          "inside_evaluation_area": true,
+          "source": "geometry",
+          "note": "separation corner of a 19.1 m building",
+          "cfd": [
+            234.037,
+            179.2,
+            1.5
+          ]
+        },
+        {
+          "name": "high_sigma_020_z1p5",
+          "category": "high_sigma",
+          "x": -213.0,
+          "y": -295.0,
+          "z_agl": 1.5,
+          "inside_evaluation_area": true,
+          "source": "preliminary_result",
+          "note": "local maximum (r = 20 m) of sigma_V_iter_m_s = 0.004 in USJ_270W_snapavg2001-3000_1p5m.csv",
+          "cfd": [
+            -213.0,
+            -295.0,
+            1.5
+          ]
+        },
+        {
+          "name": "high_speed_020_z1p5",
+          "category": "high_speed",
+          "x": 93.0,
+          "y": -83.0,
+          "z_agl": 1.5,
+          "inside_evaluation_area": true,
+          "source": "preliminary_result",
+          "note": "local maximum (r = 20 m) of V_iter_mean_m_s = 9.78 in USJ_270W_snapavg2001-3000_1p5m.csv",
+          "cfd": [
+            93.0,
+            -83.0,
+            1.5
+          ]
+        },
+        {
+          "name": "corners_020_z1p5",
+          "category": "corners",
+          "x": 622.822,
+          "y": 432.204,
+          "z_agl": 1.5,
+          "inside_evaluation_area": false,
+          "source": "geometry",
+          "note": "separation corner of a 74.3 m building",
+          "cfd": [
+            622.822,
+            432.204,
+            1.5
+          ]
+        },
+        {
+          "name": "corners_021_z1p5",
+          "category": "corners",
+          "x": 611.181,
+          "y": 343.02,
+          "z_agl": 1.5,
+          "inside_evaluation_area": false,
+          "source": "geometry",
+          "note": "separation corner of a 74.3 m building",
+          "cfd": [
+            611.181,
+            343.02,
+            1.5
+          ]
+        },
+        {
+          "name": "narrow_spaces_008_z1p5",
+          "category": "narrow_spaces",
+          "x": -8.773,
+          "y": -258.428,
+          "z_agl": 1.5,
+          "inside_evaluation_area": true,
+          "source": "geometry",
+          "note": "notch, width < 8 m, building height 30.7 m",
+          "cfd": [
+            -8.773,
+            -258.428,
+            1.5
+          ]
+        },
+        {
+          "name": "narrow_spaces_008_z15p3374",
+          "category": "narrow_spaces",
+          "x": -8.773,
+          "y": -258.428,
+          "z_agl": 15.337,
+          "inside_evaluation_area": true,
+          "source": "geometry",
+          "note": "notch, width < 8 m, building height 30.7 m",
+          "cfd": [
+            -8.773,
+            -258.428,
+            15.337
+          ]
+        },
+        {
+          "name": "narrow_spaces_008_z27p6072",
+          "category": "narrow_spaces",
+          "x": -8.773,
+          "y": -258.428,
+          "z_agl": 27.607,
+          "inside_evaluation_area": true,
+          "source": "geometry",
+          "note": "notch, width < 8 m, building height 30.7 m",
+          "cfd": [
+            -8.773,
+            -258.428,
+            27.607
+          ]
+        },
+        {
+          "name": "corners_022_z1p5",
+          "category": "corners",
+          "x": 577.817,
+          "y": 458.751,
+          "z_agl": 1.5,
+          "inside_evaluation_area": false,
+          "source": "geometry",
+          "note": "separation corner of a 73.7 m building",
+          "cfd": [
+            577.817,
+            458.751,
+            1.5
+          ]
+        },
+        {
+          "name": "corners_023_z1p5",
+          "category": "corners",
+          "x": 307.946,
+          "y": 38.409,
+          "z_agl": 1.5,
+          "inside_evaluation_area": true,
+          "source": "geometry",
+          "note": "separation corner of a 15.7 m building",
+          "cfd": [
+            307.946,
+            38.409,
+            1.5
+          ]
+        },
+        {
+          "name": "corners_024_z1p5",
+          "category": "corners",
+          "x": 246.097,
+          "y": -65.786,
+          "z_agl": 1.5,
+          "inside_evaluation_area": true,
+          "source": "geometry",
+          "note": "separation corner of a 15.6 m building",
+          "cfd": [
+            246.097,
+            -65.786,
+            1.5
+          ]
+        },
+        {
+          "name": "narrow_spaces_009_z1p5",
+          "category": "narrow_spaces",
+          "x": 478.046,
+          "y": 382.033,
+          "z_agl": 1.5,
+          "inside_evaluation_area": false,
+          "source": "geometry",
+          "note": "notch, width < 8 m, building height 100.9 m",
+          "cfd": [
+            478.046,
+            382.033,
+            1.5
+          ]
+        },
+        {
+          "name": "narrow_spaces_009_z50p4697",
+          "category": "narrow_spaces",
+          "x": 478.046,
+          "y": 382.033,
+          "z_agl": 50.47,
+          "inside_evaluation_area": false,
+          "source": "geometry",
+          "note": "notch, width < 8 m, building height 100.9 m",
+          "cfd": [
+            478.046,
+            382.033,
+            50.47
+          ]
+        },
+        {
+          "name": "narrow_spaces_009_z90p8456",
+          "category": "narrow_spaces",
+          "x": 478.046,
+          "y": 382.033,
+          "z_agl": 90.846,
+          "inside_evaluation_area": false,
+          "source": "geometry",
+          "note": "notch, width < 8 m, building height 100.9 m",
+          "cfd": [
+            478.046,
+            382.033,
+            90.846
+          ]
+        },
+        {
+          "name": "corners_025_z1p5",
+          "category": "corners",
+          "x": 89.464,
+          "y": -384.05,
+          "z_agl": 1.5,
+          "inside_evaluation_area": false,
+          "source": "geometry",
+          "note": "separation corner of a 71.8 m building",
+          "cfd": [
+            89.464,
+            -384.05,
+            1.5
+          ]
+        },
+        {
+          "name": "corners_026_z1p5",
+          "category": "corners",
+          "x": 218.561,
+          "y": -167.134,
+          "z_agl": 1.5,
+          "inside_evaluation_area": true,
+          "source": "geometry",
+          "note": "separation corner of a 15.6 m building",
+          "cfd": [
+            218.561,
+            -167.134,
+            1.5
+          ]
+        },
+        {
+          "name": "corners_027_z1p5",
+          "category": "corners",
+          "x": -33.331,
+          "y": -508.777,
+          "z_agl": 1.5,
+          "inside_evaluation_area": false,
+          "source": "geometry",
+          "note": "separation corner of a 71.8 m building",
+          "cfd": [
+            -33.331,
+            -508.777,
+            1.5
+          ]
+        },
+        {
+          "name": "narrow_spaces_010_z1p5",
+          "category": "narrow_spaces",
+          "x": 23.651,
+          "y": -263.815,
+          "z_agl": 1.5,
+          "inside_evaluation_area": true,
+          "source": "geometry",
+          "note": "notch, width < 8 m, building height 30.7 m",
+          "cfd": [
+            23.651,
+            -263.815,
+            1.5
+          ]
+        },
+        {
+          "name": "narrow_spaces_010_z15p3374",
+          "category": "narrow_spaces",
+          "x": 23.651,
+          "y": -263.815,
+          "z_agl": 15.337,
+          "inside_evaluation_area": true,
+          "source": "geometry",
+          "note": "notch, width < 8 m, building height 30.7 m",
+          "cfd": [
+            23.651,
+            -263.815,
+            15.337
+          ]
+        },
+        {
+          "name": "narrow_spaces_010_z27p6072",
+          "category": "narrow_spaces",
+          "x": 23.651,
+          "y": -263.815,
+          "z_agl": 27.607,
+          "inside_evaluation_area": true,
+          "source": "geometry",
+          "note": "notch, width < 8 m, building height 30.7 m",
+          "cfd": [
+            23.651,
+            -263.815,
+            27.607
+          ]
+        },
+        {
+          "name": "corners_028_z1p5",
+          "category": "corners",
+          "x": 533.133,
+          "y": 139.047,
+          "z_agl": 1.5,
+          "inside_evaluation_area": false,
+          "source": "geometry",
+          "note": "separation corner of a 66.2 m building",
+          "cfd": [
+            533.133,
+            139.047,
+            1.5
+          ]
+        },
+        {
+          "name": "corners_029_z1p5",
+          "category": "corners",
+          "x": 489.74,
+          "y": 20.42,
+          "z_agl": 1.5,
+          "inside_evaluation_area": false,
+          "source": "geometry",
+          "note": "separation corner of a 66.2 m building",
+          "cfd": [
+            489.74,
+            20.42,
+            1.5
+          ]
+        },
+        {
+          "name": "corners_030_z1p5",
+          "category": "corners",
+          "x": 62.923,
+          "y": 324.381,
+          "z_agl": 1.5,
+          "inside_evaluation_area": true,
+          "source": "geometry",
+          "note": "separation corner of a 15.2 m building",
+          "cfd": [
+            62.923,
+            324.381,
+            1.5
+          ]
+        },
+        {
+          "name": "narrow_spaces_011_z1p5",
+          "category": "narrow_spaces",
+          "x": 533.094,
+          "y": 358.606,
+          "z_agl": 1.5,
+          "inside_evaluation_area": false,
+          "source": "geometry",
+          "note": "notch, width < 8 m, building height 100.9 m",
+          "cfd": [
+            533.094,
+            358.606,
+            1.5
+          ]
+        },
+        {
+          "name": "narrow_spaces_011_z50p4697",
+          "category": "narrow_spaces",
+          "x": 533.094,
+          "y": 358.606,
+          "z_agl": 50.47,
+          "inside_evaluation_area": false,
+          "source": "geometry",
+          "note": "notch, width < 8 m, building height 100.9 m",
+          "cfd": [
+            533.094,
+            358.606,
+            50.47
+          ]
+        },
+        {
+          "name": "narrow_spaces_011_z90p8456",
+          "category": "narrow_spaces",
+          "x": 533.094,
+          "y": 358.606,
+          "z_agl": 90.846,
+          "inside_evaluation_area": false,
+          "source": "geometry",
+          "note": "notch, width < 8 m, building height 100.9 m",
+          "cfd": [
+            533.094,
+            358.606,
+            90.846
+          ]
+        },
+        {
+          "name": "corners_031_z1p5",
+          "category": "corners",
+          "x": 577.907,
+          "y": 364.366,
+          "z_agl": 1.5,
+          "inside_evaluation_area": false,
+          "source": "geometry",
+          "note": "separation corner of a 63.1 m building",
+          "cfd": [
+            577.907,
+            364.366,
+            1.5
+          ]
+        },
+        {
+          "name": "corners_032_z1p5",
+          "category": "corners",
+          "x": 112.914,
+          "y": 254.582,
+          "z_agl": 1.5,
+          "inside_evaluation_area": true,
+          "source": "geometry",
+          "note": "separation corner of a 15.2 m building",
+          "cfd": [
+            112.914,
+            254.582,
+            1.5
+          ]
+        },
+        {
+          "name": "corners_033_z1p5",
+          "category": "corners",
+          "x": 571.597,
+          "y": 301.228,
+          "z_agl": 1.5,
+          "inside_evaluation_area": false,
+          "source": "geometry",
+          "note": "separation corner of a 63.1 m building",
+          "cfd": [
+            571.597,
+            301.228,
+            1.5
+          ]
+        },
+        {
+          "name": "narrow_spaces_012_z1p5",
+          "category": "narrow_spaces",
+          "x": 277.232,
+          "y": -119.901,
+          "z_agl": 1.5,
+          "inside_evaluation_area": true,
+          "source": "geometry",
+          "note": "notch, width < 8 m, building height 15.6 m",
+          "cfd": [
+            277.232,
+            -119.901,
+            1.5
+          ]
+        },
+        {
+          "name": "narrow_spaces_012_z7p8125",
+          "category": "narrow_spaces",
+          "x": 277.232,
+          "y": -119.901,
+          "z_agl": 7.812,
+          "inside_evaluation_area": true,
+          "source": "geometry",
+          "note": "notch, width < 8 m, building height 15.6 m",
+          "cfd": [
+            277.232,
+            -119.901,
+            7.812
+          ]
+        },
+        {
+          "name": "narrow_spaces_012_z14p0625",
+          "category": "narrow_spaces",
+          "x": 277.232,
+          "y": -119.901,
+          "z_agl": 14.062,
+          "inside_evaluation_area": true,
+          "source": "geometry",
+          "note": "notch, width < 8 m, building height 15.6 m",
+          "cfd": [
+            277.232,
+            -119.901,
+            14.062
+          ]
+        },
+        {
+          "name": "narrow_spaces_013_z1p5",
+          "category": "narrow_spaces",
+          "x": 478.577,
+          "y": 334.576,
+          "z_agl": 1.5,
+          "inside_evaluation_area": false,
+          "source": "geometry",
+          "note": "notch, width < 8 m, building height 100.9 m",
+          "cfd": [
+            478.577,
+            334.576,
+            1.5
+          ]
+        },
+        {
+          "name": "narrow_spaces_013_z50p4697",
+          "category": "narrow_spaces",
+          "x": 478.577,
+          "y": 334.576,
+          "z_agl": 50.47,
+          "inside_evaluation_area": false,
+          "source": "geometry",
+          "note": "notch, width < 8 m, building height 100.9 m",
+          "cfd": [
+            478.577,
+            334.576,
+            50.47
+          ]
+        },
+        {
+          "name": "narrow_spaces_013_z90p8456",
+          "category": "narrow_spaces",
+          "x": 478.577,
+          "y": 334.576,
+          "z_agl": 90.846,
+          "inside_evaluation_area": false,
+          "source": "geometry",
+          "note": "notch, width < 8 m, building height 100.9 m",
+          "cfd": [
+            478.577,
+            334.576,
+            90.846
+          ]
+        },
+        {
+          "name": "narrow_spaces_014_z1p5",
+          "category": "narrow_spaces",
+          "x": 248.58,
+          "y": -148.826,
+          "z_agl": 1.5,
+          "inside_evaluation_area": true,
+          "source": "geometry",
+          "note": "notch, width < 8 m, building height 15.6 m",
+          "cfd": [
+            248.58,
+            -148.826,
+            1.5
+          ]
+        },
+        {
+          "name": "narrow_spaces_014_z7p8125",
+          "category": "narrow_spaces",
+          "x": 248.58,
+          "y": -148.826,
+          "z_agl": 7.812,
+          "inside_evaluation_area": true,
+          "source": "geometry",
+          "note": "notch, width < 8 m, building height 15.6 m",
+          "cfd": [
+            248.58,
+            -148.826,
+            7.812
+          ]
+        },
+        {
+          "name": "narrow_spaces_014_z14p0625",
+          "category": "narrow_spaces",
+          "x": 248.58,
+          "y": -148.826,
+          "z_agl": 14.062,
+          "inside_evaluation_area": true,
+          "source": "geometry",
+          "note": "notch, width < 8 m, building height 15.6 m",
+          "cfd": [
+            248.58,
+            -148.826,
+            14.062
+          ]
+        },
+        {
+          "name": "narrow_spaces_015_z1p5",
+          "category": "narrow_spaces",
+          "x": 531.936,
+          "y": 411.693,
+          "z_agl": 1.5,
+          "inside_evaluation_area": false,
+          "source": "geometry",
+          "note": "gap between buildings, width 6.6 m, lower building 73.7 m",
+          "cfd": [
+            531.936,
+            411.693,
+            1.5
+          ]
+        },
+        {
+          "name": "narrow_spaces_015_z36p8646",
+          "category": "narrow_spaces",
+          "x": 531.936,
+          "y": 411.693,
+          "z_agl": 36.865,
+          "inside_evaluation_area": false,
+          "source": "geometry",
+          "note": "gap between buildings, width 6.6 m, lower building 73.7 m",
+          "cfd": [
+            531.936,
+            411.693,
+            36.865
+          ]
+        },
+        {
+          "name": "narrow_spaces_015_z66p3564",
+          "category": "narrow_spaces",
+          "x": 531.936,
+          "y": 411.693,
+          "z_agl": 66.356,
+          "inside_evaluation_area": false,
+          "source": "geometry",
+          "note": "gap between buildings, width 6.6 m, lower building 73.7 m",
+          "cfd": [
+            531.936,
+            411.693,
+            66.356
+          ]
+        },
+        {
+          "name": "narrow_spaces_016_z1p5",
+          "category": "narrow_spaces",
+          "x": 113.847,
+          "y": 106.589,
+          "z_agl": 1.5,
+          "inside_evaluation_area": true,
+          "source": "geometry",
+          "note": "notch, width < 8 m, building height 14.8 m",
+          "cfd": [
+            113.847,
+            106.589,
+            1.5
+          ]
+        },
+        {
+          "name": "narrow_spaces_016_z7p3948",
+          "category": "narrow_spaces",
+          "x": 113.847,
+          "y": 106.589,
+          "z_agl": 7.395,
+          "inside_evaluation_area": true,
+          "source": "geometry",
+          "note": "notch, width < 8 m, building height 14.8 m",
+          "cfd": [
+            113.847,
+            106.589,
+            7.395
+          ]
+        },
+        {
+          "name": "narrow_spaces_016_z13p3106",
+          "category": "narrow_spaces",
+          "x": 113.847,
+          "y": 106.589,
+          "z_agl": 13.311,
+          "inside_evaluation_area": true,
+          "source": "geometry",
+          "note": "notch, width < 8 m, building height 14.8 m",
+          "cfd": [
+            113.847,
+            106.589,
+            13.311
+          ]
+        },
+        {
+          "name": "narrow_spaces_017_z1p5",
+          "category": "narrow_spaces",
+          "x": 555.447,
+          "y": 426.02,
+          "z_agl": 1.5,
+          "inside_evaluation_area": false,
+          "source": "geometry",
+          "note": "notch, width < 8 m, building height 73.7 m",
+          "cfd": [
+            555.447,
+            426.02,
+            1.5
+          ]
+        },
+        {
+          "name": "narrow_spaces_017_z36p8646",
+          "category": "narrow_spaces",
+          "x": 555.447,
+          "y": 426.02,
+          "z_agl": 36.865,
+          "inside_evaluation_area": false,
+          "source": "geometry",
+          "note": "notch, width < 8 m, building height 73.7 m",
+          "cfd": [
+            555.447,
+            426.02,
+            36.865
+          ]
+        },
+        {
+          "name": "narrow_spaces_017_z66p3564",
+          "category": "narrow_spaces",
+          "x": 555.447,
+          "y": 426.02,
+          "z_agl": 66.356,
+          "inside_evaluation_area": false,
+          "source": "geometry",
+          "note": "notch, width < 8 m, building height 73.7 m",
+          "cfd": [
+            555.447,
+            426.02,
+            66.356
+          ]
+        },
+        {
+          "name": "narrow_spaces_018_z1p5",
+          "category": "narrow_spaces",
+          "x": 95.376,
+          "y": -139.361,
+          "z_agl": 1.5,
+          "inside_evaluation_area": true,
+          "source": "geometry",
+          "note": "notch, width < 8 m, building height 14.6 m",
+          "cfd": [
+            95.376,
+            -139.361,
+            1.5
+          ]
+        },
+        {
+          "name": "narrow_spaces_018_z7p2992",
+          "category": "narrow_spaces",
+          "x": 95.376,
+          "y": -139.361,
+          "z_agl": 7.299,
+          "inside_evaluation_area": true,
+          "source": "geometry",
+          "note": "notch, width < 8 m, building height 14.6 m",
+          "cfd": [
+            95.376,
+            -139.361,
+            7.299
+          ]
+        },
+        {
+          "name": "narrow_spaces_018_z13p1386",
+          "category": "narrow_spaces",
+          "x": 95.376,
+          "y": -139.361,
+          "z_agl": 13.139,
+          "inside_evaluation_area": true,
+          "source": "geometry",
+          "note": "notch, width < 8 m, building height 14.6 m",
+          "cfd": [
+            95.376,
+            -139.361,
+            13.139
+          ]
+        },
+        {
+          "name": "narrow_spaces_019_z1p5",
+          "category": "narrow_spaces",
+          "x": 562.245,
+          "y": 436.046,
+          "z_agl": 1.5,
+          "inside_evaluation_area": false,
+          "source": "geometry",
+          "note": "notch, width < 8 m, building height 73.7 m",
+          "cfd": [
+            562.245,
+            436.046,
+            1.5
+          ]
+        },
+        {
+          "name": "narrow_spaces_019_z36p8646",
+          "category": "narrow_spaces",
+          "x": 562.245,
+          "y": 436.046,
+          "z_agl": 36.865,
+          "inside_evaluation_area": false,
+          "source": "geometry",
+          "note": "notch, width < 8 m, building height 73.7 m",
+          "cfd": [
+            562.245,
+            436.046,
+            36.865
+          ]
+        },
+        {
+          "name": "narrow_spaces_019_z66p3564",
+          "category": "narrow_spaces",
+          "x": 562.245,
+          "y": 436.046,
+          "z_agl": 66.356,
+          "inside_evaluation_area": false,
+          "source": "geometry",
+          "note": "notch, width < 8 m, building height 73.7 m",
+          "cfd": [
+            562.245,
+            436.046,
+            66.356
+          ]
+        },
+        {
+          "name": "narrow_spaces_020_z1p5",
+          "category": "narrow_spaces",
+          "x": 105.679,
+          "y": -141.206,
+          "z_agl": 1.5,
+          "inside_evaluation_area": true,
+          "source": "geometry",
+          "note": "notch, width < 8 m, building height 14.6 m",
+          "cfd": [
+            105.679,
+            -141.206,
+            1.5
+          ]
+        },
+        {
+          "name": "narrow_spaces_020_z7p2992",
+          "category": "narrow_spaces",
+          "x": 105.679,
+          "y": -141.206,
+          "z_agl": 7.299,
+          "inside_evaluation_area": true,
+          "source": "geometry",
+          "note": "notch, width < 8 m, building height 14.6 m",
+          "cfd": [
+            105.679,
+            -141.206,
+            7.299
+          ]
+        },
+        {
+          "name": "narrow_spaces_020_z13p1386",
+          "category": "narrow_spaces",
+          "x": 105.679,
+          "y": -141.206,
+          "z_agl": 13.139,
+          "inside_evaluation_area": true,
+          "source": "geometry",
+          "note": "notch, width < 8 m, building height 14.6 m",
+          "cfd": [
+            105.679,
+            -141.206,
+            13.139
+          ]
+        },
+        {
+          "name": "narrow_spaces_021_z1p5",
+          "category": "narrow_spaces",
+          "x": 547.851,
+          "y": 408.466,
+          "z_agl": 1.5,
+          "inside_evaluation_area": false,
+          "source": "geometry",
+          "note": "notch, width < 8 m, building height 73.7 m",
+          "cfd": [
+            547.851,
+            408.466,
+            1.5
+          ]
+        },
+        {
+          "name": "narrow_spaces_021_z36p8646",
+          "category": "narrow_spaces",
+          "x": 547.851,
+          "y": 408.466,
+          "z_agl": 36.865,
+          "inside_evaluation_area": false,
+          "source": "geometry",
+          "note": "notch, width < 8 m, building height 73.7 m",
+          "cfd": [
+            547.851,
+            408.466,
+            36.865
+          ]
+        },
+        {
+          "name": "narrow_spaces_021_z66p3564",
+          "category": "narrow_spaces",
+          "x": 547.851,
+          "y": 408.466,
+          "z_agl": 66.356,
+          "inside_evaluation_area": false,
+          "source": "geometry",
+          "note": "notch, width < 8 m, building height 73.7 m",
+          "cfd": [
+            547.851,
+            408.466,
+            66.356
+          ]
+        },
+        {
+          "name": "narrow_spaces_022_z1p5",
+          "category": "narrow_spaces",
+          "x": 104.126,
+          "y": -180.029,
+          "z_agl": 1.5,
+          "inside_evaluation_area": true,
+          "source": "geometry",
+          "note": "notch, width < 8 m, building height 14.6 m",
+          "cfd": [
+            104.126,
+            -180.029,
+            1.5
+          ]
+        },
+        {
+          "name": "narrow_spaces_022_z7p2992",
+          "category": "narrow_spaces",
+          "x": 104.126,
+          "y": -180.029,
+          "z_agl": 7.299,
+          "inside_evaluation_area": true,
+          "source": "geometry",
+          "note": "notch, width < 8 m, building height 14.6 m",
+          "cfd": [
+            104.126,
+            -180.029,
+            7.299
+          ]
+        },
+        {
+          "name": "narrow_spaces_022_z13p1386",
+          "category": "narrow_spaces",
+          "x": 104.126,
+          "y": -180.029,
+          "z_agl": 13.139,
+          "inside_evaluation_area": true,
+          "source": "geometry",
+          "note": "notch, width < 8 m, building height 14.6 m",
+          "cfd": [
+            104.126,
+            -180.029,
+            13.139
+          ]
+        },
+        {
+          "name": "narrow_spaces_023_z1p5",
+          "category": "narrow_spaces",
+          "x": 547.343,
+          "y": 323.897,
+          "z_agl": 1.5,
+          "inside_evaluation_area": false,
+          "source": "geometry",
+          "note": "gap between buildings, width 4.3 m, lower building 63.1 m",
+          "cfd": [
+            547.343,
+            323.897,
+            1.5
+          ]
+        },
+        {
+          "name": "narrow_spaces_023_z31p5468",
+          "category": "narrow_spaces",
+          "x": 547.343,
+          "y": 323.897,
+          "z_agl": 31.547,
+          "inside_evaluation_area": false,
+          "source": "geometry",
+          "note": "gap between buildings, width 4.3 m, lower building 63.1 m",
+          "cfd": [
+            547.343,
+            323.897,
+            31.547
+          ]
+        },
+        {
+          "name": "narrow_spaces_023_z56p7843",
+          "category": "narrow_spaces",
+          "x": 547.343,
+          "y": 323.897,
+          "z_agl": 56.784,
+          "inside_evaluation_area": false,
+          "source": "geometry",
+          "note": "gap between buildings, width 4.3 m, lower building 63.1 m",
+          "cfd": [
+            547.343,
+            323.897,
+            56.784
+          ]
+        },
+        {
+          "name": "narrow_spaces_024_z1p5",
+          "category": "narrow_spaces",
+          "x": 89.837,
+          "y": -96.328,
+          "z_agl": 1.5,
+          "inside_evaluation_area": true,
+          "source": "geometry",
+          "note": "notch, width < 8 m, building height 14.1 m",
+          "cfd": [
+            89.837,
+            -96.328,
+            1.5
+          ]
+        },
+        {
+          "name": "narrow_spaces_024_z7p06425",
+          "category": "narrow_spaces",
+          "x": 89.837,
+          "y": -96.328,
+          "z_agl": 7.064,
+          "inside_evaluation_area": true,
+          "source": "geometry",
+          "note": "notch, width < 8 m, building height 14.1 m",
+          "cfd": [
+            89.837,
+            -96.328,
+            7.064
+          ]
+        },
+        {
+          "name": "narrow_spaces_024_z12p7157",
+          "category": "narrow_spaces",
+          "x": 89.837,
+          "y": -96.328,
+          "z_agl": 12.716,
+          "inside_evaluation_area": true,
+          "source": "geometry",
+          "note": "notch, width < 8 m, building height 14.1 m",
+          "cfd": [
+            89.837,
+            -96.328,
+            12.716
+          ]
+        },
+        {
+          "name": "narrow_spaces_025_z1p5",
+          "category": "narrow_spaces",
+          "x": 591.864,
+          "y": 352.677,
+          "z_agl": 1.5,
+          "inside_evaluation_area": false,
+          "source": "geometry",
+          "note": "gap between buildings, width 4.7 m, lower building 63.1 m",
+          "cfd": [
+            591.864,
+            352.677,
+            1.5
+          ]
+        },
+        {
+          "name": "narrow_spaces_025_z31p5468",
+          "category": "narrow_spaces",
+          "x": 591.864,
+          "y": 352.677,
+          "z_agl": 31.547,
+          "inside_evaluation_area": false,
+          "source": "geometry",
+          "note": "gap between buildings, width 4.7 m, lower building 63.1 m",
+          "cfd": [
+            591.864,
+            352.677,
+            31.547
+          ]
+        },
+        {
+          "name": "narrow_spaces_025_z56p7843",
+          "category": "narrow_spaces",
+          "x": 591.864,
+          "y": 352.677,
+          "z_agl": 56.784,
+          "inside_evaluation_area": false,
+          "source": "geometry",
+          "note": "gap between buildings, width 4.7 m, lower building 63.1 m",
+          "cfd": [
+            591.864,
+            352.677,
+            56.784
+          ]
+        },
+        {
+          "name": "narrow_spaces_026_z1p5",
+          "category": "narrow_spaces",
+          "x": -9.22,
+          "y": 141.53,
+          "z_agl": 1.5,
+          "inside_evaluation_area": true,
+          "source": "geometry",
+          "note": "notch, width < 8 m, building height 13.7 m",
+          "cfd": [
+            -9.22,
+            141.53,
+            1.5
+          ]
+        },
+        {
+          "name": "narrow_spaces_026_z6p8342",
+          "category": "narrow_spaces",
+          "x": -9.22,
+          "y": 141.53,
+          "z_agl": 6.834,
+          "inside_evaluation_area": true,
+          "source": "geometry",
+          "note": "notch, width < 8 m, building height 13.7 m",
+          "cfd": [
+            -9.22,
+            141.53,
+            6.834
+          ]
+        },
+        {
+          "name": "narrow_spaces_026_z12p3016",
+          "category": "narrow_spaces",
+          "x": -9.22,
+          "y": 141.53,
+          "z_agl": 12.302,
+          "inside_evaluation_area": true,
+          "source": "geometry",
+          "note": "notch, width < 8 m, building height 13.7 m",
+          "cfd": [
+            -9.22,
+            141.53,
+            12.302
+          ]
+        }
+      ],
+      "dropped_outside_domain": 0,
+      "stats": {
+        "candidates": {
+          "narrow_spaces": 502,
+          "high_sigma": 114,
+          "high_speed": 114,
+          "corners": 40,
+          "wakes": 20,
+          "open": 150
+        },
+        "accepted": {
+          "narrow_spaces": 26,
+          "high_sigma": 20,
+          "high_speed": 20,
+          "corners": 33,
+          "wakes": 13,
+          "open": 2
+        },
+        "dropped_inside_building": 20,
+        "preliminary_result": {
+          "path": "data/preliminary/USJ_270W_snapavg2001-3000_1p5m.csv",
+          "sha256": "ca9e3a7770b6b78ba6452bca15f8ef5db54bbd82c8162b674713b481eeefac8e"
+        },
+        "points_by_category": {
+          "narrow_spaces": 78,
+          "high_sigma": 20,
+          "high_speed": 20,
+          "corners": 33,
+          "wakes": 13,
+          "open": 2
+        },
+        "points_inside_evaluation_area": 105,
+        "points_outside_evaluation_area": 61,
+        "candidates_skipped": {
+          "outside_evaluation_area_cap": 0,
+          "too_close_to_accepted_point": 151,
+          "all_heights_inside_building": 16
+        },
+        "max_category_share": 0.4,
+        "selection_order": "fewest points first (category priority on ties): narrow_spaces, high_sigma, high_speed, corners, wakes, open",
+        "n_points": 166,
+        "max_points": 150,
+        "n_reserve": 16,
+        "n_locations_outside_evaluation_area": 37,
+        "use_for_convergence": false
+      },
+      "fluid_check": null,
+      "use_for_convergence": false
+    },
+    "storage": {
+      "purge_write": 2,
+      "keep_latest": 2,
+      "keep_iterations": [],
+      "plane_snapshot_interval": 20,
+      "plane_snapshot_start": 2001,
+      "keep_decomposed": false,
+      "min_free_disk_gb_vm": 2.0,
+      "min_free_disk_gb_host": 5.0,
+      "disk_check_interval_s": 60.0,
+      "min_free_memory_mb": 100.0,
+      "archive": {
+        "target_dir": "outputs/archive/vm_cases",
+        "compress": "zstd",
+        "delete_after_verify": false
+      }
+    }
+  },
+  "status": "completed_not_converged",
+  "mesh_preflight": {
+    "snappy_memory_bytes": 5657339800.0,
+    "solver_memory_bytes": 6160666000.0,
+    "mesh_disk_bytes": 431246620.0,
+    "basis": "per-cell memory/disk measured on USJ 2026-12-01..04 (Foundation 13)",
+    "cells_upper": 3080333,
+    "cells_before_removal_upper": 4040957,
+    "vm_memory": {
+      "mem_total": 5139054592,
+      "mem_available": 4749717504,
+      "swap_total": 2147479552,
+      "swap_free": 2125008896
+    },
+    "vm_free_bytes": 5305970688,
+    "ok": true,
+    "reasons": [],
+    "warnings": [
+      "snappyHexMesh: estimated memory 5.27 GB > available RAM 4.42 GB (swap will be used)",
+      "solver: estimated memory 5.74 GB > available RAM 4.42 GB (swap will be used)"
+    ]
+  },
+  "mesh_check": {
+    "ok": true,
+    "n_cells": 2588895,
+    "max_non_orthogonality": 72.136231,
+    "max_skewness": 3.5710911,
+    "failed_checks": 0,
+    "flagged_lines": [],
+    "copied_from": "USJ_270deg_80994664"
+  },
+  "mesh_source": {
+    "source": "USJ_270deg_80994664",
+    "identical_files_checked": {
+      "system/blockMeshDict": "5312b2d9536fcfa8a72a441a6e4af35dcf9a6dcd14ce94907110c268d3b2e3df",
+      "system/snappyHexMeshDict": "a58dcac842dca5e6f00ee74eb236a9c9b66f1d37d1ea887956592f5ecefcd55e",
+      "constant/geometry/buildings.stl": "90d577990b86688da805a43458b3efe6644f843865aac9a8ab74bbfdd9d3c520",
+      "constant/geometry/gaps.stl": "348b3648daea861623af359da2d7c511e14e5697cf55e6c142f6f31ae17d59b5",
+      "constant/geometry/notches.stl": "540bce9aeff79c5dbf034e5ce5c50d7ce240c1b3ab79f18f552d973a9704ca39"
+    },
+    "checked_report_keys": [
+      "direction_deg",
+      "frame",
+      "domain.rotation_deg",
+      "domain.extent",
+      "domain.cells_blockMesh",
+      "domain.first_cell_height",
+      "domain.z_ratio",
+      "domain.inside_point"
+    ],
+    "polyMesh_sha256_of_file_list": "1056e5a9bc57315d1d5c516bebda0a9b8fc5bf78dc9c51e92f6f1d2cbec3a7bb",
+    "polyMesh_files": 10,
+    "mesh": "hard-linked from the source (read only); checkMesh sets kept separate",
+    "source_unchanged_after_copy": true,
+    "n_cells": 2588895,
+    "source_n_cells": 2588895,
+    "initial_fields": "new (this case's 0/), nothing inherited"
+  },
+  "monitors": {
+    "n_points": 150,
+    "n_checked": 166,
+    "n_in_fluid_cells": 152,
+    "n_used": 150,
+    "n_reserve_unused": 2,
+    "dropped_not_in_mesh": [
+      "narrow_spaces_009_z1p5",
+      "narrow_spaces_009_z50p4697",
+      "narrow_spaces_009_z90p8456",
+      "narrow_spaces_012_z1p5",
+      "narrow_spaces_012_z7p8125",
+      "narrow_spaces_012_z14p0625",
+      "narrow_spaces_014_z1p5",
+      "narrow_spaces_014_z7p8125",
+      "narrow_spaces_014_z14p0625",
+      "narrow_spaces_020_z1p5",
+      "narrow_spaces_020_z7p2992",
+      "narrow_spaces_020_z13p1386",
+      "narrow_spaces_026_z1p5",
+      "narrow_spaces_026_z6p8342"
+    ],
+    "method": "foamPostProcess probes at time 0 on the actual mesh",
+    "use_for_convergence": false
+  },
+  "storage_preflight": {
+    "vm_bytes": 2074002675.0,
+    "host_bytes": 1193778375.0,
+    "bytes_per_write": 220056075.0,
+    "n_writes_on_vm": 4,
+    "plane_snapshots": 50,
+    "basis": "per-cell sizes measured on USJ 2026-12-02 (Foundation 13)",
+    "n_cells": 2588895,
+    "vm_free_bytes": 5289869312,
+    "host_free_bytes": 14781915136,
+    "vm_needed_GB": 1.932,
+    "host_needed_GB": 1.112,
+    "vm_free_GB": 4.93,
+    "host_free_GB": 13.77,
+    "min_free_vm_GB": 2.0,
+    "min_free_host_GB": 5.0,
+    "ok": true,
+    "reasons": []
+  },
+  "divergence_watch": {
+    "nan_inf": true,
+    "continuity_sum_local_limit": 1.0,
+    "max_speed": 118.29115017959315,
+    "factor": 3.0,
+    "inflow_speed_at_domain_top": 39.430383393197715,
+    "domain_top_m": 894.3539999999999,
+    "speed_check_after_iterations": 50,
+    "restart": false
+  },
+  "divergence": null,
+  "divergence_watch_solver": {
+    "start_iteration": "1",
+    "last_iteration": "3000",
+    "speed_check_active": true,
+    "speed_check_after_iterations": 50,
+    "threshold_m_s": 118.29115017959315,
+    "n_speed_checks": 2951,
+    "first_speed_check": {
+      "iteration": "50",
+      "max_U": 41.826933,
+      "location": "48.111789 -420.57923 70.193714"
+    },
+    "max_speed_seen": {
+      "iteration": "50",
+      "max_U": 41.826933,
+      "location": "48.111789 -420.57923 70.193714"
+    }
+  },
+  "storage_solver": {
+    "kept": [],
+    "missing_kept": [],
+    "events": [],
+    "resources": {
+      "samples": 1717,
+      "min_available_mb": 55.0,
+      "max_used_mb": 4845.0,
+      "max_swap_used_mb": 1079.0,
+      "min_available_plus_swap_free_mb": 1428.0,
+      "min_vm_free_gb": 3.434307098388672,
+      "min_host_free_gb": 11.043933868408203
+    },
+    "resource_log": "cases/USJ_270deg_f06bd406/logs/resources.solver.csv"
+  },
+  "convergence": {
+    "converged": false,
+    "residuals_ok": false,
+    "probes_ok": true,
+    "continuity_ok": true,
+    "final_residuals": {
+      "p": 0.0020260138,
+      "U": 0.00013327198,
+      "k": 4.3199898e-05,
+      "epsilon": 2.1631773e-06
+    },
+    "probe_variation": [
+      0.003072844183842462,
+      5.4775367849999176e-05,
+      6.196253558125262e-06
+    ],
+    "n_iterations": 3000,
+    "reasons": [
+      "p initial residual 2.03e-03 > 1.0e-04",
+      "U initial residual 1.33e-04 > 1.0e-05",
+      "k initial residual 4.32e-05 > 1.0e-05"
+    ],
+    "residual_status": {
+      "p": "not_converged",
+      "U": "not_converged",
+      "k": "not_converged",
+      "epsilon": "below_threshold"
+    },
+    "notes": []
+  },
+  "abl_profile_check": {
+    "inlet": [
+      {
+        "z": 1.5,
+        "U_sim": 16.154864003995662,
+        "U_theory": 12.015238657895036,
+        "rel_error": 0.34453126267121953
+      },
+      {
+        "z": 3.0,
+        "U_sim": 16.154864003995662,
+        "U_theory": 14.881462756840335,
+        "rel_error": 0.08556962900505208
+      },
+      {
+        "z": 5.0,
+        "U_sim": 16.154864003995662,
+        "U_theory": 17.038886063219845,
+        "rel_error": -0.05188262049198354
+      },
+      {
+        "z": 10.0,
+        "U_sim": 20.89921947179984,
+        "U_theory": 20.0,
+        "rel_error": 0.04496097358999194
+      },
+      {
+        "z": 20.0,
+        "U_sim": 23.361858216129196,
+        "U_theory": 22.982303013351565,
+        "rel_error": 0.0165151074092587
+      },
+      {
+        "z": 40.0,
+        "U_sim": 26.405403183233346,
+        "U_theory": 25.975319194520335,
+        "rel_error": 0.016557409188786436
+      },
+      {
+        "z": 80.0,
+        "U_sim": 29.402713484851965,
+        "U_theory": 28.973722019482093,
+        "rel_error": 0.014806225623391294
+      }
+    ],
+    "far": [
+      {
+        "z": 1.5,
+        "U_sim": 16.213270291203113,
+        "U_theory": 12.015238657895036,
+        "rel_error": 0.34939228032308883
+      },
+      {
+        "z": 3.0,
+        "U_sim": 16.213270291203113,
+        "U_theory": 14.881462756840335,
+        "rel_error": 0.08949439689660924
+      },
+      {
+        "z": 5.0,
+        "U_sim": 16.213270291203113,
+        "U_theory": 17.038886063219845,
+        "rel_error": -0.04845479739423267
+      },
+      {
+        "z": 10.0,
+        "U_sim": 21.00066146560236,
+        "U_theory": 20.0,
+        "rel_error": 0.05003307328011797
+      },
+      {
+        "z": 20.0,
+        "U_sim": 23.599286572298837,
+        "U_theory": 22.982303013351565,
+        "rel_error": 0.02684602838056897
+      },
+      {
+        "z": 40.0,
+        "U_sim": 26.88254362745225,
+        "U_theory": 25.975319194520335,
+        "rel_error": 0.03492640171764667
+      },
+      {
+        "z": 80.0,
+        "U_sim": 30.03332748816704,
+        "U_theory": 28.973722019482093,
+        "rel_error": 0.03657125818948845
+      }
+    ]
+  },
+  "plane_snapshots": {
+    "start": 2001,
+    "interval": 20,
+    "first_iteration": 0,
+    "last_iteration": 3000,
+    "planned_last_iteration": 3000,
+    "n_found": 50,
+    "n_expected": 50,
+    "complete": true,
+    "missing": []
+  },
+  "monitoring": {
+    "window": [
+      1501.0,
+      3000.0
+    ],
+    "n_iterations": 1500,
+    "note": "iterations are pseudo-time (SIMPLE), not physical time; not used for convergence",
+    "n_points": 150,
+    "n_invalid": 0,
+    "n_std_above_threshold": 1,
+    "threshold_m_s": 0.5,
+    "points": [
+      {
+        "name": "narrow_spaces_001_z1p5",
+        "category": "narrow_spaces",
+        "inside_evaluation_area": true,
+        "x": -274.029,
+        "y": -36.291,
+        "z_agl": 1.5,
+        "mean": 0.2027115593752341,
+        "std": 0.00012131466161776627,
+        "half_diff": -1.6408341672408122e-05,
+        "max": 0.20306121711562844
+      },
+      {
+        "name": "narrow_spaces_001_z22p5328",
+        "category": "narrow_spaces",
+        "inside_evaluation_area": true,
+        "x": -274.029,
+        "y": -36.291,
+        "z_agl": 22.533,
+        "mean": 0.44868996302896463,
+        "std": 0.00044009028545733173,
+        "half_diff": 9.204819311037227e-05,
+        "max": 0.44960999051110295
+      },
+      {
+        "name": "narrow_spaces_001_z40p5591",
+        "category": "narrow_spaces",
+        "inside_evaluation_area": true,
+        "x": -274.029,
+        "y": -36.291,
+        "z_agl": 40.559,
+        "mean": 0.7467871250750168,
+        "std": 0.00010714637177270784,
+        "half_diff": 2.746005899989523e-05,
+        "max": 0.7470776390289086
+      },
+      {
+        "name": "high_sigma_001_z1p5",
+        "category": "high_sigma",
+        "inside_evaluation_area": true,
+        "x": -245.0,
+        "y": 169.0,
+        "z_agl": 1.5,
+        "mean": 3.98623135810075,
+        "std": 0.5109902657211808,
+        "half_diff": 0.0036495532229308125,
+        "max": 4.686156802069143
+      },
+      {
+        "name": "high_speed_001_z1p5",
+        "category": "high_speed",
+        "inside_evaluation_area": true,
+        "x": -271.0,
+        "y": -77.0,
+        "z_agl": 1.5,
+        "mean": 13.830753511979774,
+        "std": 6.369432772189883e-05,
+        "half_diff": -4.999905280911321e-06,
+        "max": 13.830892078745958
+      },
+      {
+        "name": "corners_001_z1p5",
+        "category": "corners",
+        "inside_evaluation_area": true,
+        "x": -304.286,
+        "y": 9.549,
+        "z_agl": 1.5,
+        "mean": 14.452281893972268,
+        "std": 0.0002247088892732177,
+        "half_diff": 6.415952441329864e-06,
+        "max": 14.452832426470748
+      },
+      {
+        "name": "wakes_001_z1p5",
+        "category": "wakes",
+        "inside_evaluation_area": true,
+        "x": -191.346,
+        "y": -29.724,
+        "z_agl": 1.5,
+        "mean": 4.140375156825401,
+        "std": 7.112954445343796e-05,
+        "half_diff": -3.0603460885458844e-06,
+        "max": 4.140582083724187
+      },
+      {
+        "name": "open_001_z1p5",
+        "category": "open",
+        "inside_evaluation_area": true,
+        "x": 1.5,
+        "y": -46.5,
+        "z_agl": 1.5,
+        "mean": 12.488717885583409,
+        "std": 0.00013960845835883157,
+        "half_diff": -7.217300846207308e-05,
+        "max": 12.489029516760697
+      },
+      {
+        "name": "high_sigma_002_z1p5",
+        "category": "high_sigma",
+        "inside_evaluation_area": true,
+        "x": -193.0,
+        "y": 155.0,
+        "z_agl": 1.5,
+        "mean": 2.37111762277166,
+        "std": 0.24378158443354836,
+        "half_diff": 0.0028101818823276226,
+        "max": 2.707445725558516
+      },
+      {
+        "name": "high_speed_002_z1p5",
+        "category": "high_speed",
+        "inside_evaluation_area": true,
+        "x": -235.0,
+        "y": 255.0,
+        "z_agl": 1.5,
+        "mean": 15.054662764727977,
+        "std": 0.0011052528790075125,
+        "half_diff": 3.45688949625611e-05,
+        "max": 15.05635725515006
+      },
+      {
+        "name": "corners_002_z1p5",
+        "category": "corners",
+        "inside_evaluation_area": false,
+        "x": 524.681,
+        "y": 319.099,
+        "z_agl": 1.5,
+        "mean": 12.52790191751461,
+        "std": 0.0015653417565391658,
+        "half_diff": -0.00040205937145643134,
+        "max": 12.53111715384703
+      },
+      {
+        "name": "wakes_002_z1p5",
+        "category": "wakes",
+        "inside_evaluation_area": false,
+        "x": 345.1,
+        "y": -273.292,
+        "z_agl": 1.5,
+        "mean": 10.666911806848615,
+        "std": 0.003529128956113688,
+        "half_diff": -0.00027344120022654295,
+        "max": 10.674589260853907
+      },
+      {
+        "name": "open_002_z1p5",
+        "category": "open",
+        "inside_evaluation_area": true,
+        "x": -40.5,
+        "y": -49.5,
+        "z_agl": 1.5,
+        "mean": 12.417344506891512,
+        "std": 0.0001420651944817722,
+        "half_diff": -7.01861454519559e-05,
+        "max": 12.417684360835763
+      },
+      {
+        "name": "high_sigma_003_z1p5",
+        "category": "high_sigma",
+        "inside_evaluation_area": true,
+        "x": -177.0,
+        "y": 139.0,
+        "z_agl": 1.5,
+        "mean": 3.689427490656358,
+        "std": 0.1803489005391946,
+        "half_diff": 0.0016695937231085978,
+        "max": 3.940628845821619
+      },
+      {
+        "name": "high_speed_003_z1p5",
+        "category": "high_speed",
+        "inside_evaluation_area": true,
+        "x": 135.0,
+        "y": -65.0,
+        "z_agl": 1.5,
+        "mean": 13.396877468939472,
+        "std": 0.0005617554327867995,
+        "half_diff": -0.00017457527505015946,
+        "max": 13.398001976116001
+      },
+      {
+        "name": "corners_003_z1p5",
+        "category": "corners",
+        "inside_evaluation_area": true,
+        "x": -246.941,
+        "y": -81.989,
+        "z_agl": 1.5,
+        "mean": 10.699376203881851,
+        "std": 0.00012806564582553613,
+        "half_diff": -1.6434951223942562e-05,
+        "max": 10.699660932045704
+      },
+      {
+        "name": "wakes_003_z1p5",
+        "category": "wakes",
+        "inside_evaluation_area": true,
+        "x": -101.215,
+        "y": -29.724,
+        "z_agl": 1.5,
+        "mean": 5.95520303599858,
+        "std": 6.610107925106439e-05,
+        "half_diff": -6.44581194464422e-06,
+        "max": 5.955358691383729
+      },
+      {
+        "name": "narrow_spaces_002_z1p5",
+        "category": "narrow_spaces",
+        "inside_evaluation_area": true,
+        "x": -258.688,
+        "y": -52.507,
+        "z_agl": 1.5,
+        "mean": 0.44324953045864096,
+        "std": 0.0027478452069372096,
+        "half_diff": -8.425819523638634e-05,
+        "max": 0.4478722472308676
+      },
+      {
+        "name": "narrow_spaces_002_z22p5328",
+        "category": "narrow_spaces",
+        "inside_evaluation_area": true,
+        "x": -258.688,
+        "y": -52.507,
+        "z_agl": 22.533,
+        "mean": 1.046734730809633,
+        "std": 0.00014567496752007365,
+        "half_diff": -1.958394643120087e-05,
+        "max": 1.047095884026727
+      },
+      {
+        "name": "narrow_spaces_002_z40p5591",
+        "category": "narrow_spaces",
+        "inside_evaluation_area": true,
+        "x": -258.688,
+        "y": -52.507,
+        "z_agl": 40.559,
+        "mean": 1.6768301225908553,
+        "std": 0.00018208441459550439,
+        "half_diff": 5.077957738741645e-07,
+        "max": 1.6772035007702437
+      },
+      {
+        "name": "high_sigma_004_z1p5",
+        "category": "high_sigma",
+        "inside_evaluation_area": true,
+        "x": -211.0,
+        "y": 197.0,
+        "z_agl": 1.5,
+        "mean": 1.0156823176606513,
+        "std": 0.09649185466526103,
+        "half_diff": 0.0012254405325087259,
+        "max": 1.15634584052586
+      },
+      {
+        "name": "high_speed_004_z1p5",
+        "category": "high_speed",
+        "inside_evaluation_area": true,
+        "x": -233.0,
+        "y": -95.0,
+        "z_agl": 1.5,
+        "mean": 13.416057559348628,
+        "std": 0.00013981019288835595,
+        "half_diff": -3.126381054485705e-06,
+        "max": 13.41631059717988
+      },
+      {
+        "name": "corners_004_z1p5",
+        "category": "corners",
+        "inside_evaluation_area": false,
+        "x": 511.017,
+        "y": 223.247,
+        "z_agl": 1.5,
+        "mean": 8.734075296260324,
+        "std": 0.028990325475323857,
+        "half_diff": -0.033697720179095114,
+        "max": 8.821117895987976
+      },
+      {
+        "name": "wakes_004_z1p5",
+        "category": "wakes",
+        "inside_evaluation_area": false,
+        "x": 390.553,
+        "y": -250.165,
+        "z_agl": 1.5,
+        "mean": 7.896864955698143,
+        "std": 0.005949931272145823,
+        "half_diff": -0.00015084051588676317,
+        "max": 7.9088036111383735
+      },
+      {
+        "name": "high_sigma_005_z1p5",
+        "category": "high_sigma",
+        "inside_evaluation_area": true,
+        "x": 109.0,
+        "y": -89.0,
+        "z_agl": 1.5,
+        "mean": 7.305110084601026,
+        "std": 0.10952765878178214,
+        "half_diff": 0.003753463469251983,
+        "max": 7.448537268940932
+      },
+      {
+        "name": "high_speed_005_z1p5",
+        "category": "high_speed",
+        "inside_evaluation_area": true,
+        "x": -183.0,
+        "y": -263.0,
+        "z_agl": 1.5,
+        "mean": 14.329736239434885,
+        "std": 0.0001868401173355697,
+        "half_diff": -1.0947854702791915e-05,
+        "max": 14.330121071667833
+      },
+      {
+        "name": "corners_005_z1p5",
+        "category": "corners",
+        "inside_evaluation_area": true,
+        "x": 2.241,
+        "y": -244.924,
+        "z_agl": 1.5,
+        "mean": 4.837055173798895,
+        "std": 0.0014820425720240267,
+        "half_diff": 1.4731004428725214e-05,
+        "max": 4.839880983338472
+      },
+      {
+        "name": "wakes_005_z1p5",
+        "category": "wakes",
+        "inside_evaluation_area": false,
+        "x": 429.647,
+        "y": -250.165,
+        "z_agl": 1.5,
+        "mean": 8.571099716297102,
+        "std": 0.0057948193206068775,
+        "half_diff": -8.518561405423952e-05,
+        "max": 8.582391548646417
+      },
+      {
+        "name": "high_sigma_006_z1p5",
+        "category": "high_sigma",
+        "inside_evaluation_area": true,
+        "x": -243.0,
+        "y": 135.0,
+        "z_agl": 1.5,
+        "mean": 1.1638567869428438,
+        "std": 0.03158295945516113,
+        "half_diff": -0.0004197208418488252,
+        "max": 1.2082774318913418
+      },
+      {
+        "name": "high_speed_006_z1p5",
+        "category": "high_speed",
+        "inside_evaluation_area": true,
+        "x": -37.0,
+        "y": -295.0,
+        "z_agl": 1.5,
+        "mean": 13.861050949295864,
+        "std": 0.0012930258421317425,
+        "half_diff": -3.961210200742471e-05,
+        "max": 13.863617379326453
+      },
+      {
+        "name": "corners_006_z1p5",
+        "category": "corners",
+        "inside_evaluation_area": true,
+        "x": 18.717,
+        "y": -310.491,
+        "z_agl": 1.5,
+        "mean": 8.347799536768667,
+        "std": 0.0026151513509563573,
+        "half_diff": -3.6104457210583973e-05,
+        "max": 8.352306894346587
+      },
+      {
+        "name": "wakes_006_z1p5",
+        "category": "wakes",
+        "inside_evaluation_area": true,
+        "x": 138.315,
+        "y": -280.06,
+        "z_agl": 1.5,
+        "mean": 8.474532051771753,
+        "std": 0.010075818151679197,
+        "half_diff": 0.0002327193656359583,
+        "max": 8.4920978483979
+      },
+      {
+        "name": "narrow_spaces_003_z1p5",
+        "category": "narrow_spaces",
+        "inside_evaluation_area": false,
+        "x": 485.393,
+        "y": 266.47,
+        "z_agl": 1.5,
+        "mean": 15.081788941871661,
+        "std": 0.009193960140375943,
+        "half_diff": 0.00023125080565122857,
+        "max": 15.104395851689464
+      },
+      {
+        "name": "narrow_spaces_003_z58p3715",
+        "category": "narrow_spaces",
+        "inside_evaluation_area": false,
+        "x": 485.393,
+        "y": 266.47,
+        "z_agl": 58.371,
+        "mean": 9.33529394900311,
+        "std": 0.0054803002931040476,
+        "half_diff": -0.0006586766616738515,
+        "max": 9.348702246021968
+      },
+      {
+        "name": "narrow_spaces_003_z105p069",
+        "category": "narrow_spaces",
+        "inside_evaluation_area": false,
+        "x": 485.393,
+        "y": 266.47,
+        "z_agl": 105.069,
+        "mean": 26.642346043792447,
+        "std": 0.0010872313140166472,
+        "half_diff": -0.00034133922603629685,
+        "max": 26.644797779121912
+      },
+      {
+        "name": "high_sigma_007_z1p5",
+        "category": "high_sigma",
+        "inside_evaluation_area": true,
+        "x": -105.0,
+        "y": 143.0,
+        "z_agl": 1.5,
+        "mean": 5.913677952280948,
+        "std": 0.020069161731048255,
+        "half_diff": -0.000263728300204491,
+        "max": 5.942388715459604
+      },
+      {
+        "name": "high_speed_007_z1p5",
+        "category": "high_speed",
+        "inside_evaluation_area": true,
+        "x": -243.0,
+        "y": 123.0,
+        "z_agl": 1.5,
+        "mean": 13.376758648557654,
+        "std": 0.01451272200498653,
+        "half_diff": 0.00020122187557802818,
+        "max": 13.397410347636617
+      },
+      {
+        "name": "corners_007_z1p5",
+        "category": "corners",
+        "inside_evaluation_area": false,
+        "x": 502.859,
+        "y": 216.168,
+        "z_agl": 1.5,
+        "mean": 3.9640279127455154,
+        "std": 0.011024300308692577,
+        "half_diff": -0.01009146695440366,
+        "max": 4.003653243302796
+      },
+      {
+        "name": "wakes_007_z1p5",
+        "category": "wakes",
+        "inside_evaluation_area": false,
+        "x": -163.147,
+        "y": 354.42,
+        "z_agl": 1.5,
+        "mean": 5.362948911284948,
+        "std": 7.304793938671455e-05,
+        "half_diff": -6.480622724680529e-06,
+        "max": 5.363158156512584
+      },
+      {
+        "name": "high_sigma_008_z1p5",
+        "category": "high_sigma",
+        "inside_evaluation_area": true,
+        "x": 131.0,
+        "y": -113.0,
+        "z_agl": 1.5,
+        "mean": 1.4074898174366282,
+        "std": 0.005800045889417432,
+        "half_diff": -0.00041791722552853017,
+        "max": 1.4166101277546879
+      },
+      {
+        "name": "high_speed_008_z1p5",
+        "category": "high_speed",
+        "inside_evaluation_area": true,
+        "x": 123.0,
+        "y": 13.0,
+        "z_agl": 1.5,
+        "mean": 13.632858985818219,
+        "std": 0.00015782106845899083,
+        "half_diff": -4.4544281351477366e-05,
+        "max": 13.63325894832869
+      },
+      {
+        "name": "corners_008_z1p5",
+        "category": "corners",
+        "inside_evaluation_area": true,
+        "x": 270.158,
+        "y": -263.906,
+        "z_agl": 1.5,
+        "mean": 5.644422362786532,
+        "std": 0.0037880153765351325,
+        "half_diff": -4.474936209852842e-05,
+        "max": 5.652223945124578
+      },
+      {
+        "name": "wakes_008_z1p5",
+        "category": "wakes",
+        "inside_evaluation_area": false,
+        "x": -124.736,
+        "y": 354.42,
+        "z_agl": 1.5,
+        "mean": 6.83466235863886,
+        "std": 0.00014528879759342626,
+        "half_diff": -7.209034065169817e-05,
+        "max": 6.834974358744084
+      },
+      {
+        "name": "high_sigma_009_z1p5",
+        "category": "high_sigma",
+        "inside_evaluation_area": true,
+        "x": 47.0,
+        "y": -259.0,
+        "z_agl": 1.5,
+        "mean": 6.269523777015568,
+        "std": 0.011096916579876413,
+        "half_diff": 0.00040749119660876687,
+        "max": 6.291161541239242
+      },
+      {
+        "name": "high_speed_009_z1p5",
+        "category": "high_speed",
+        "inside_evaluation_area": true,
+        "x": -281.0,
+        "y": 77.0,
+        "z_agl": 1.5,
+        "mean": 11.691583005584793,
+        "std": 0.00044141721404366045,
+        "half_diff": 2.558210143277506e-06,
+        "max": 11.692654740332548
+      },
+      {
+        "name": "corners_009_z1p5",
+        "category": "corners",
+        "inside_evaluation_area": false,
+        "x": 484.758,
+        "y": 313.494,
+        "z_agl": 1.5,
+        "mean": 0.41930145625514326,
+        "std": 0.0022654636593090814,
+        "half_diff": -0.00018798132332992212,
+        "max": 0.42614803397824214
+      },
+      {
+        "name": "wakes_009_z1p5",
+        "category": "wakes",
+        "inside_evaluation_area": true,
+        "x": 297.642,
+        "y": 121.905,
+        "z_agl": 1.5,
+        "mean": 7.094490309846085,
+        "std": 0.0002231822139675264,
+        "half_diff": -4.217725642430281e-05,
+        "max": 7.095034580911501
+      },
+      {
+        "name": "narrow_spaces_004_z1p5",
+        "category": "narrow_spaces",
+        "inside_evaluation_area": true,
+        "x": -264.504,
+        "y": -60.765,
+        "z_agl": 1.5,
+        "mean": 2.719978304140842,
+        "std": 1.1035291282223585e-05,
+        "half_diff": -4.885705977564214e-07,
+        "max": 2.7200042299041263
+      },
+      {
+        "name": "narrow_spaces_004_z22p5328",
+        "category": "narrow_spaces",
+        "inside_evaluation_area": true,
+        "x": -264.504,
+        "y": -60.765,
+        "z_agl": 22.533,
+        "mean": 7.906189085304139,
+        "std": 3.1640214355726496e-05,
+        "half_diff": -3.6947722694691265e-06,
+        "max": 7.906257296539183
+      },
+      {
+        "name": "narrow_spaces_004_z40p5591",
+        "category": "narrow_spaces",
+        "inside_evaluation_area": true,
+        "x": -264.504,
+        "y": -60.765,
+        "z_agl": 40.559,
+        "mean": 9.315144852362469,
+        "std": 3.471186683693837e-05,
+        "half_diff": -6.4578161893535935e-06,
+        "max": 9.31523413173624
+      },
+      {
+        "name": "high_sigma_010_z1p5",
+        "category": "high_sigma",
+        "inside_evaluation_area": true,
+        "x": 173.0,
+        "y": -299.0,
+        "z_agl": 1.5,
+        "mean": 7.997392116625153,
+        "std": 0.016354286181121398,
+        "half_diff": 0.00046194054297465925,
+        "max": 8.028081171108608
+      },
+      {
+        "name": "high_speed_010_z1p5",
+        "category": "high_speed",
+        "inside_evaluation_area": true,
+        "x": -15.0,
+        "y": 129.0,
+        "z_agl": 1.5,
+        "mean": 12.325925407085387,
+        "std": 0.0004775740079812158,
+        "half_diff": 1.557000230967276e-05,
+        "max": 12.32673286307776
+      },
+      {
+        "name": "corners_010_z1p5",
+        "category": "corners",
+        "inside_evaluation_area": false,
+        "x": 454.237,
+        "y": 225.266,
+        "z_agl": 1.5,
+        "mean": 4.7263750114269,
+        "std": 0.0020801184546168673,
+        "half_diff": 0.0005736681418264666,
+        "max": 4.729449338862664
+      },
+      {
+        "name": "wakes_010_z1p5",
+        "category": "wakes",
+        "inside_evaluation_area": true,
+        "x": 136.001,
+        "y": 289.538,
+        "z_agl": 1.5,
+        "mean": 4.184031549602484,
+        "std": 0.00013378785944164628,
+        "half_diff": -4.844605027809479e-05,
+        "max": 4.184303254622665
+      },
+      {
+        "name": "high_sigma_011_z1p5",
+        "category": "high_sigma",
+        "inside_evaluation_area": true,
+        "x": -237.0,
+        "y": 87.0,
+        "z_agl": 1.5,
+        "mean": 4.034093697558773,
+        "std": 0.00616897795421685,
+        "half_diff": 7.95070858705671e-05,
+        "max": 4.043175896071274
+      },
+      {
+        "name": "high_speed_011_z1p5",
+        "category": "high_speed",
+        "inside_evaluation_area": true,
+        "x": -271.0,
+        "y": 107.0,
+        "z_agl": 1.5,
+        "mean": 10.90042307674107,
+        "std": 0.0005915595651671575,
+        "half_diff": -1.8182783353637433e-05,
+        "max": 10.90148282572803
+      },
+      {
+        "name": "corners_011_z1p5",
+        "category": "corners",
+        "inside_evaluation_area": true,
+        "x": 346.299,
+        "y": -194.827,
+        "z_agl": 1.5,
+        "mean": 8.346419839283046,
+        "std": 0.0044900840989264305,
+        "half_diff": 6.446595095077612e-05,
+        "max": 8.354237446809686
+      },
+      {
+        "name": "wakes_011_z1p5",
+        "category": "wakes",
+        "inside_evaluation_area": true,
+        "x": 166.464,
+        "y": 289.538,
+        "z_agl": 1.5,
+        "mean": 2.398599756123459,
+        "std": 0.0007425782519199382,
+        "half_diff": 0.00020642327672337757,
+        "max": 2.3996820194856348
+      },
+      {
+        "name": "high_sigma_012_z1p5",
+        "category": "high_sigma",
+        "inside_evaluation_area": true,
+        "x": 239.0,
+        "y": -295.0,
+        "z_agl": 1.5,
+        "mean": 7.383071625465047,
+        "std": 0.011543136368608133,
+        "half_diff": 0.00021197447396836822,
+        "max": 7.404757850531555
+      },
+      {
+        "name": "high_speed_012_z1p5",
+        "category": "high_speed",
+        "inside_evaluation_area": true,
+        "x": 263.0,
+        "y": -61.0,
+        "z_agl": 1.5,
+        "mean": 12.381141112464155,
+        "std": 0.00024474482156104177,
+        "half_diff": 0.00017351569033863257,
+        "max": 12.381814519065445
+      },
+      {
+        "name": "corners_012_z1p5",
+        "category": "corners",
+        "inside_evaluation_area": false,
+        "x": 514.342,
+        "y": 416.961,
+        "z_agl": 1.5,
+        "mean": 16.31077149842698,
+        "std": 0.004995044898127593,
+        "half_diff": -0.0007982093155156633,
+        "max": 16.321469666032087
+      },
+      {
+        "name": "wakes_012_z1p5",
+        "category": "wakes",
+        "inside_evaluation_area": false,
+        "x": 321.577,
+        "y": -112.261,
+        "z_agl": 1.5,
+        "mean": 3.1105515571526317,
+        "std": 0.00044036439896163673,
+        "half_diff": -7.584341996702548e-05,
+        "max": 3.1117335226759546
+      },
+      {
+        "name": "narrow_spaces_005_z1p5",
+        "category": "narrow_spaces",
+        "inside_evaluation_area": false,
+        "x": 354.837,
+        "y": 305.158,
+        "z_agl": 1.5,
+        "mean": 4.1265934181004384,
+        "std": 0.000422523701006311,
+        "half_diff": -0.00014641503849155413,
+        "max": 4.12743399831979
+      },
+      {
+        "name": "narrow_spaces_005_z50p4697",
+        "category": "narrow_spaces",
+        "inside_evaluation_area": false,
+        "x": 354.837,
+        "y": 305.158,
+        "z_agl": 50.47,
+        "mean": 6.6631921374842555,
+        "std": 0.0004264008656373045,
+        "half_diff": 4.60127495394147e-06,
+        "max": 6.663984802542301
+      },
+      {
+        "name": "narrow_spaces_005_z90p8456",
+        "category": "narrow_spaces",
+        "inside_evaluation_area": false,
+        "x": 354.837,
+        "y": 305.158,
+        "z_agl": 90.846,
+        "mean": 7.166159371089368,
+        "std": 0.0004036258983296699,
+        "half_diff": -3.765648449505221e-05,
+        "max": 7.166978301883729
+      },
+      {
+        "name": "high_sigma_013_z1p5",
+        "category": "high_sigma",
+        "inside_evaluation_area": true,
+        "x": 153.0,
+        "y": -269.0,
+        "z_agl": 1.5,
+        "mean": 4.987893923471476,
+        "std": 0.011490559026047242,
+        "half_diff": 0.0003282708530853995,
+        "max": 5.0068093991677785
+      },
+      {
+        "name": "high_speed_013_z1p5",
+        "category": "high_speed",
+        "inside_evaluation_area": true,
+        "x": -273.0,
+        "y": 147.0,
+        "z_agl": 1.5,
+        "mean": 11.291364318541225,
+        "std": 0.0040504874522192015,
+        "half_diff": -7.890679323985239e-05,
+        "max": 11.297201502340211
+      },
+      {
+        "name": "corners_013_z1p5",
+        "category": "corners",
+        "inside_evaluation_area": true,
+        "x": 282.796,
+        "y": -306.521,
+        "z_agl": 1.5,
+        "mean": 12.151522607271122,
+        "std": 0.007133641045902491,
+        "half_diff": -8.425239549048058e-05,
+        "max": 12.165790623894468
+      },
+      {
+        "name": "wakes_013_z1p5",
+        "category": "wakes",
+        "inside_evaluation_area": false,
+        "x": 352.827,
+        "y": -112.261,
+        "z_agl": 1.5,
+        "mean": 2.669405667773638,
+        "std": 0.0007577859439732362,
+        "half_diff": -0.0003166514502690454,
+        "max": 2.6714510336375104
+      },
+      {
+        "name": "high_sigma_014_z1p5",
+        "category": "high_sigma",
+        "inside_evaluation_area": true,
+        "x": 51.0,
+        "y": -291.0,
+        "z_agl": 1.5,
+        "mean": 3.4373561341089176,
+        "std": 0.007713559350418644,
+        "half_diff": 4.141207540175884e-05,
+        "max": 3.45245834474549
+      },
+      {
+        "name": "high_speed_014_z1p5",
+        "category": "high_speed",
+        "inside_evaluation_area": true,
+        "x": -95.0,
+        "y": -163.0,
+        "z_agl": 1.5,
+        "mean": 10.903725444266096,
+        "std": 0.00020992772657488844,
+        "half_diff": -1.5709262708440974e-05,
+        "max": 10.904164051446566
+      },
+      {
+        "name": "corners_014_z1p5",
+        "category": "corners",
+        "inside_evaluation_area": false,
+        "x": 370.083,
+        "y": 283.821,
+        "z_agl": 1.5,
+        "mean": 6.655472390264729,
+        "std": 0.00047261821186386256,
+        "half_diff": 0.00020470985862619528,
+        "max": 6.656489040483547
+      },
+      {
+        "name": "high_sigma_015_z1p5",
+        "category": "high_sigma",
+        "inside_evaluation_area": true,
+        "x": -281.0,
+        "y": -299.0,
+        "z_agl": 1.5,
+        "mean": 3.2312558910531455,
+        "std": 0.0002052562534632352,
+        "half_diff": -4.8593099005511675e-05,
+        "max": 3.2316618177210668
+      },
+      {
+        "name": "high_speed_015_z1p5",
+        "category": "high_speed",
+        "inside_evaluation_area": true,
+        "x": -107.0,
+        "y": -257.0,
+        "z_agl": 1.5,
+        "mean": 10.63363035517054,
+        "std": 0.00025325208473965993,
+        "half_diff": -3.262389721925274e-05,
+        "max": 10.634168943258986
+      },
+      {
+        "name": "corners_015_z1p5",
+        "category": "corners",
+        "inside_evaluation_area": true,
+        "x": -220.375,
+        "y": 417.758,
+        "z_agl": 1.5,
+        "mean": 13.355939005546878,
+        "std": 8.43662272397907e-05,
+        "half_diff": -3.608060914572775e-05,
+        "max": 13.356139665294108
+      },
+      {
+        "name": "narrow_spaces_006_z1p5",
+        "category": "narrow_spaces",
+        "inside_evaluation_area": true,
+        "x": -289.66,
+        "y": -45.491,
+        "z_agl": 1.5,
+        "mean": 3.7425828254542908,
+        "std": 2.8786001374401842e-05,
+        "half_diff": -1.7240143721508616e-06,
+        "max": 3.7426485889117576
+      },
+      {
+        "name": "narrow_spaces_006_z22p5328",
+        "category": "narrow_spaces",
+        "inside_evaluation_area": true,
+        "x": -289.66,
+        "y": -45.491,
+        "z_agl": 22.533,
+        "mean": 4.654880900548971,
+        "std": 4.230830974469869e-05,
+        "half_diff": -5.285011008382412e-06,
+        "max": 4.654987810812695
+      },
+      {
+        "name": "narrow_spaces_006_z40p5591",
+        "category": "narrow_spaces",
+        "inside_evaluation_area": true,
+        "x": -289.66,
+        "y": -45.491,
+        "z_agl": 40.559,
+        "mean": 9.733415996766254,
+        "std": 3.9177336016286065e-05,
+        "half_diff": -4.190766421885428e-06,
+        "max": 9.733528488116951
+      },
+      {
+        "name": "high_sigma_016_z1p5",
+        "category": "high_sigma",
+        "inside_evaluation_area": true,
+        "x": 79.0,
+        "y": -225.0,
+        "z_agl": 1.5,
+        "mean": 2.257284388472822,
+        "std": 0.0068747206591321846,
+        "half_diff": -0.00014186394408266523,
+        "max": 2.271580300805705
+      },
+      {
+        "name": "high_speed_016_z1p5",
+        "category": "high_speed",
+        "inside_evaluation_area": true,
+        "x": 63.0,
+        "y": 69.0,
+        "z_agl": 1.5,
+        "mean": 10.631431467512945,
+        "std": 8.79722213653057e-05,
+        "half_diff": -8.089350565398945e-06,
+        "max": 10.63164369258611
+      },
+      {
+        "name": "corners_016_z1p5",
+        "category": "corners",
+        "inside_evaluation_area": false,
+        "x": 638.223,
+        "y": 240.765,
+        "z_agl": 1.5,
+        "mean": 9.47807221712372,
+        "std": 0.010082908698631,
+        "half_diff": 0.00017064571113500904,
+        "max": 9.496775635138127
+      },
+      {
+        "name": "high_sigma_017_z1p5",
+        "category": "high_sigma",
+        "inside_evaluation_area": true,
+        "x": 223.0,
+        "y": -203.0,
+        "z_agl": 1.5,
+        "mean": 1.293779298604185,
+        "std": 0.0039830070547254535,
+        "half_diff": -0.00014376874618937663,
+        "max": 1.3018981558121598
+      },
+      {
+        "name": "high_speed_017_z1p5",
+        "category": "high_speed",
+        "inside_evaluation_area": true,
+        "x": 171.0,
+        "y": 19.0,
+        "z_agl": 1.5,
+        "mean": 10.913060740971305,
+        "std": 0.00013684173301947044,
+        "half_diff": -1.600234586440763e-05,
+        "max": 10.913305969435704
+      },
+      {
+        "name": "corners_017_z1p5",
+        "category": "corners",
+        "inside_evaluation_area": true,
+        "x": -245.622,
+        "y": 290.807,
+        "z_agl": 1.5,
+        "mean": 13.167205031488436,
+        "std": 0.0004416174392899304,
+        "half_diff": 7.873022490834103e-05,
+        "max": 13.16808495799115
+      },
+      {
+        "name": "high_sigma_018_z1p5",
+        "category": "high_sigma",
+        "inside_evaluation_area": true,
+        "x": 299.0,
+        "y": -299.0,
+        "z_agl": 1.5,
+        "mean": 4.251491484294126,
+        "std": 0.005687852800803172,
+        "half_diff": -0.0003993793044871907,
+        "max": 4.264005581007565
+      },
+      {
+        "name": "high_speed_018_z1p5",
+        "category": "high_speed",
+        "inside_evaluation_area": true,
+        "x": 45.0,
+        "y": -233.0,
+        "z_agl": 1.5,
+        "mean": 9.956804665508951,
+        "std": 0.001332085017858321,
+        "half_diff": -9.452202527882037e-05,
+        "max": 9.959839795481624
+      },
+      {
+        "name": "corners_018_z1p5",
+        "category": "corners",
+        "inside_evaluation_area": false,
+        "x": 585.081,
+        "y": 137.685,
+        "z_agl": 1.5,
+        "mean": 9.278689397784362,
+        "std": 0.003363523319324731,
+        "half_diff": 0.00013908720485211745,
+        "max": 9.287452986734229
+      },
+      {
+        "name": "narrow_spaces_007_z1p5",
+        "category": "narrow_spaces",
+        "inside_evaluation_area": false,
+        "x": 412.755,
+        "y": 339.728,
+        "z_agl": 1.5,
+        "mean": 2.889858027318944,
+        "std": 0.00022891662181734267,
+        "half_diff": -9.078453157584931e-05,
+        "max": 2.890297643850776
+      },
+      {
+        "name": "narrow_spaces_007_z50p4697",
+        "category": "narrow_spaces",
+        "inside_evaluation_area": false,
+        "x": 412.755,
+        "y": 339.728,
+        "z_agl": 50.47,
+        "mean": 5.4350747033966185,
+        "std": 0.00039064908713192344,
+        "half_diff": -6.438121908747263e-05,
+        "max": 5.435760623105083
+      },
+      {
+        "name": "narrow_spaces_007_z90p8456",
+        "category": "narrow_spaces",
+        "inside_evaluation_area": false,
+        "x": 412.755,
+        "y": 339.728,
+        "z_agl": 90.846,
+        "mean": 12.934686567426548,
+        "std": 0.0009548957901138883,
+        "half_diff": -5.60778642260118e-05,
+        "max": 12.936573723059322
+      },
+      {
+        "name": "high_sigma_019_z1p5",
+        "category": "high_sigma",
+        "inside_evaluation_area": true,
+        "x": 97.0,
+        "y": -259.0,
+        "z_agl": 1.5,
+        "mean": 1.5231137471963536,
+        "std": 0.005077736863207473,
+        "half_diff": 9.978456315917761e-05,
+        "max": 1.5315789414585952
+      },
+      {
+        "name": "high_speed_019_z1p5",
+        "category": "high_speed",
+        "inside_evaluation_area": true,
+        "x": -183.0,
+        "y": -155.0,
+        "z_agl": 1.5,
+        "mean": 9.574691797468299,
+        "std": 0.0001060736811370358,
+        "half_diff": -1.6390017968603843e-05,
+        "max": 9.574927172297185
+      },
+      {
+        "name": "corners_019_z1p5",
+        "category": "corners",
+        "inside_evaluation_area": true,
+        "x": 234.037,
+        "y": 179.2,
+        "z_agl": 1.5,
+        "mean": 3.725895983551585,
+        "std": 0.0002708418360984988,
+        "half_diff": -5.483339482914573e-06,
+        "max": 3.726538423268816
+      },
+      {
+        "name": "high_sigma_020_z1p5",
+        "category": "high_sigma",
+        "inside_evaluation_area": true,
+        "x": -213.0,
+        "y": -295.0,
+        "z_agl": 1.5,
+        "mean": 2.416070149444417,
+        "std": 0.00015464096344615478,
+        "half_diff": -1.1079664212765294e-05,
+        "max": 2.4164180277415643
+      },
+      {
+        "name": "high_speed_020_z1p5",
+        "category": "high_speed",
+        "inside_evaluation_area": true,
+        "x": 93.0,
+        "y": -83.0,
+        "z_agl": 1.5,
+        "mean": 9.879061012971398,
+        "std": 0.0006698149292849682,
+        "half_diff": -9.11445946272238e-06,
+        "max": 9.880314485851335
+      },
+      {
+        "name": "corners_020_z1p5",
+        "category": "corners",
+        "inside_evaluation_area": false,
+        "x": 622.822,
+        "y": 432.204,
+        "z_agl": 1.5,
+        "mean": 1.9483615754336072,
+        "std": 0.22562901460795717,
+        "half_diff": -0.06666410549164703,
+        "max": 2.4758817110697504
+      },
+      {
+        "name": "corners_021_z1p5",
+        "category": "corners",
+        "inside_evaluation_area": false,
+        "x": 611.181,
+        "y": 343.02,
+        "z_agl": 1.5,
+        "mean": 4.09061911370006,
+        "std": 0.025455610732486766,
+        "half_diff": 0.0015917057648486832,
+        "max": 4.138738206878552
+      },
+      {
+        "name": "narrow_spaces_008_z1p5",
+        "category": "narrow_spaces",
+        "inside_evaluation_area": true,
+        "x": -8.773,
+        "y": -258.428,
+        "z_agl": 1.5,
+        "mean": 1.1733143672138364,
+        "std": 0.0009848341713858163,
+        "half_diff": -8.554277964423207e-06,
+        "max": 1.1750972638408974
+      },
+      {
+        "name": "narrow_spaces_008_z15p3374",
+        "category": "narrow_spaces",
+        "inside_evaluation_area": true,
+        "x": -8.773,
+        "y": -258.428,
+        "z_agl": 15.337,
+        "mean": 4.967645374954996,
+        "std": 0.00023962620362107912,
+        "half_diff": -3.2613118250424122e-06,
+        "max": 4.968128808931289
+      },
+      {
+        "name": "narrow_spaces_008_z27p6072",
+        "category": "narrow_spaces",
+        "inside_evaluation_area": true,
+        "x": -8.773,
+        "y": -258.428,
+        "z_agl": 27.607,
+        "mean": 10.542534744430002,
+        "std": 0.0004798436000255599,
+        "half_diff": -2.2597589252271177e-05,
+        "max": 10.543515113631996
+      },
+      {
+        "name": "corners_022_z1p5",
+        "category": "corners",
+        "inside_evaluation_area": false,
+        "x": 577.817,
+        "y": 458.751,
+        "z_agl": 1.5,
+        "mean": 23.085001159673713,
+        "std": 0.011616702954172439,
+        "half_diff": 0.0019106632306034044,
+        "max": 23.106922484644024
+      },
+      {
+        "name": "corners_023_z1p5",
+        "category": "corners",
+        "inside_evaluation_area": true,
+        "x": 307.946,
+        "y": 38.409,
+        "z_agl": 1.5,
+        "mean": 4.553579498023319,
+        "std": 0.00021168865393731998,
+        "half_diff": -4.827370955773347e-05,
+        "max": 4.554126820423711
+      },
+      {
+        "name": "corners_024_z1p5",
+        "category": "corners",
+        "inside_evaluation_area": true,
+        "x": 246.097,
+        "y": -65.786,
+        "z_agl": 1.5,
+        "mean": 7.00756594581422,
+        "std": 0.0004461002374863293,
+        "half_diff": -0.0004976803551324238,
+        "max": 7.008852957238979
+      },
+      {
+        "name": "corners_025_z1p5",
+        "category": "corners",
+        "inside_evaluation_area": false,
+        "x": 89.464,
+        "y": -384.05,
+        "z_agl": 1.5,
+        "mean": 9.964015579645942,
+        "std": 0.052646366482287286,
+        "half_diff": -0.0016556314936888583,
+        "max": 10.062956033662543
+      },
+      {
+        "name": "corners_026_z1p5",
+        "category": "corners",
+        "inside_evaluation_area": true,
+        "x": 218.561,
+        "y": -167.134,
+        "z_agl": 1.5,
+        "mean": 4.3567306704488695,
+        "std": 0.0007476853367724001,
+        "half_diff": 0.00012544834957139983,
+        "max": 4.358233843562556
+      },
+      {
+        "name": "corners_027_z1p5",
+        "category": "corners",
+        "inside_evaluation_area": false,
+        "x": -33.331,
+        "y": -508.777,
+        "z_agl": 1.5,
+        "mean": 18.55614756098596,
+        "std": 0.023614913137312517,
+        "half_diff": -0.0006898022995329711,
+        "max": 18.604229248873327
+      },
+      {
+        "name": "narrow_spaces_010_z1p5",
+        "category": "narrow_spaces",
+        "inside_evaluation_area": true,
+        "x": 23.651,
+        "y": -263.815,
+        "z_agl": 1.5,
+        "mean": 1.5429860492251803,
+        "std": 0.007155208684864881,
+        "half_diff": 3.346461605935325e-05,
+        "max": 1.557929062657595
+      },
+      {
+        "name": "narrow_spaces_010_z15p3374",
+        "category": "narrow_spaces",
+        "inside_evaluation_area": true,
+        "x": 23.651,
+        "y": -263.815,
+        "z_agl": 15.337,
+        "mean": 2.3563101888528735,
+        "std": 0.0038700534724555582,
+        "half_diff": 0.00023808414671178113,
+        "max": 2.363236343894649
+      },
+      {
+        "name": "narrow_spaces_010_z27p6072",
+        "category": "narrow_spaces",
+        "inside_evaluation_area": true,
+        "x": 23.651,
+        "y": -263.815,
+        "z_agl": 27.607,
+        "mean": 0.9098421741956741,
+        "std": 0.00056208562854685,
+        "half_diff": -6.121937023384483e-05,
+        "max": 0.9109118395021248
+      },
+      {
+        "name": "corners_028_z1p5",
+        "category": "corners",
+        "inside_evaluation_area": false,
+        "x": 533.133,
+        "y": 139.047,
+        "z_agl": 1.5,
+        "mean": 23.151899738877702,
+        "std": 0.001482535150801054,
+        "half_diff": -0.0002612777061692384,
+        "max": 23.155022151827477
+      },
+      {
+        "name": "corners_029_z1p5",
+        "category": "corners",
+        "inside_evaluation_area": false,
+        "x": 489.74,
+        "y": 20.42,
+        "z_agl": 1.5,
+        "mean": 2.483221373654995,
+        "std": 0.0027619676784206085,
+        "half_diff": -0.0005292534295060491,
+        "max": 2.4902873970601354
+      },
+      {
+        "name": "corners_030_z1p5",
+        "category": "corners",
+        "inside_evaluation_area": true,
+        "x": 62.923,
+        "y": 324.381,
+        "z_agl": 1.5,
+        "mean": 6.970795469230143,
+        "std": 6.235145494014973e-05,
+        "half_diff": -1.7410064874212594e-06,
+        "max": 6.970985916451372
+      },
+      {
+        "name": "narrow_spaces_011_z1p5",
+        "category": "narrow_spaces",
+        "inside_evaluation_area": false,
+        "x": 533.094,
+        "y": 358.606,
+        "z_agl": 1.5,
+        "mean": 2.9740735557742015,
+        "std": 0.028636912761871514,
+        "half_diff": -0.01164265597784464,
+        "max": 3.0489965526507907
+      },
+      {
+        "name": "narrow_spaces_011_z50p4697",
+        "category": "narrow_spaces",
+        "inside_evaluation_area": false,
+        "x": 533.094,
+        "y": 358.606,
+        "z_agl": 50.47,
+        "mean": 5.164159181025401,
+        "std": 0.044177183594098876,
+        "half_diff": -0.0003883551758550041,
+        "max": 5.233187207998977
+      },
+      {
+        "name": "narrow_spaces_011_z90p8456",
+        "category": "narrow_spaces",
+        "inside_evaluation_area": false,
+        "x": 533.094,
+        "y": 358.606,
+        "z_agl": 90.846,
+        "mean": 6.708747371196444,
+        "std": 0.013869760063547563,
+        "half_diff": 0.00015697581033258245,
+        "max": 6.731955258443788
+      },
+      {
+        "name": "corners_031_z1p5",
+        "category": "corners",
+        "inside_evaluation_area": false,
+        "x": 577.907,
+        "y": 364.366,
+        "z_agl": 1.5,
+        "mean": 5.612353726666329,
+        "std": 0.014048748784949735,
+        "half_diff": 0.0018202832776523792,
+        "max": 5.6418598389285854
+      },
+      {
+        "name": "corners_032_z1p5",
+        "category": "corners",
+        "inside_evaluation_area": true,
+        "x": 112.914,
+        "y": 254.582,
+        "z_agl": 1.5,
+        "mean": 1.4524291117862393,
+        "std": 0.0005971753094097821,
+        "half_diff": 0.00018249689345073428,
+        "max": 1.453455018468424
+      },
+      {
+        "name": "corners_033_z1p5",
+        "category": "corners",
+        "inside_evaluation_area": false,
+        "x": 571.597,
+        "y": 301.228,
+        "z_agl": 1.5,
+        "mean": 6.191598724719978,
+        "std": 0.019052954142599273,
+        "half_diff": -0.002176952549007183,
+        "max": 6.231069400478583
+      },
+      {
+        "name": "narrow_spaces_013_z1p5",
+        "category": "narrow_spaces",
+        "inside_evaluation_area": false,
+        "x": 478.577,
+        "y": 334.576,
+        "z_agl": 1.5,
+        "mean": 1.2698116855902883,
+        "std": 0.00018990770305509684,
+        "half_diff": -4.612270680937058e-06,
+        "max": 1.2703172610576672
+      },
+      {
+        "name": "narrow_spaces_013_z50p4697",
+        "category": "narrow_spaces",
+        "inside_evaluation_area": false,
+        "x": 478.577,
+        "y": 334.576,
+        "z_agl": 50.47,
+        "mean": 3.4661563611304165,
+        "std": 0.0012264688623238222,
+        "half_diff": -1.7386858400580962e-05,
+        "max": 3.4690105809360645
+      },
+      {
+        "name": "narrow_spaces_013_z90p8456",
+        "category": "narrow_spaces",
+        "inside_evaluation_area": false,
+        "x": 478.577,
+        "y": 334.576,
+        "z_agl": 90.846,
+        "mean": 4.432290047607258,
+        "std": 0.0010797158167500838,
+        "half_diff": -6.357457413841416e-07,
+        "max": 4.434510504743824
+      },
+      {
+        "name": "narrow_spaces_015_z1p5",
+        "category": "narrow_spaces",
+        "inside_evaluation_area": false,
+        "x": 531.936,
+        "y": 411.693,
+        "z_agl": 1.5,
+        "mean": 21.68443086989128,
+        "std": 0.021731375967467822,
+        "half_diff": -0.0019439905336149366,
+        "max": 21.73111793809214
+      },
+      {
+        "name": "narrow_spaces_015_z36p8646",
+        "category": "narrow_spaces",
+        "inside_evaluation_area": false,
+        "x": 531.936,
+        "y": 411.693,
+        "z_agl": 36.865,
+        "mean": 23.079465113423538,
+        "std": 0.014351546558939221,
+        "half_diff": -0.00048816838684828667,
+        "max": 23.111973746304336
+      },
+      {
+        "name": "narrow_spaces_015_z66p3564",
+        "category": "narrow_spaces",
+        "inside_evaluation_area": false,
+        "x": 531.936,
+        "y": 411.693,
+        "z_agl": 66.356,
+        "mean": 24.50605989004849,
+        "std": 0.01377604911321459,
+        "half_diff": -0.0010008447515019725,
+        "max": 24.53478753005441
+      },
+      {
+        "name": "narrow_spaces_016_z1p5",
+        "category": "narrow_spaces",
+        "inside_evaluation_area": true,
+        "x": 113.847,
+        "y": 106.589,
+        "z_agl": 1.5,
+        "mean": 0.3293977482191656,
+        "std": 0.00010971222849364215,
+        "half_diff": 1.679058281467416e-06,
+        "max": 0.32965782696549556
+      },
+      {
+        "name": "narrow_spaces_016_z7p3948",
+        "category": "narrow_spaces",
+        "inside_evaluation_area": true,
+        "x": 113.847,
+        "y": 106.589,
+        "z_agl": 7.395,
+        "mean": 1.154186123830964,
+        "std": 5.3810583780414236e-05,
+        "half_diff": 1.4487432061560668e-05,
+        "max": 1.1543188182090216
+      },
+      {
+        "name": "narrow_spaces_016_z13p3106",
+        "category": "narrow_spaces",
+        "inside_evaluation_area": true,
+        "x": 113.847,
+        "y": 106.589,
+        "z_agl": 13.311,
+        "mean": 1.003389359819727,
+        "std": 4.420291128326924e-05,
+        "half_diff": 1.5187289512663682e-06,
+        "max": 1.0035092139475126
+      },
+      {
+        "name": "narrow_spaces_017_z1p5",
+        "category": "narrow_spaces",
+        "inside_evaluation_area": false,
+        "x": 555.447,
+        "y": 426.02,
+        "z_agl": 1.5,
+        "mean": 1.8146705865058599,
+        "std": 0.001232005685913362,
+        "half_diff": -0.00028665152748375,
+        "max": 1.8175915909407308
+      },
+      {
+        "name": "narrow_spaces_017_z36p8646",
+        "category": "narrow_spaces",
+        "inside_evaluation_area": false,
+        "x": 555.447,
+        "y": 426.02,
+        "z_agl": 36.865,
+        "mean": 7.042775657775218,
+        "std": 0.0053616173629477066,
+        "half_diff": -0.0013351524091911315,
+        "max": 7.055666064680371
+      },
+      {
+        "name": "narrow_spaces_017_z66p3564",
+        "category": "narrow_spaces",
+        "inside_evaluation_area": false,
+        "x": 555.447,
+        "y": 426.02,
+        "z_agl": 66.356,
+        "mean": 9.133068610485205,
+        "std": 0.01850623306416096,
+        "half_diff": -0.0029362479521672924,
+        "max": 9.170128859096183
+      },
+      {
+        "name": "narrow_spaces_018_z1p5",
+        "category": "narrow_spaces",
+        "inside_evaluation_area": true,
+        "x": 95.376,
+        "y": -139.361,
+        "z_agl": 1.5,
+        "mean": 1.8626259116674047,
+        "std": 0.0004919519173274768,
+        "half_diff": -2.3261680199837542e-05,
+        "max": 1.8636386384000005
+      },
+      {
+        "name": "narrow_spaces_018_z7p2992",
+        "category": "narrow_spaces",
+        "inside_evaluation_area": true,
+        "x": 95.376,
+        "y": -139.361,
+        "z_agl": 7.299,
+        "mean": 5.214095508896671,
+        "std": 0.0002761940985303529,
+        "half_diff": -2.4686118836214632e-05,
+        "max": 5.214722102513333
+      },
+      {
+        "name": "narrow_spaces_018_z13p1386",
+        "category": "narrow_spaces",
+        "inside_evaluation_area": true,
+        "x": 95.376,
+        "y": -139.361,
+        "z_agl": 13.139,
+        "mean": 2.965049004494657,
+        "std": 9.53013010594258e-05,
+        "half_diff": -2.1021159813283674e-05,
+        "max": 2.9653045796693043
+      },
+      {
+        "name": "narrow_spaces_019_z1p5",
+        "category": "narrow_spaces",
+        "inside_evaluation_area": false,
+        "x": 562.245,
+        "y": 436.046,
+        "z_agl": 1.5,
+        "mean": 1.6933107395062927,
+        "std": 0.0055154232489955995,
+        "half_diff": -0.0002364666263712234,
+        "max": 1.703394956940822
+      },
+      {
+        "name": "narrow_spaces_019_z36p8646",
+        "category": "narrow_spaces",
+        "inside_evaluation_area": false,
+        "x": 562.245,
+        "y": 436.046,
+        "z_agl": 36.865,
+        "mean": 4.3675359171082855,
+        "std": 0.009653338392558969,
+        "half_diff": 0.0016370609194629182,
+        "max": 4.385037998043187
+      },
+      {
+        "name": "narrow_spaces_019_z66p3564",
+        "category": "narrow_spaces",
+        "inside_evaluation_area": false,
+        "x": 562.245,
+        "y": 436.046,
+        "z_agl": 66.356,
+        "mean": 9.921353341111262,
+        "std": 0.011840447660594977,
+        "half_diff": -0.002910580034040322,
+        "max": 9.947021382979926
+      },
+      {
+        "name": "narrow_spaces_021_z1p5",
+        "category": "narrow_spaces",
+        "inside_evaluation_area": false,
+        "x": 547.851,
+        "y": 408.466,
+        "z_agl": 1.5,
+        "mean": 2.8108761078374203,
+        "std": 0.007881968158731847,
+        "half_diff": 0.0003171341500736169,
+        "max": 2.8230352381829227
+      },
+      {
+        "name": "narrow_spaces_021_z36p8646",
+        "category": "narrow_spaces",
+        "inside_evaluation_area": false,
+        "x": 547.851,
+        "y": 408.466,
+        "z_agl": 36.865,
+        "mean": 2.2629146130292193,
+        "std": 0.004214986215139119,
+        "half_diff": 0.0006808093628807299,
+        "max": 2.2714195046835832
+      },
+      {
+        "name": "narrow_spaces_021_z66p3564",
+        "category": "narrow_spaces",
+        "inside_evaluation_area": false,
+        "x": 547.851,
+        "y": 408.466,
+        "z_agl": 66.356,
+        "mean": 5.549221171571833,
+        "std": 0.023367576759819875,
+        "half_diff": 0.001253213815820331,
+        "max": 5.5789593215235715
+      },
+      {
+        "name": "narrow_spaces_022_z1p5",
+        "category": "narrow_spaces",
+        "inside_evaluation_area": true,
+        "x": 104.126,
+        "y": -180.029,
+        "z_agl": 1.5,
+        "mean": 1.0936978856587796,
+        "std": 0.00010267098600984528,
+        "half_diff": 1.308852928261217e-07,
+        "max": 1.0939056449405933
+      },
+      {
+        "name": "narrow_spaces_022_z7p2992",
+        "category": "narrow_spaces",
+        "inside_evaluation_area": true,
+        "x": 104.126,
+        "y": -180.029,
+        "z_agl": 7.299,
+        "mean": 3.2633856589725063,
+        "std": 0.00048788798312708836,
+        "half_diff": -3.5645026272845826e-06,
+        "max": 3.2643214041094857
+      },
+      {
+        "name": "narrow_spaces_022_z13p1386",
+        "category": "narrow_spaces",
+        "inside_evaluation_area": true,
+        "x": 104.126,
+        "y": -180.029,
+        "z_agl": 13.139,
+        "mean": 8.486627805660364,
+        "std": 0.0005733023890342069,
+        "half_diff": 3.44489071579801e-06,
+        "max": 8.487833809670642
+      },
+      {
+        "name": "narrow_spaces_023_z1p5",
+        "category": "narrow_spaces",
+        "inside_evaluation_area": false,
+        "x": 547.343,
+        "y": 323.897,
+        "z_agl": 1.5,
+        "mean": 4.204593600342812,
+        "std": 0.03209244631108279,
+        "half_diff": 0.0011309723345336309,
+        "max": 4.263309568151602
+      },
+      {
+        "name": "narrow_spaces_023_z31p5468",
+        "category": "narrow_spaces",
+        "inside_evaluation_area": false,
+        "x": 547.343,
+        "y": 323.897,
+        "z_agl": 31.547,
+        "mean": 4.768390181216826,
+        "std": 0.01421159379736641,
+        "half_diff": 0.0010169263259198758,
+        "max": 4.792634647793338
+      },
+      {
+        "name": "narrow_spaces_023_z56p7843",
+        "category": "narrow_spaces",
+        "inside_evaluation_area": false,
+        "x": 547.343,
+        "y": 323.897,
+        "z_agl": 56.784,
+        "mean": 11.755791978475214,
+        "std": 0.03304152678601959,
+        "half_diff": -0.004886586488694888,
+        "max": 11.812341825402116
+      },
+      {
+        "name": "narrow_spaces_024_z1p5",
+        "category": "narrow_spaces",
+        "inside_evaluation_area": true,
+        "x": 89.837,
+        "y": -96.328,
+        "z_agl": 1.5,
+        "mean": 0.7149000557548022,
+        "std": 0.0010731297689968214,
+        "half_diff": -1.8329831101837613e-06,
+        "max": 0.716806688581913
+      },
+      {
+        "name": "narrow_spaces_024_z7p06425",
+        "category": "narrow_spaces",
+        "inside_evaluation_area": true,
+        "x": 89.837,
+        "y": -96.328,
+        "z_agl": 7.064,
+        "mean": 2.0308459956500875,
+        "std": 0.002101267988551725,
+        "half_diff": 4.40538657406897e-05,
+        "max": 2.034003345871247
+      },
+      {
+        "name": "narrow_spaces_024_z12p7157",
+        "category": "narrow_spaces",
+        "inside_evaluation_area": true,
+        "x": 89.837,
+        "y": -96.328,
+        "z_agl": 12.716,
+        "mean": 3.3079152549582505,
+        "std": 0.0010204008007350374,
+        "half_diff": 8.023862144490579e-06,
+        "max": 3.309271474889147
+      },
+      {
+        "name": "narrow_spaces_025_z1p5",
+        "category": "narrow_spaces",
+        "inside_evaluation_area": false,
+        "x": 591.864,
+        "y": 352.677,
+        "z_agl": 1.5,
+        "mean": 7.405132746199265,
+        "std": 0.023516150003702295,
+        "half_diff": -0.00047830503235246624,
+        "max": 7.45508412581373
+      },
+      {
+        "name": "narrow_spaces_025_z31p5468",
+        "category": "narrow_spaces",
+        "inside_evaluation_area": false,
+        "x": 591.864,
+        "y": 352.677,
+        "z_agl": 31.547,
+        "mean": 8.165672881588845,
+        "std": 0.025407172206184523,
+        "half_diff": 0.0013473342749996675,
+        "max": 8.216789870010961
+      }
+    ]
+  },
+  "post": {
+    "label": "USJ_270W_z0_0p1",
+    "status": "NOT CONVERGED",
+    "method": "steady",
+    "files": {
+      "png": "outputs/maps/USJ_270W_z0_0p1_1p5m.png",
+      "csv": "outputs/fields/USJ_270W_z0_0p1_1p5m.csv",
+      "geotiff": "outputs/fields/USJ_270W_z0_0p1_1p5m.tif"
+    },
+    "n_surface_samples": 95626,
+    "grid": {
+      "nx": 300,
+      "ny": 300,
+      "res": 2.0
+    },
+    "masked_fraction": 0.3212,
+    "V_stats": {
+      "min": 0.0,
+      "max": 13.852001768259157,
+      "mean": 4.5577384627675075
+    },
+    "inflow_speed_at_eval_height": 12.015238657895036,
+    "confidence": null
+  }
+}

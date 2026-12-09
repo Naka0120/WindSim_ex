@@ -1,0 +1,33 @@
+{
+ "files": {
+  "manifest": 197,
+  "archive": 197,
+  "mismatched": [],
+  "missing": [],
+  "extra": []
+ },
+ "symlinks": {
+  "manifest": 0,
+  "archive": 0,
+  "mismatched": [],
+  "missing": [],
+  "extra": []
+ },
+ "dirs": {
+  "manifest": 90,
+  "archive": 90,
+  "missing": [],
+  "extra": []
+ },
+ "other_entries": [],
+ "ok": true,
+ "archive": "outputs/archive/vm_cases/usj_mesh_c2_diverged.tar.zst",
+ "archive_bytes": 598020533,
+ "source_bytes": 1056552885,
+ "cases": [
+  "USJ_270deg_d1fa4bda"
+ ],
+ "workdir": "/home/ubuntu/windhazard_cases",
+ "seconds": 10.6,
+ "created": "2026-12-07 18:29:44"
+}

@@ -1,0 +1,13 @@
+same fvSchemes
+same fvSolution
+same decomposeParDict
+18c18
+< endTime         2000;
+---
+> endTime         3000;
+21,22c21,22
+< writeInterval   500;
+< purgeWrite      1;
+---
+> writeInterval   50;
+> purgeWrite      2;

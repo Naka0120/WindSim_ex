@@ -1,0 +1,188 @@
+# 全地域共通の初期パラメータ (schema: src/windhazard/config.py)
+# 分類コメント: [USER] ユーザー指定 / [DATA] 外部データ由来 / [SYSTEM] システム設定・計算
+# 地域設定ファイルは `extends: default.yaml` で本ファイルを継承し、差分のみ上書きする。
+# "auto" は計算前に必ず解決される。解決できない場合はエラーで停止する（推測値で続行しない）。
+
+target:
+  region_name: null            # [USER]
+  center_lat: null             # [USER] degree
+  center_lon: null             # [USER] degree
+  # [USER] 評価範囲 (風速マップを作る範囲)。種類:
+  #   {type: center_rect, width_ew_m, width_ns_m [, center_lat, center_lon]}  中心と東西・南北幅 (独立に指定)
+  #   {type: geojson, path}  WGS84 のポリゴン1つ
+  #   {type: bbox_local, xmin, xmax, ymin, ymax}  局所座標 (合成ケース用)
+  target_area: null
+  target_area_confirmed: false # [USER] 地図で確認後に true。false の間は CFD を実行しない
+  data_extent_buffer_m: 0.0    # [USER] 入力データ取得範囲 = 評価範囲 + この余白 [m] (CFD 計算領域とは別)
+  crs: auto                    # [SYSTEM] auto=中心経度からUTM、または "EPSG:xxxx"
+  model_origin: null           # [SYSTEM] {lat, lon}。null なら center_lat/lon を使用
+
+geometry:
+  source_type: null            # [USER] synthetic | PLATEAU | geojson | stl | ...
+  length_unit: m               # [USER]
+  vertical_datum: null         # [USER] 例 "TP" (東京湾平均海面)。平坦地では不要
+  terrain: flat                # [USER] flat を明示選択 (DEMは Phase 3 以降)
+  buildings: []                # [DATA] 建物定義 (Phase 2: type=box のみ)
+  missing_geometry_policy: report   # report | error
+  max_building_height: 400.0   # [SYSTEM] 異常高さ判定の閾値 m
+
+wind:
+  reference_wind_speed: 20.0   # [USER] m/s
+  reference_height: 10.0       # [USER] m (暫定値。z0, d との整合を検証する)
+  wind_directions: [0, 45, 90, 135, 180, 225, 270, 315]  # [USER] 気象風向 (吹いてくる方向, 北0 東90)
+  inlet_velocity_profile: logarithmic
+  roughness_length: auto       # [SYSTEM] z0 [m]。auto 推定は未実装 → 地域設定で明示が必要
+  displacement_height: auto    # [SYSTEM] d [m]。同上
+
+atmosphere:
+  atmospheric_stability: neutral
+  kinematic_viscosity: 1.5e-5  # m2/s
+
+turbulence:
+  model: kEpsilon
+  kappa: 0.41                  # von Karman constant
+  Cmu: 0.09
+  C1: 1.44
+  C2: 1.92
+  # default (=1.3) | abl_consistent (=kappa^2/((C2-C1)sqrt(Cmu)), Richards & Hoxey) | 数値
+  sigma_epsilon: default
+  # ε 壁関数: standard (OpenFOAM 標準, z0 非考慮) | atm_rough (プロジェクト独自, κ(y+z0))
+  epsilon_wall_function: standard
+  # νt 上限 = nut_max_coeff × ν (Foundation RAS)。既定 1e5 (1.5 m2/s) では ABL の νt
+  # (κ u* z, 数十 m2/s) を切り詰め上空の k が消失する (2026-11-25 確認)。チュートリアル turbineSiting と同じ 1e8。
+  nut_max_coeff: 1.0e8
+
+domain:                        # 代表高さ H (=最大建物高さ) の倍数
+  upstream_H: 5.0
+  downstream_H: 15.0
+  lateral_H: 5.0
+  top_H: 5.0
+  max_blockage_ratio: 0.03     # 閉塞率の上限 (超過で警告)
+  # 上空境界: slip (せん断なし) | abl_fixed (流入 ABL の上端値で U, k, epsilon を固定)
+  top_boundary: slip
+
+mesh:
+  base_cell_size: 30.0         # m (水平方向 blockMesh セル)
+  first_cell_height: 1.0       # m (blockMesh の地面第1層セル高さ目標)
+  vertical_cells: 30
+  building_level: [2, 2]       # snappyHexMesh 建物表面の細分化レベル (min max)
+  refinement_boxes: []         # [{name, min:[x,y,z], max:[x,y,z], level}] CFD座標 (流れ=+x, 建物中心原点)
+  # 建物間の狭い隙間 / 1 棟の外形の狭い凹部の細分化 (形状は変えない)。レベルは base_cell_size に
+  # 対する相対値で地域ごとに意味が変わるため既定は無効、地域 config で指定する。
+  #   gap_refinement:   {max_gap_m, level, margin_m, height_margin_m}
+  #   notch_refinement: {enabled, max_width_m, level, margin_m, height_margin_m, min_area_m2}
+  gap_refinement: null
+  notch_refinement: null
+  max_cells: 1500000           # 計算環境依存 (地域 config で上書き)。判定は見積り × (1 + cell_estimate_margin)
+  # セル数見積りの安全余裕 (cfd/cell_estimate.py)。資源の判定 (max_cells, メッシュ前のメモリ・ディスク) は
+  # 見積り × (1 + この値)。2026-12-04 の検証 (既存メッシュ 7 種) の合計誤差 −1.9〜+3.5% に対し、
+  # レベル別の誤差 (最大 −48%) を考慮した判断値。特定地域の実測に合わせた補正係数ではない。
+  cell_estimate_margin: 0.15
+  n_cells_between_levels: 3
+
+solver:
+  name: simpleFoam             # Foundation v11+ では foamRun -solver incompressibleFluid に読み替え
+  simulation_type: steady_RANS
+  max_iterations: 2000
+  write_interval: 500
+  relaxation: {p: 0.3, U: 0.7, k: 0.5, epsilon: 0.5}   # SIMPLE 緩和係数
+  # OpenFOAM 自身の停止条件 = convergence.residuals × この係数 (null で停止せず max_iterations まで)。
+  # 合否判定より厳しくし、代表点風速の収束を待つ。
+  residual_control_factor: 0.1
+  # 発散の自動停止 (数値的な発散の検知専用。収束判定・風の危険度とは無関係。風速を制限はしない)。
+  # 計算領域全体の最大風速 |U| が「流入プロファイルの領域上端での風速 × この係数」以上で停止し、
+  # 反復数・最大風速・位置を記録する。NaN/Inf と連続式誤差 sum local ≥ 1 の判定も併用 (従来どおり)。
+  # 根拠 (2026-12-01): USJ 正常時の最大 38.8 m/s = 流入上端 36.9 m/s の 1.05 倍。都市の平均流の増速比は
+  # 建物角・屋上端でも 1.5〜2 倍程度なので 3 倍 (USJ: 111 m/s) は物理的にあり得ない値として余裕をもって検知する。
+  # USJ の過去の発散 (2,340 反復で 932 m/s, 連続計算で 2,370 反復に 117 m/s) は検知できる。Foundation 版のみ。
+  divergence_max_speed_factor: 3.0
+  # 最大風速の判定は計算開始から 50 反復後に有効化 (一様初期値からの立ち上がりで USJ は 2〜6 反復に最大 136 m/s、
+  # 35 反復以降は 45 m/s 未満、2026-12-01 実測)。NaN/Inf と連続式の判定は開始直後から有効。
+  divergence_speed_check_after: 50
+  # 反復平均: 後流の渦放出などで定常解が振動する場合に使用。
+  # 助走 spinup_iterations 後に average_iterations 回の場を平均 (UMean) し揺れ (UPrime2Mean) を記録。
+  # 反復 (擬似時間) の平均であり物理的な時間平均ではない。有効時は max_iterations は使わない。
+  averaging:
+    enabled: false
+    spinup_iterations: 1000
+    average_iterations: 2000
+    mean_rel_tolerance: 0.02
+  convergence:
+    residuals: {p: 1.0e-4, U: 1.0e-5, k: 1.0e-5, epsilon: 1.0e-5}
+    probe_window: 200          # 最後の N 反復でプローブ風速の変動を評価
+    probe_rel_tolerance: 0.01  # 相対変動 1% 以内
+    max_continuity_error: 1.0e-3   # sum local の上限
+    # 残差が一定値で停滞し得る量 (壁関数を使う epsilon)。残差が window 内で平坦かつ
+    # その量のプローブ値が定常な場合のみ合格とし、"plateau_stationary" と記録する
+    plateau_fields: [epsilon]
+    plateau_rel_tolerance: 1.0e-3
+
+openfoam:
+  runner: multipass            # multipass | local
+  instance: openfoam
+  bashrc: auto                 # auto 検出 or 絶対パス
+  remote_workdir: /home/ubuntu/windhazard_cases
+  n_procs: 1
+  write_format: binary
+  retrieve_fields: true        # 最終時刻の場とメッシュを回収 (ParaView 用)
+
+output:
+  evaluation_height: 1.5       # 地表面からの高さ m
+  wind_metric: mean_wind_speed
+  direction_aggregation: maximum
+  map_resolution: 1.0          # m
+  output_crs: auto             # auto = target.crs
+  output_formats: [GeoTIFF, PNG, CSV]
+  building_mask: true
+  colormap: viridis
+  vmax: null                   # null = 自動
+  unsteady_sigma_threshold: 0.5   # m/s。反復平均時、σ_V がこれを超える点を「非定常・信頼度低」として明示
+
+# 自動モニター点 (cfd/monitoring.py)。毎反復の値を postProcessing/monitors に記録するだけで、
+# 収束判定には使わない (use_for_convergence は false 固定。判定方法の変更はユーザー承認が必要)。
+# 地域固有の座標は使わず、建物データ・評価範囲・風向 (・予備計算の結果) から配置する。
+# 配置点が実メッシュの流体セル内にあるかは、計算前に OpenFOAM の probes で確認し、外れた点は除く。
+monitoring:
+  enabled: false
+  categories: {narrow_spaces: true, corners: true, wakes: true, open: true, high_speed: true, high_sigma: true}
+  max_points: 150                 # 全高さの合計 (メッシュ確認後)
+  reserve_fraction: 0.3           # 予備の候補 (メッシュの流体セル外で除いた点を優先順に補う)
+  max_points_per_category: 40     # 水平位置の数
+  max_category_share: 0.4         # 1 カテゴリーが計画点数に占める割合の上限 (偏り防止)
+  min_spacing_m: 10.0             # 水平位置どうしの最小間隔
+  heights_m: []                   # 評価高さ (output.evaluation_height) に加えて監視する高さ [m]
+  narrow_space_max_width_m: 8.0   # 隙間・凹部とみなす幅
+  narrow_space_min_area_m2: 4.0
+  narrow_space_height_fractions: [0.5, 0.9]   # 隙間・凹部は建物高さのこの割合の高さでも監視
+  n_tallest_buildings: 10         # 角・後流を監視する建物数 (評価範囲内・外それぞれ)
+  corner_offset_m: 4.0
+  wake_distances_H: [1.0, 3.0]
+  n_open: 3                       # 建物から遠い安定域の参照点
+  outside_evaluation_area: true   # 評価範囲外は高層建物 (下記以上) の隙間・凹部・角のみ
+  outside_min_building_height_m: 30.0
+  max_points_outside: 40
+  preliminary_result: null        # 予備計算の地図 CSV (強風域・揺れの大きい点の配置に使う)
+  n_high_speed: 20
+  n_high_sigma: 20
+  result_peak_radius_m: 20.0      # 強風域・揺れの点は半径この範囲の極大から選ぶ (同じ場所への集中を防ぐ)
+  fields: [U, p, k, epsilon]
+  use_for_convergence: false
+
+# 保存・退避。場の書き出し間隔は solver.write_interval。
+storage:
+  keep_latest: 1                  # 最新の書き出しを何個残すか (purgeWrite)
+  keep_iterations: []             # 必ず残す反復 (write_interval の倍数)。指定時は purgeWrite を止め、
+                                  # 監視スレッドが「最新 keep_latest 個と指定反復以外」だけを削除する
+  plane_snapshot_interval: 20     # 評価面 (1.5 m) を N 反復ごとに postProcessing/sample_snapshots へ (null で無効)。
+                                  # 2026-12-04 に 50 → 20: 振動の周期が N の約数に近いと抜き出しが同じ位相に揃い
+                                  # σ_V を過小評価する (エイリアシング)。20 でも完全には防げない。
+                                  # 容量は (反復数 / N + 1) × 評価面の点数 × 約 110 B (事前見積りに含む)。
+  keep_decomposed: false          # 並列計算後に processor* を残すか (残さない場合も保持反復は再構成して残す)
+  min_free_disk_gb_vm: 2.0        # 計算前の見積り後・計算中にこれを下回るなら開始しない / 停止する
+  min_free_disk_gb_host: 5.0
+  disk_check_interval_s: 60
+  min_free_memory_mb: 100         # VM の利用可能メモリ + 空きスワップがこれを下回れば停止 (約 10 秒ごとに記録)
+  archive:                        # `windhazard archive`
+    target_dir: outputs/archive/vm_cases
+    compress: zstd                # zstd | gzip
+    delete_after_verify: false    # true でも --delete と確認入力 (yes) が無ければ削除しない

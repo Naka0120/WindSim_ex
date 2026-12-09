@@ -1,0 +1,68 @@
+# .gitignore — GitHub で管理しないもの（2026-12-09 整備）
+# ローカルのファイルは削除しない。管理しないデータの保存場所・取得・復元方法は docs/data_management.md。
+
+# ---- Python / 開発環境（pyproject.toml から再構築: pip install -e ".[dev]"）----
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+build/
+dist/
+
+# ---- OpenFOAM のケース（メッシュ・場・ログ。GB 単位）----
+# 復元: outputs/archive/vm_cases/*.tar.zst（ローカル）、または config から再生成
+/cases/
+*.foam
+*.vtk
+*.vtu
+*.vtp
+*.vtm
+*.pvsm
+/outputs/paraview/
+
+# ---- 入力データ（公開データ。windhazard fetch で再取得）----
+# provenance.json（取得元 URL・SHA-256）だけ管理する
+/data/raw/**
+!/data/raw/plateau/
+!/data/raw/plateau/*/
+!/data/raw/plateau/*/provenance.json
+/data/processed/
+/data/geometry/
+
+# ---- 大容量アーカイブ（照合用のマニフェスト .sha256/.dirs/.symlinks/.verify.json は管理する）----
+*.tar.zst
+*.tar.gz
+*.tgz
+*.zip
+
+# ---- 計算結果の中間データ ----
+*.npy
+*.npz
+
+# ---- マップ出力: CSV は大きく GeoTIFF と重複するのでサンプルだけ管理（PNG・GeoTIFF は管理）----
+/outputs/fields/*.csv
+!/outputs/fields/USJ_270W_snapavg2001-3000_1p5m.csv
+!/outputs/fields/minimal_box_270W_1p5m.csv
+/outputs/archive/USJ_270_mesh_gaps_only_8714d17e/*.csv
+
+# ---- 結合テストが作った出力（pytest -m openfoam で再生成）----
+/outputs/**/itest_*
+
+# ---- OS・エディタ ----
+.DS_Store
+._*
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*~
+
+# ---- 個人設定・秘密情報 ----
+.claude/settings.local.json
+.env
+.env.*
+*.pem
+*.key

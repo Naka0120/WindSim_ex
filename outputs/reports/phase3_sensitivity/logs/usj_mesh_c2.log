@@ -1,0 +1,22 @@
+2026-12-07 14:32:17,330 INFO windhazard.pipeline: OpenFOAM: foundation 13 (/opt/openfoam13/etc/bashrc)
+2026-12-07 14:32:22,310 INFO windhazard.pipeline: monitor points: {'candidates': {'narrow_spaces': 502, 'high_sigma': 114, 'high_speed': 114, 'corners': 40, 'wakes': 20, 'open': 150}, 'accepted': {'narrow_spaces': 26, 'high_sigma': 20, 'high_speed': 20, 'corners': 33, 'wakes': 13, 'open': 2}, 'dropped_inside_building': 20, 'preliminary_result': {'path': 'data/preliminary/USJ_270W_snapavg2001-3000_1p5m.csv', 'sha256': 'ca9e3a7770b6b78ba6452bca15f8ef5db54bbd82c8162b674713b481eeefac8e'}, 'points_by_category': {'narrow_spaces': 78, 'high_sigma': 20, 'high_speed': 20, 'corners': 33, 'wakes': 13, 'open': 2}, 'points_inside_evaluation_area': 105, 'points_outside_evaluation_area': 61, 'candidates_skipped': {'outside_evaluation_area_cap': 0, 'too_close_to_accepted_point': 151, 'all_heights_inside_building': 16}, 'max_category_share': 0.4, 'selection_order': 'fewest points first (category priority on ties): narrow_spaces, high_sigma, high_speed, corners, wakes, open', 'n_points': 166, 'max_points': 150, 'n_reserve': 16, 'n_locations_outside_evaluation_area': 37, 'use_for_convergence': False}
+2026-12-07 14:32:25,150 INFO windhazard.pipeline: mesh: est. cells 1,962,417 (peak 2,539,395), snappy 3.31 GB, solver 3.66 GB, mesh 0.26 GB on the VM
+2026-12-07 14:32:25,150 INFO windhazard.cfd.runner: [blockMesh] blockMesh
+2026-12-07 14:32:31,999 INFO windhazard.cfd.runner: [snappyHexMesh] snappyHexMesh
+2026-12-07 14:53:29,121 INFO windhazard.cfd.runner: [checkMesh] checkMesh
+2026-12-07 14:53:54,366 INFO windhazard.cfd.runner: [monitorCheck] rm -rf postProcessing/monitorCheck && foamPostProcess -dict system/monitorCheck -time 0
+2026-12-07 14:54:11,079 WARNING windhazard.pipeline: 20 monitor points are not in a fluid cell and were dropped: ['high_sigma_005_z1p5', 'narrow_spaces_008_z1p5', 'narrow_spaces_008_z15p3374', 'narrow_spaces_008_z27p6072', 'narrow_spaces_009_z1p5', 'narrow_spaces_009_z50p4697', 'narrow_spaces_009_z90p8456', 'narrow_spaces_012_z1p5', 'narrow_spaces_012_z7p8125', 'narrow_spaces_012_z14p0625']
+2026-12-07 14:54:11,547 INFO windhazard.pipeline: disk: VM needs 1.26 GB (free 4.40), host needs 0.75 GB (free 13.08)
+2026-12-07 14:54:11,558 INFO windhazard.cfd.runner: [decomposePar] decomposePar -force
+2026-12-07 14:54:18,750 INFO windhazard.cfd.runner: [solver] mpirun -np 4 foamRun -parallel
+2026-12-07 17:55:56,580 WARNING windhazard.storage: memory sample failed: command failed (2): free -m
+exec failed: ssh connection failed: 'Timeout connecting to 192.168.252.2'
+
+2026-12-07 17:56:02,609 WARNING windhazard.storage: storage guard check failed: command failed (2): df -B1 --output=avail /home/ubuntu/windhazard_cases/USJ_270deg_d1fa4bda | tail -1
+exec failed: ssh connection failed: 'Timeout connecting to 192.168.252.2'
+
+2026-12-07 18:01:07,737 WARNING windhazard.storage: memory sample failed: command failed (2): free -m
+exec failed: ssh connection failed: 'Timeout connecting to 192.168.252.2'
+
+2026-12-07 18:28:50,331 ERROR windhazard.cfd.runner: solver stopped: solution diverged (max |U| = 153.29334 m/s >= threshold 110.8 m/s at location (554.60892 331.04452 3.8620877) (iteration 2617)); see cases/USJ_270deg_d1fa4bda/logs/log.solver
+2026-12-07 18:28:50,383 ERROR windhazard: solver diverged (max |U| = 153.29334 m/s >= threshold 110.8 m/s at location (554.60892 331.04452 3.8620877) (iteration 2617)); stopped. See cases/USJ_270deg_d1fa4bda/logs/log.solver

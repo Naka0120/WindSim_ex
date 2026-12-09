@@ -1,0 +1,88 @@
+{
+ "valid_points": 61092,
+ "nan_new": 28908,
+ "nan_old": 28908,
+ "all": {
+  "n": 61092,
+  "mean_old": 4.643560832736195,
+  "mean_new": 4.668885671265632,
+  "mean_diff": 0.025324838529437243,
+  "mean_abs_diff": 0.13544560704058828,
+  "p95_abs": 0.5805489999999995,
+  "max_abs": 5.34524,
+  "frac_abs_gt_0p5": 0.06025338833235121,
+  "frac_abs_gt_1": 0.021246644405159432,
+  "std_diff": 0.3177646727133461,
+  "mean_abs_rate_Vold_floor0p5": 0.0587976938527964,
+  "max_old": 13.6592,
+  "max_new": 13.933
+ },
+ "in_notch_regions": {
+  "n": 2328,
+  "mean_old": 2.28671307141323,
+  "mean_new": 2.8006168310128867,
+  "mean_diff": 0.5139037595996564,
+  "mean_abs_diff": 0.5913406838539519,
+  "p95_abs": 2.0374345000000016,
+  "max_abs": 5.34524,
+  "frac_abs_gt_0p5": 0.3784364261168385,
+  "frac_abs_gt_1": 0.19372852233676977,
+  "std_diff": 0.7773373271926627,
+  "mean_abs_rate_Vold_floor0p5": 0.45235169146767074,
+  "max_old": 12.9893,
+  "max_new": 13.933
+ },
+ "outside_notch_regions": {
+  "n": 58764,
+  "mean_old": 4.736929929263998,
+  "mean_new": 4.74289918055888,
+  "mean_diff": 0.00596925129488088,
+  "mean_abs_diff": 0.11738482597017937,
+  "p95_abs": 0.48092749999999984,
+  "max_abs": 4.5659,
+  "frac_abs_gt_0p5": 0.04764821999863862,
+  "frac_abs_gt_1": 0.014413586549588183,
+  "std_diff": 0.2668427857124986,
+  "mean_abs_rate_Vold_floor0p5": 0.043206622679162414,
+  "max_old": 13.6592,
+  "max_new": 13.7718
+ },
+ "max_abs_at": {
+  "x": -273.0,
+  "y": -77.0,
+  "old": 8.38026,
+  "new": 13.7255,
+  "in_notch_region": true
+ },
+ "vs_iteration_sigma_old_mesh_2001_2250": {
+  "n": 34359,
+  "median_sigma": 0.00044136765301158276,
+  "frac_absdiff_gt_sigma": 0.9006373875840391,
+  "frac_absdiff_gt_3sigma": 0.8582030908932158
+ },
+ "dist_to_notch_region_0_1e-09m": {
+  "n": 2328,
+  "mean_abs_diff": 0.5913406838539519,
+  "p95_abs": 2.0374345000000016
+ },
+ "dist_to_notch_region_1e-09_10m": {
+  "n": 7671,
+  "mean_abs_diff": 0.2311643553717794,
+  "p95_abs": 0.9803850000000001
+ },
+ "dist_to_notch_region_10_30m": {
+  "n": 19086,
+  "mean_abs_diff": 0.12090376582191137,
+  "p95_abs": 0.4478099999999996
+ },
+ "dist_to_notch_region_30_100m": {
+  "n": 30322,
+  "mean_abs_diff": 0.09188915709081524,
+  "p95_abs": 0.39271599999999857
+ },
+ "dist_to_notch_region_100_1e+09m": {
+  "n": 1685,
+  "mean_abs_diff": 0.018342936183976248,
+  "p95_abs": 0.0630460000000003
+ }
+}

@@ -1,0 +1,8 @@
+# 空領域の ABL 水平一様性: z0 = 0.01 m (usj_abl_empty.yaml と z0 以外同一, 2026-12-07 ユーザー承認)
+extends: usj_abl_empty.yaml
+
+wind:
+  roughness_length: 0.01
+
+output:
+  label_suffix: z0_0p01

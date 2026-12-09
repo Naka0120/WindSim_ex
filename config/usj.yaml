@@ -1,0 +1,96 @@
+# USJ (ユニバーサル・スタジオ・ジャパン) 周辺 — Phase 3 以降で使用。現時点では未完成 (実行するとエラーで停止する)。
+extends: default.yaml
+
+target:
+  region_name: USJ
+  # 中心座標 (ユーザー指定, 2026-11-25)。概略値であり地図での確認待ち。
+  center_lat: 34.6654
+  center_lon: 135.4323
+  # 評価範囲: 中心から東西・南北 600 m の正方形 (2026-11-25 ユーザー指示で再設定)。
+  # 当初の 1,200 m 四方を入力データ取得範囲とし、余白 300 m を差し引いた大きさ (1200 - 2×300 = 600)。
+  # 東西幅と南北幅は独立に変更可能。投影座標 (grid north) に沿った矩形。
+  target_area: {type: center_rect, width_ew_m: 600.0, width_ns_m: 600.0}
+  # 2026-11-25 ユーザーが地図で確認し確定 (`windhazard region -c config/usj.yaml` で GeoJSON と確認図を出力)
+  target_area_confirmed: true
+  # 入力データ取得範囲の余白 [m]: 2026-11-25 ユーザー決定。評価範囲外の建物も範囲内の流れに影響するため設ける。
+  # 計算式やガイドラインから導いた値ではない。シミュレーションで問題が出たら見直す方針。
+  # CFD 計算領域はこれとは別に建物高さ・風向から決める。
+  data_extent_buffer_m: 300.0
+  crs: auto
+
+geometry:
+  source_type: PLATEAU
+  building_lod: 1
+  building_source: CityGML
+  terrain: flat            # GSI DEM 対応後に変更予定
+  vertical_datum: TP
+  buildings: []            # Phase 3: PLATEAU 大阪市 CityGML から抽出 (データ未取得)
+
+data_sources:
+  buildings:
+    provider: PLATEAU (国土交通省)
+    dataset: 大阪市 3D都市モデル 2022年度 CityGML v3 (LOD1 を使用)
+    catalog: https://www.geospatial.jp/ckan/dataset/plateau-27100-osaka-shi-2022
+    url: https://assets.cms.plateau.reearth.io/assets/cd/ece22b-6f97-45ee-ab58-51676c60fc2f/27100_osaka-shi_city_2022_citygml_3_op.zip
+    license: "G空間情報センターのデータセットページ記載の利用規約に従う (出典表示: 国土交通省 Project PLATEAU)"
+    local_dir: data/raw/plateau/27100_osaka-shi_2022_v3   # ETag・SHA-256 等は provenance.json に記録
+    # 取得: `windhazard fetch -c config/usj.yaml` (データ取得範囲に掛かる3次メッシュのファイルのみ)
+  terrain:
+    provider: 国土地理院 基盤地図情報 数値標高モデル
+    status: not_downloaded
+
+wind:
+  wind_directions: [270]   # Phase 3 は西風1方向。Phase 5 で8風向へ
+  # 2026-11-25 ユーザー決定: z0 = 0.05 m, d = 0 m (開けた平地〜沿岸程度。Phase 2 と同値)。
+  # データ取得範囲 (1.2 km 四方) の建物は形状として解像するので、z0 はその外側から来る風の粗さを表す。
+  # 西風の風上は港湾・工場地帯と大阪湾で、実際の粗度は不確か → 後で z0 を変えた感度確認を行う前提。
+  # 同じ z0 を地面の壁関数にも使う (流入プロファイルの水平一様性のため)。風向別粗度は Phase 5 で検討。
+  roughness_length: 0.05
+  displacement_height: 0.0
+
+# 計算規模 (2026-11-25 ユーザー決定: VM 4 CPU / 5 GB, 評価範囲 4 m 格子で開始)
+# 計算領域は domain.* × 最大建物高さ H (= 149.1 m, 評価範囲東側の高層建物) で決まる。
+mesh:
+  base_cell_size: 32.0         # m (背景格子)。レベル n で 32/2^n m
+  first_cell_height: 8.0       # m (背景格子の地面第1層)。レベル 3 で 1 m (セル中心 0.5 m)
+  vertical_cells: 24
+  building_level: [3, 3]       # 建物表面 4 m
+  area_refinements:
+    - {name: data_extent, area: data_extent, margin_m: 0.0, z_max: 60.0, level: 2}       # 8 m
+    - {name: evaluation, area: evaluation_area, margin_m: 50.0, z_max: 30.0, level: 3}   # 4 m
+  # 建物間の狭い隙間 (< 8 m = 格子 2 個分未満) は形状を変えずに 2 m 格子へ細分化する。
+  # 2026-11-30 ユーザー決定 (幅約 4 m の高層ビル間の隙間で発散したため。隙間を埋める案は不採用)。
+  gap_refinement: {max_gap_m: 8.0, level: 4, margin_m: 2.0, height_margin_m: 4.0}
+  # 1 棟の建物外形にある幅 8 m 未満の凹部も形状を変えずに 2 m 格子へ細分化する (データ取得範囲全体)。
+  # 2026-12-01 ユーザー決定 (高さ 100.9 m 建物の幅 6.6 m の凹部 (4 m 格子で 1〜2 セル) で発散したため)。
+  # margin_m 4 m: 凹部の開口部の外側へ 2 m 格子 2 セル分延長して周囲の格子と滑らかに接続する。
+  # 隙間とは別の細分化面 (notches.stl)。隙間の領域で既に覆われる部分は除く (重複処理なし)。
+  notch_refinement: {enabled: true, max_width_m: 8.0, level: 4, margin_m: 4.0, height_margin_m: 4.0, min_area_m2: 4.0}
+  max_cells: 3500000           # 推定セル数の上限 (snappyHexMesh の maxGlobalCells はこの 2 倍)
+
+openfoam:
+  n_procs: 4
+
+output:
+  map_resolution: 2.0          # m (格子 4 m に対して過度に細かくしない)
+
+# 自動モニター点 (2026-12-02 ユーザー決定: 汎用機能として実装。記録のみで収束判定は変えない)。
+# 配置は default.yaml の既定値 (評価範囲内 + 評価範囲外の高さ 30 m 以上の建物の隙間・凹部・角)。
+monitoring:
+  enabled: true
+  # 2026-12-04 ユーザー決定 (暫定値): カテゴリー上限 60 か所、予備 30 %。上限 150 点は必須点数ではない。
+  max_points_per_category: 60
+  reserve_fraction: 0.30
+  # 予備計算: 細分化メッシュの 2,001〜3,000 反復スナップショット統計 (|U| 平均・σ_V)。
+  # 強風域 (high_speed) と揺れの大きい点 (high_sigma) の自動配置に使う (座標は指定しない)。
+  preliminary_result: data/preliminary/USJ_270W_snapavg2001-3000_1p5m.csv
+
+# 保存・退避 (2026-12-02 ユーザー決定)。1.5 m 面を N 反復ごとに保存し、反復による揺れ (σ_V) を評価する。
+# 2026-12-04 ユーザー決定: 50 → 20 反復。3,001〜4,000 の毎反復モニターで、周期 16.7 反復 (= 50/3) の点の σ が
+# 50 反復ごとの抜き出しで 0.38 倍に過小評価された (エイリアシング)。20 反復でも完全には防げない。
+# 1.5 m 面の容量は 1,000 反復あたり約 0.2 → 0.5 GB。この変更のための再計算・追加計算は行っていない。
+storage:
+  plane_snapshot_interval: 20
+  # 2026-12-04 ユーザー決定: 3 次元場は最新 2 時点を保持。並列分割データも残す (再開用)。
+  keep_latest: 2
+  keep_decomposed: true

@@ -1,0 +1,22 @@
+{
+ "date": "2026-12-04",
+ "approval": "user, 2026-12-04: delete 3D fields at 3000 and 3500 in the continuation case on the VM",
+ "case": "~/windhazard_cases/USJ_270deg_a0d23acd (VM)",
+ "deleted": ["processor0-3/3000", "processor0-3/3500"],
+ "n_files_deleted": 60,
+ "target_list": "vm_cleanup_targets.txt",
+ "checks_before_delete": {
+  "archive": "outputs/archive/vm_cases/USJ_270deg_a0d23acd_it3001-4000.tar.zst (verify.json ok: files 199/199, dirs 79/79, symlinks 0)",
+  "case_unchanged_since_manifest": "all 199 files re-hashed on the VM, identical to the manifest",
+  "targets_not_hardlinked": "all 60 target files have link count 1 (copies, not shared with the source case)",
+  "restart_fields_4000": "processor0-3/4000: U epsilon k nut p phi uniform"
+ },
+ "vm_free_bytes": {"before": 6022217728, "after": 6488707072, "freed": 466490368},
+ "checks_after_delete": {
+  "remaining_files": "139 files identical to the manifest (199 - 60)",
+  "foamListTimes_processor": [4000],
+  "protected_sources_unchanged": {"USJ_270deg_80994664_cont": 238, "USJ_270deg_80994664": 54}
+ },
+ "kept": "mesh (processor*/constant, constant/polyMesh), system, 0, 4000 (reconstructed and decomposed), postProcessing (monitors, sample_snapshots, sample_eval, probes, maxSpeed), logs on the host",
+ "host_archive": "not deleted; storage.archive.delete_after_verify stays false"
+}

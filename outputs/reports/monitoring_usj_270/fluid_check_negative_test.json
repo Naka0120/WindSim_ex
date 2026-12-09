@@ -1,0 +1,14 @@
+{
+  "monitors": {
+    "n_points": 2,
+    "n_checked": 5,
+    "n_in_fluid_cells": 2,
+    "dropped_not_in_mesh": [
+      "in_tallest_building_z10",
+      "in_tallest_building_z140",
+      "below_ground"
+    ],
+    "method": "foamPostProcess probes at time 0 on the actual mesh",
+    "use_for_convergence": false
+  }
+}

@@ -1,0 +1,12 @@
+# 感度試験: minimal_box (2026-11-21 実行) が後流の振動で未収束だったため、
+# SIMPLE 緩和係数を下げて定常解に収束するかを確認する。
+extends: minimal_box.yaml
+
+target:
+  region_name: minimal_box_relaxed
+
+solver:
+  max_iterations: 3000
+  write_interval: 1000
+  relaxation: {p: 0.2, U: 0.5, k: 0.5, epsilon: 0.5}
+  averaging: {enabled: false}   # 2026-11-22 実行時の条件 (平均なし) を保持

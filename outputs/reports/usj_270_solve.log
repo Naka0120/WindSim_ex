@@ -1,0 +1,3 @@
+2026-11-30 12:00:04,321 INFO windhazard.pipeline: OpenFOAM: foundation 13 (/opt/openfoam13/etc/bashrc)
+2026-11-30 12:00:04,637 INFO windhazard.cfd.runner: [decomposePar] decomposePar -force
+2026-11-30 12:00:43,098 INFO windhazard.cfd.runner: [solver] mpirun -np 4 foamRun -parallel

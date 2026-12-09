@@ -1,0 +1,11 @@
+# 2026-11-25: νt 上限 (nut_max_coeff) 修正後、反復平均なしの定常計算で収束するかを確認する。
+# 修正前は後流の振動で収束しなかった (development_plan.md)。
+extends: minimal_box.yaml
+
+target:
+  region_name: minimal_box_steady
+
+solver:
+  max_iterations: 2000
+  write_interval: 1000
+  averaging: {enabled: false}

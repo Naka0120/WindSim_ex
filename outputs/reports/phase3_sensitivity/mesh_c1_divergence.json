@@ -1,0 +1,18 @@
+{
+ "case": "USJ_270deg_6b9cb4e3",
+ "config": "config/usj_mesh_c1.yaml",
+ "status": "DIVERGED (stopped by the watchdog; no condition was changed)",
+ "iteration": 105,
+ "criterion": "max |U| = 115.64 m/s >= threshold 110.8 m/s (3 x U at the domain top)",
+ "location_cfd_m": [560.496, 340.640, 47.40],
+ "max_speed_history_m_s": {"0": 20.0, "10": 49.86, "20": 57.80, "30-100": "36.9-39.5 (other locations)", "101": 49.62, "102-104": 36.84, "105": 115.64},
+ "repeated_spikes_at_same_location": [10, 20, 101, 105],
+ "mesh": {"n_cells": 952091, "estimate_cells": 1049272, "estimate_upper_cells": 1206663, "checkMesh": "Mesh OK", "max_non_orthogonality": 65.71, "max_skewness": 3.50, "max_aspect_ratio": 22.81, "gap_notch_cell_m": 2.83},
+ "geometry_at_location (measured from constant/geometry/buildings.stl)": {
+   "distance_to_nearest_wall_m": 1.86, "distance_to_opposite_wall_m": 2.55, "gap_width_m": 4.41,
+   "inside_gaps_refinement_region": true, "max_building_height_within_25m_m": 100.9,
+   "cells_across_gap": "about 1.6 at 2.83 m (reference mesh 2.0 m: about 2.2)"},
+ "residuals_before_divergence": "Ux initial residual about 1e-4 at iteration 100-105; continuity sum local about 1e-6 (no global sign of divergence before the local spike)",
+ "inference (not verified)": "a local instability in a 4.4 m gap between buildings up to 100.9 m high, resolved by only about 1.6 cells across at 2.83 m; same type as the reference-mesh divergence in a 4 m gap at iteration 259 that led to the gap refinement",
+ "recorded": "2026-12-07"
+}

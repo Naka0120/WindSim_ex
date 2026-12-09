@@ -1,0 +1,86 @@
+{
+  "type": "FeatureCollection",
+  "properties": {
+    "confirmed": true
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "evaluation_area",
+        "region": "USJ",
+        "width_ew_m": 600.0,
+        "width_ns_m": 600.0,
+        "area_m2": 360000.0,
+        "local_crs": "EPSG:32653",
+        "note": "rectangle aligned with projected grid north"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              135.43556008716078,
+              34.66268304222257
+            ],
+            [
+              135.43558840338835,
+              34.668093648565716
+            ],
+            [
+              135.4290397,
+              34.66811687097
+            ],
+            [
+              135.42901180945088,
+              34.662706259967216
+            ],
+            [
+              135.43556008716078,
+              34.66268304222257
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "data_extent",
+        "region": "USJ",
+        "width_ew_m": 1200.0,
+        "width_ns_m": 1200.0,
+        "area_m2": 1440000.0,
+        "local_crs": "EPSG:32653",
+        "note": "rectangle aligned with projected grid north"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              135.43881996151117,
+              34.65996599766422
+            ],
+            [
+              135.42572383171316,
+              34.66001242849396
+            ],
+            [
+              135.42577918713187,
+              34.67083365510617
+            ],
+            [
+              135.43887701964383,
+              34.67078720563784
+            ],
+            [
+              135.43881996151117,
+              34.65996599766422
+            ]
+          ]
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+ "date": "2026-12-07",
+ "approved_by_user": "individual approval (AskUserQuestion) after the z0=0.01 solve was refused by the storage preflight (VM free 3.61 GB - needed 1.93 GB < minimum 2 GB)",
+ "deleted_on_vm": {
+  "USJ_abl_empty_270deg_0bc248c6": "306 MB", "USJ_abl_empty_270deg_4d5f1e5d": "306 MB", "USJ_abl_empty_270deg_8314fdfe": "302 MB",
+  "USJ_270deg_d1fa4bda (mesh c2, diverged 2617)": "1009 MB", "USJ_270deg_6b9cb4e3 (mesh c1, diverged 105)": "293 MB"},
+ "host_archives_kept (verify ok=true, SHA-256 per file)": [
+  "outputs/archive/vm_cases/abl_empty_usj_refined.tar.zst",
+  "outputs/archive/vm_cases/usj_mesh_c2_diverged.tar.zst",
+  "outputs/archive/vm_cases/usj_mesh_c1_diverged.tar.zst"],
+ "not_deleted": "reference cases, 4000 restart data, *_bgonly, itest_*, minimal_*, host archives",
+ "vm_free_bytes": {"before": 3876610048, "after": 6197649408}
+}

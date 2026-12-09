@@ -1,0 +1,42 @@
+{
+  "monitors": {
+    "n_points": 138,
+    "n_checked": 167,
+    "n_in_fluid_cells": 138,
+    "n_used": 138,
+    "n_reserve_unused": 0,
+    "dropped_not_in_mesh": [
+      "narrow_spaces_009_z1p5",
+      "narrow_spaces_009_z50p4697",
+      "narrow_spaces_009_z90p8456",
+      "narrow_spaces_012_z1p5",
+      "narrow_spaces_012_z7p8125",
+      "narrow_spaces_012_z14p0625",
+      "narrow_spaces_014_z1p5",
+      "narrow_spaces_014_z7p8125",
+      "narrow_spaces_014_z14p0625",
+      "narrow_spaces_020_z1p5",
+      "narrow_spaces_020_z7p2992",
+      "narrow_spaces_020_z13p1386",
+      "narrow_spaces_026_z1p5",
+      "narrow_spaces_026_z6p8342",
+      "narrow_spaces_029_z1p5",
+      "narrow_spaces_029_z26p4058",
+      "narrow_spaces_029_z47p5304",
+      "narrow_spaces_031_z1p5",
+      "narrow_spaces_031_z26p4058",
+      "narrow_spaces_031_z47p5304",
+      "narrow_spaces_033_z1p5",
+      "narrow_spaces_033_z26p4058",
+      "narrow_spaces_033_z47p5304",
+      "narrow_spaces_034_z1p5",
+      "narrow_spaces_034_z5p77235",
+      "narrow_spaces_034_z10p3902",
+      "narrow_spaces_040_z1p5",
+      "narrow_spaces_040_z5p585",
+      "narrow_spaces_040_z10p053"
+    ],
+    "method": "foamPostProcess probes at time 0 on the actual mesh",
+    "use_for_convergence": false
+  }
+}

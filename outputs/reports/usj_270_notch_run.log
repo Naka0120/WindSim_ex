@@ -1,0 +1,8 @@
+2026-12-01 21:14:40,441 INFO windhazard.pipeline: OpenFOAM: foundation 13 (/opt/openfoam13/etc/bashrc)
+2026-12-01 21:14:42,855 INFO windhazard.cfd.runner: [blockMesh] blockMesh
+2026-12-01 21:14:52,420 INFO windhazard.cfd.runner: [snappyHexMesh] snappyHexMesh
+2026-12-01 21:39:46,770 INFO windhazard.cfd.runner: [checkMesh] checkMesh
+2026-12-01 21:40:28,552 INFO windhazard.cfd.runner: [decomposePar] decomposePar -force
+2026-12-01 21:40:40,482 INFO windhazard.cfd.runner: [solver] mpirun -np 4 foamRun -parallel
+2026-12-01 21:41:31,282 ERROR windhazard.cfd.runner: solver stopped: solution diverged (max |U| = 136.46034 m/s >= threshold 110.8 m/s at location (-527.37456 -572.07169 3.2511363) (iteration 2)); see cases/USJ_270deg_80994664/logs/log.solver
+2026-12-01 21:41:31,300 ERROR windhazard: solver diverged (max |U| = 136.46034 m/s >= threshold 110.8 m/s at location (-527.37456 -572.07169 3.2511363) (iteration 2)); stopped. See cases/USJ_270deg_80994664/logs/log.solver
