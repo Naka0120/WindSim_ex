@@ -1,0 +1,33 @@
+project:
+  name: "Kobe_Solar_Hazard_Prototype"
+  # Add scenarios here (spring/summer/autumn/winter or annual representative days).
+  scenarios:
+    - id: "winter_solstice"
+      label: "冬季代表日（冬至）"
+      date: "2026-12-22"
+
+location:
+  latitude: 34.7250
+  longitude: 135.2350
+  timezone: "Asia/Tokyo"
+
+simulation:
+  mesh_resolution_m: 2.5
+  time_step_min: 30
+  target_surface: "all"  # "ground" evaluates the lowest upward-facing surface per cell.
+  z_offset_m: 0.1
+  # STLに地面がない箇所を平坦な地表として補完。無効化するには null。
+  fallback_ground_z_m: 0.0
+
+grid_bounds:
+  x_min: null
+  x_max: null
+  y_min: null
+  y_max: null
+
+input:
+  stl_path: "data/input_model.stl"
+
+output:
+  dir: "output"
+  format: ["json", "csv", "png"]

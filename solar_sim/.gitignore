@@ -1,0 +1,6 @@
+.venv/
+solar-sim-env/
+solar-simulation-env/
+__pycache__/
+.pytest_cache/
+*.pyc

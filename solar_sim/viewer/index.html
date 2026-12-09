@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>風と日照の環境マップ</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><strong>風と日照の環境マップ</strong></div>
+    <span class="header-status">シミュレーション結果の閲覧</span>
+  </header>
+  <main>
+    <div class="heading"><div><h1>シミュレーションマップ</h1><p>右側で表示するデータと計算条件を選択してください。</p></div></div>
+    <div class="workspace">
+      <section class="map-card" aria-label="シミュレーションマップ">
+        <div class="map-toolbar"><div><strong id="map-title">風速分布</strong><span class="map-subtitle" id="map-subtitle">西風 / 基準風速 20 m/s</span></div><span class="map-tag" id="map-tag">風</span></div>
+        <div class="map-stage" id="map-stage">
+          <div class="map-image-wrap" id="map-viewport" tabindex="0" aria-label="地図。拡大後にドラッグまたは矢印キーで移動できます"><img id="map-image" draggable="false" src="../wind_image/cropped_solar_range/Case_West_20ms_z1.5_U.png" alt="西風20メートル毎秒の風速分布図"><div class="map-loading" id="map-error" hidden>画像を読み込めませんでした。</div></div>
+          <div class="north"><span>Ｎ</span><span>▲</span></div>
+          <div class="zoom-controls" aria-label="地図の拡大縮小"><button id="zoom-in" aria-label="拡大">＋</button><button id="zoom-out" aria-label="縮小">−</button><button id="zoom-reset" aria-label="表示をリセット">⌂</button></div>
+          <div class="map-caption"><span id="map-caption">風速分布 · 地上 1.5 m</span></div>
+        </div>
+        <div class="legend"><div class="legend-heading"><strong id="legend-title">風速</strong><span id="legend-unit">m/s</span></div><div class="legend-bar wind-scale" id="legend-bar"></div><div class="legend-ticks" id="legend-ticks"><span>0</span><span>5</span><span>10</span><span>15</span><span>20</span><span>25</span><span>30+</span></div><p id="legend-note">色は風速を示します。灰色の領域は建物です。</p></div>
+      </section>
+      <aside class="panel" aria-label="表示条件">
+        <div class="panel-heading"><h2>表示条件</h2><p>表示するマップを選択してください。</p></div>
+        <div class="tabs" role="tablist" aria-label="表示データ"><button id="tab-wind" role="tab" aria-selected="true" aria-controls="controls-wind" class="active">風ハザード</button><button id="tab-solar" role="tab" aria-selected="false" aria-controls="controls-solar">日照</button></div>
+        <div id="controls-wind" role="tabpanel" aria-labelledby="tab-wind" class="controls">
+          <div class="section-title"><div><strong>風向</strong><small>風が吹いてくる方向を選択</small></div></div>
+          <div class="direction-grid" aria-label="風向"><button data-direction="North">北 <small>N</small></button><button disabled title="データ未提供">北東 <small>NE</small></button><button disabled title="データ未提供">東 <small>E</small></button><button disabled title="データ未提供">南東 <small>SE</small></button><button data-direction="South">南 <small>S</small></button><button disabled title="データ未提供">南西 <small>SW</small></button><button data-direction="West" class="selected">西 <small>W</small></button><button disabled title="データ未提供">北西 <small>NW</small></button></div>
+          <p class="helper">北・南・西のデータを表示できます。</p>
+          <div class="divider"></div><div class="section-title"><div><strong>基準風速</strong><small>シミュレーションの入力条件</small></div></div>
+          <div class="speed-grid" aria-label="基準風速"><button data-speed="10">10</button><button data-speed="20" class="selected">20</button><button data-speed="25">25</button><button data-speed="30">30</button></div><p class="helper">単位：m/s</p>
+          <div class="info-box"><strong>風速マップについて</strong><p>建物周辺の地上1.5 mにおける風速分布です。表示値はシミュレーション結果で、観測値ではありません。</p></div>
+        </div>
+        <div id="controls-solar" role="tabpanel" aria-labelledby="tab-solar" class="controls" hidden>
+          <div class="section-title"><div><strong>季節</strong><small>各季節の代表日</small></div></div>
+          <div class="season-grid"><button disabled title="データ未作成">春 <small>SPRING</small></button><button disabled title="データ未作成">夏 <small>SUMMER</small></button><button disabled title="データ未作成">秋 <small>AUTUMN</small></button><button class="selected">冬 <small>WINTER</small></button></div>
+          <p class="helper">現在は冬の代表日のみ表示できます。</p><div class="divider"></div>
+          <div class="detail-row"><span>対象日</span><strong>2026年12月22日</strong></div><div class="detail-row"><span>表示指標</span><strong>日積算日射量</strong></div><div class="detail-row"><span>気象条件</span><strong>晴天を仮定</strong></div>
+          <div class="info-box solar-info"><strong>日射量マップについて</strong><p>地表面と建物屋上の水平面日射量です。地面がない場所は平坦な地表を仮定しています。</p></div>
+        </div>
+        <div class="panel-footer"><p>風と日照の画像は建物形状に基づく暫定的な位置合わせです。詳細な位置確認には座標情報が必要です。</p></div>
+      </aside>
+    </div>
+    <footer>風と日照の環境マップ　｜　シミュレーション結果（試作版）</footer>
+  </main>
+</body>
+</html>
