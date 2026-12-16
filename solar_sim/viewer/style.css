@@ -30,10 +30,19 @@ main { max-width: 1600px; margin: 0 auto; padding: 30px 32px; }
 .map-stage { position: relative; display: flex; align-items: center; justify-content: center; height: min(67vh, 720px); min-height: 480px; overflow: hidden; background: #e5ece8; }
 .map-image-wrap { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; overflow: hidden; touch-action: none; user-select: none; }
 .map-image-wrap img { display: block; max-width: 100%; max-height: 100%; object-fit: contain; transition: transform .2s ease; }
+.map-image-wrap .building-outline { position: absolute; top: 50%; left: 50%; pointer-events: none; image-rendering: pixelated; }
+.map-image-wrap .building-outline[hidden] { display: none; }
 .map-image-wrap.zoomed { cursor: grab; }
 .map-image-wrap.dragging { cursor: grabbing; }
 .map-image-wrap.dragging img { transition: none; }
 .map-image-wrap:focus-visible { outline-offset: -3px; }
+.tabs button { font-size: 12px; white-space: nowrap; }
+.exposure-seasons { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+.exposure-seasons button { min-height: 52px; border: 1px solid #d4e2d9; border-radius: 9px; background: white; color: #40584e; font-size: 14px; font-weight: 700; }
+.exposure-seasons button small { display: block; font-size: 11px; font-weight: 400; }
+.exposure-seasons button.selected { border-color: #539778; box-shadow: inset 0 0 0 1px #539778; background: #e9f6ed; color: #216348; }
+.exposure-scale { background: linear-gradient(90deg, #c84c48, #ec9354, #f4d66d, #84bf88, #3388b5); }
+.coverage-note { margin-top: 12px; padding: 10px 12px; border-radius: 8px; background: #f1f4f3; color: #425b52; font-size: 12px; line-height: 1.6; }
 .map-loading { position: absolute; background: #fff; padding: 16px; border-radius: 10px; }
 .map-loading[hidden] { display: none; }
 .north { position: absolute; top: 14px; left: 14px; width: 40px; height: 49px; display: flex; flex-direction: column; align-items: center; justify-content: center; border: 1px solid #d6e3dd; border-radius: 10px; background: #fff; color: #45675a; font-size: 12px; font-weight: bold; box-shadow: 0 2px 8px #283f3214; }

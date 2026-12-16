@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>風と日照の環境マップ</title>
   <link rel="stylesheet" href="style.css">
+  <script src="assets/solar_seasons.js" defer></script>
   <script src="app.js" defer></script>
 </head>
 <body>
@@ -18,7 +19,7 @@
       <section class="map-card" aria-label="シミュレーションマップ">
         <div class="map-toolbar"><div><strong id="map-title">風速分布</strong><span class="map-subtitle" id="map-subtitle">西風 / 基準風速 20 m/s</span></div><span class="map-tag" id="map-tag">風</span></div>
         <div class="map-stage" id="map-stage">
-          <div class="map-image-wrap" id="map-viewport" tabindex="0" aria-label="地図。拡大後にドラッグまたは矢印キーで移動できます"><img id="map-image" draggable="false" src="../wind_image/cropped_solar_range/Case_West_20ms_z1.5_U.png" alt="西風20メートル毎秒の風速分布図"><div class="map-loading" id="map-error" hidden>画像を読み込めませんでした。</div></div>
+          <div class="map-image-wrap" id="map-viewport" tabindex="0" aria-label="地図。拡大後にドラッグまたは矢印キーで移動できます"><img id="map-image" draggable="false" src="../wind_image/cropped_solar_range/Case_West_20ms_z1.5_U.png" alt="西風20メートル毎秒の風速分布図"><img id="building-outline" class="building-outline" src="assets/building_outline.png" alt="" aria-hidden="true" draggable="false" hidden><div class="map-loading" id="map-error" hidden>画像を読み込めませんでした。</div></div>
           <div class="north"><span>Ｎ</span><span>▲</span></div>
           <div class="zoom-controls" aria-label="地図の拡大縮小"><button id="zoom-in" aria-label="拡大">＋</button><button id="zoom-out" aria-label="縮小">−</button><button id="zoom-reset" aria-label="表示をリセット">⌂</button></div>
           <div class="map-caption"><span id="map-caption">風速分布 · 地上 1.5 m</span></div>
@@ -27,7 +28,7 @@
       </section>
       <aside class="panel" aria-label="表示条件">
         <div class="panel-heading"><h2>表示条件</h2><p>表示するマップを選択してください。</p></div>
-        <div class="tabs" role="tablist" aria-label="表示データ"><button id="tab-wind" role="tab" aria-selected="true" aria-controls="controls-wind" class="active">風ハザード</button><button id="tab-solar" role="tab" aria-selected="false" aria-controls="controls-solar">日照</button></div>
+        <div class="tabs" role="tablist" aria-label="表示データ"><button id="tab-wind" role="tab" aria-selected="true" aria-controls="controls-wind" class="active">風ハザード</button><button id="tab-solar" role="tab" aria-selected="false" aria-controls="controls-solar">日照</button><button id="tab-exposure" role="tab" aria-selected="false" aria-controls="controls-exposure">快適さ（試作）</button></div>
         <div id="controls-wind" role="tabpanel" aria-labelledby="tab-wind" class="controls">
           <div class="section-title"><div><strong>風向</strong><small>風が吹いてくる方向を選択</small></div></div>
           <div class="direction-grid" aria-label="風向"><button data-direction="North">北 <small>N</small></button><button disabled title="データ未提供">北東 <small>NE</small></button><button disabled title="データ未提供">東 <small>E</small></button><button disabled title="データ未提供">南東 <small>SE</small></button><button data-direction="South">南 <small>S</small></button><button disabled title="データ未提供">南西 <small>SW</small></button><button data-direction="West" class="selected">西 <small>W</small></button><button disabled title="データ未提供">北西 <small>NW</small></button></div>
@@ -38,10 +39,21 @@
         </div>
         <div id="controls-solar" role="tabpanel" aria-labelledby="tab-solar" class="controls" hidden>
           <div class="section-title"><div><strong>季節</strong><small>各季節の代表日</small></div></div>
-          <div class="season-grid"><button disabled title="データ未作成">春 <small>SPRING</small></button><button disabled title="データ未作成">夏 <small>SUMMER</small></button><button disabled title="データ未作成">秋 <small>AUTUMN</small></button><button class="selected">冬 <small>WINTER</small></button></div>
-          <p class="helper">現在は冬の代表日のみ表示できます。</p><div class="divider"></div>
-          <div class="detail-row"><span>対象日</span><strong>2026年12月22日</strong></div><div class="detail-row"><span>表示指標</span><strong>日積算日射量</strong></div><div class="detail-row"><span>気象条件</span><strong>晴天を仮定</strong></div>
+          <div class="season-grid"><button data-solar-season="spring">春 <small>SPRING</small></button><button data-solar-season="summer">夏 <small>SUMMER</small></button><button data-solar-season="autumn">秋 <small>AUTUMN</small></button><button data-solar-season="winter" class="selected">冬 <small>WINTER</small></button></div>
+          <p class="helper">各季節の代表日1日の値です。季節平均ではありません。</p><div class="divider"></div>
+          <div class="detail-row"><span>対象日</span><strong id="solar-date">2026年12月22日</strong></div><div class="detail-row"><span>表示指標</span><strong>日積算日射量</strong></div><div class="detail-row"><span>気象条件</span><strong>晴天を仮定</strong></div>
           <div class="info-box solar-info"><strong>日射量マップについて</strong><p>地表面と建物屋上の水平面日射量です。地面がない場所は平坦な地表を仮定しています。</p></div>
+        </div>
+        <div id="controls-exposure" role="tabpanel" aria-labelledby="tab-exposure" class="controls" hidden>
+          <div class="section-title"><div><strong>季節を選択</strong><small>代表日の相対的な風・日射条件</small></div></div>
+          <div class="exposure-seasons"><button data-exposure-season="winter" class="selected">冬 <small>12月22日</small></button><button data-exposure-season="summer">夏 <small>6月21日</small></button></div>
+          <p class="helper">同じ西風シナリオを夏・冬で使用しています。</p>
+          <div class="divider"></div>
+          <div class="detail-row"><span>風</span><strong>西風・基準 20 m/s</strong></div>
+          <div class="detail-row"><span>日射</span><strong>晴天・30分間隔</strong></div>
+          <div class="detail-row"><span>対象</span><strong>両データが重なる地上</strong></div>
+          <p class="coverage-note">風画像の凡例から風速を概算しています。灰色は建物・推定できない地点です。</p>
+          <div class="info-box"><strong>快適さの目安（試作）</strong><p>冬は強風・日陰、夏は弱風・日なたの組み合わせが弱いほど、値が高くなります。あくまで風と日射だけから作った仮の値で、実際の快適度や安全性を判定するものではありません。</p><p>風速は画像の色からの概算です。気温・湿度・地表温度・放射環境などは含まれず、地面と位置合わせは仮定を含みます。</p></div>
         </div>
         <div class="panel-footer"><p>風と日照の画像は建物形状に基づく暫定的な位置合わせです。詳細な位置確認には座標情報が必要です。</p></div>
       </aside>

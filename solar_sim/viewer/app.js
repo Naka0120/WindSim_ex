@@ -1,44 +1,59 @@
-const state = { mode: 'wind', direction: 'West', speed: '20', zoom: 1, x: 0, y: 0 };
+const state = { mode: 'wind', direction: 'West', speed: '20', season: 'winter', solarSeason: 'winter', zoom: 1, x: 0, y: 0 };
 const directionLabels = { North: '北風', South: '南風', West: '西風' };
+const solarSeasons = window.SOLAR_SEASONS || { spring: ['春', '2026年3月20日'], summer: ['夏', '2026年6月21日'], autumn: ['秋', '2026年9月23日'], winter: ['冬', '2026年12月22日'] };
 const $ = (id) => document.getElementById(id);
 const image = $('map-image');
+const buildingOutline = $('building-outline');
 const viewport = $('map-viewport');
 
 function update() {
   const solar = state.mode === 'solar';
-  for (const mode of ['wind', 'solar']) {
+  const composite = state.mode === 'exposure';
+  for (const mode of ['wind', 'solar', 'exposure']) {
     const active = state.mode === mode;
     $(`tab-${mode}`).classList.toggle('active', active);
     $(`tab-${mode}`).setAttribute('aria-selected', String(active));
     $(`controls-${mode}`).hidden = !active;
   }
-  const description = solar ? '冬の代表日 / 2026年12月22日' : `${directionLabels[state.direction]} / 基準風速 ${state.speed} m/s`;
-  $('map-title').textContent = solar ? '日射量分布' : '風速分布';
+  const seasonLabel = state.season === 'winter' ? '冬' : '夏';
+  const solarSeason = solarSeasons[state.solarSeason];
+  const description = composite ? `${seasonLabel}の代表日 / 西風・基準 20 m/s` : solar ? `${solarSeason[0]}の代表日 / ${solarSeason[1]}` : `${directionLabels[state.direction]} / 基準風速 ${state.speed} m/s`;
+  $('solar-date').textContent = solarSeason[1];
+  $('map-title').textContent = composite ? '快適さの目安（試作）' : solar ? '日射量分布' : '風速分布';
   $('map-subtitle').textContent = description;
-  $('map-tag').textContent = solar ? '日照' : '風';
-  $('map-caption').textContent = solar ? '日積算日射量 · 冬の代表日' : '風速分布 · 地上 1.5 m';
-  $('legend-title').textContent = solar ? '日積算日射量' : '風速';
-  $('legend-unit').textContent = solar ? 'kWh/m²/day' : 'm/s';
-  $('legend-bar').className = `legend-bar ${solar ? 'solar-scale' : 'wind-scale'}`;
-  $('legend-ticks').innerHTML = (solar ? ['0', '0.5', '1.0', '1.5', '2.0', '2.5', '3.0', '3.5+'] : ['0', '5', '10', '15', '20', '25', '30+']).map(v => `<span>${v}</span>`).join('');
-  $('legend-note').textContent = solar ? '色は晴天を仮定した水平面の日射量を示します。' : '色は風速を示します。灰色の領域は建物です。';
+  $('map-tag').textContent = composite ? '試作' : solar ? '日照' : '風';
+  $('map-caption').textContent = composite ? `${seasonLabel} · 風と日射による仮の目安` : solar ? `日積算日射量 · ${solarSeason[0]}の代表日` : '風速分布 · 地上 1.5 m';
+  $('legend-title').textContent = composite ? '快適さの目安（仮）' : solar ? '日積算日射量' : '風速';
+  $('legend-unit').textContent = composite ? '0–1（単位なし）' : solar ? 'kWh/m²/day' : 'm/s';
+  $('legend-bar').className = `legend-bar ${composite ? 'exposure-scale' : solar ? 'solar-scale' : 'wind-scale'}`;
+  $('legend-ticks').innerHTML = (composite ? ['0', '0.25', '0.5', '0.75', '1'] : solar ? ['0', '1', '2', '3', '4', '5', '6', '7', '8+'] : ['0', '5', '10', '15', '20', '25', '30+']).map(v => `<span>${v}</span>`).join('');
+  $('legend-note').textContent = composite ? '赤：仮の目安が低い ／ 青：高い。灰色は建物・風速を推定できない地点。風速は画像からの概算です。' : solar ? '色は晴天を仮定した水平面の日射量、線は建物の概形を示します。' : '色は風速を示します。灰色の領域は建物です。';
+  buildingOutline.hidden = !(solar || composite);
+  if (solar || composite) buildingOutline.src = composite ? 'assets/comfort_context.png' : 'assets/building_outline.png';
   $('map-error').hidden = true;
-  image.alt = `${description}の${solar ? '日射量' : '風速'}分布図`;
-  image.src = solar ? 'assets/solar_winter.png' : `../wind_image/cropped_solar_range/Case_${state.direction}_${state.speed}ms_z1.5_U.png`;
+  image.alt = `${description}の${composite ? '快適さの仮の目安' : solar ? '日射量' : '風速'}分布図`;
+  image.src = composite ? `assets/exposure_${state.season}.png` : solar ? `assets/solar_${state.solarSeason}.png` : `../wind_image/cropped_solar_range/Case_${state.direction}_${state.speed}ms_z1.5_U.png`;
   document.querySelectorAll('[data-direction]').forEach(button => button.classList.toggle('selected', button.dataset.direction === state.direction));
   document.querySelectorAll('[data-speed]').forEach(button => button.classList.toggle('selected', button.dataset.speed === state.speed));
+  document.querySelectorAll('[data-exposure-season]').forEach(button => button.classList.toggle('selected', button.dataset.exposureSeason === state.season));
+  document.querySelectorAll('[data-solar-season]').forEach(button => button.classList.toggle('selected', button.dataset.solarSeason === state.solarSeason));
 }
 
 image.addEventListener('error', () => { $('map-error').hidden = false; });
-['wind', 'solar'].forEach(mode => $(`tab-${mode}`).addEventListener('click', () => { state.mode = mode; update(); }));
+['wind', 'solar', 'exposure'].forEach(mode => $(`tab-${mode}`).addEventListener('click', () => { state.mode = mode; update(); }));
 document.querySelectorAll('[data-direction]').forEach(button => button.addEventListener('click', () => { state.direction = button.dataset.direction; update(); }));
 document.querySelectorAll('[data-speed]').forEach(button => button.addEventListener('click', () => { state.speed = button.dataset.speed; update(); }));
+document.querySelectorAll('[data-exposure-season]').forEach(button => button.addEventListener('click', () => { state.season = button.dataset.exposureSeason; update(); }));
+document.querySelectorAll('[data-solar-season]').forEach(button => button.addEventListener('click', () => { state.solarSeason = button.dataset.solarSeason; update(); }));
 function renderMap() {
   const maxX = image.clientWidth * (state.zoom - 1) / 2;
   const maxY = image.clientHeight * (state.zoom - 1) / 2;
   state.x = Math.max(-maxX, Math.min(maxX, state.x));
   state.y = Math.max(-maxY, Math.min(maxY, state.y));
   image.style.transform = `translate(${state.x}px, ${state.y}px) scale(${state.zoom})`;
+  buildingOutline.style.width = `${image.clientWidth}px`;
+  buildingOutline.style.height = `${image.clientHeight}px`;
+  buildingOutline.style.transform = `translate(-50%, -50%) translate(${state.x}px, ${state.y}px) scale(${state.zoom})`;
   viewport.classList.toggle('zoomed', state.zoom > 1);
 }
 function zoom(delta) {

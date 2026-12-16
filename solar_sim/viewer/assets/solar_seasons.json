@@ -1,0 +1,35 @@
+{
+  "location": {
+    "latitude": 34.725,
+    "longitude": 135.235,
+    "timezone": "Asia/Tokyo"
+  },
+  "time_step_min": 30,
+  "scale_max_kwh_m2_day": 8.0,
+  "seasons": [
+    {
+      "id": "spring",
+      "label": "春",
+      "date": "2026-03-20",
+      "max_kwh_m2_day": 6.19579769266121
+    },
+    {
+      "id": "summer",
+      "label": "夏",
+      "date": "2026-06-21",
+      "max_kwh_m2_day": 8.044931507622701
+    },
+    {
+      "id": "autumn",
+      "label": "秋",
+      "date": "2026-09-23",
+      "max_kwh_m2_day": 5.682383200033806
+    },
+    {
+      "id": "winter",
+      "label": "冬",
+      "date": "2026-12-22",
+      "max_kwh_m2_day": 3.20634036018498
+    }
+  ]
+}
