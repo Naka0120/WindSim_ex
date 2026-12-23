@@ -11,7 +11,7 @@
 ParaView 6.1 の GUI で、メニュー View → Python Shell → Run Script で `scripts/paraview/windhazard_check.py` を選ぶ前に、Python Shell で引数を渡すには次を実行する:
 
 ```python
-ROOT = "/path/to/WindSim_ex"   # このリポジトリのパスに置き換える
+ROOT = "/path/to/WindSim_ex/wind_sim"   # このリポジトリの wind_sim フォルダのパスに置き換える
 import sys; sys.argv = ["x", "--case", ROOT + "/cases/USJ_270deg_a0d23acd",
                         "--poi", "530,352", "--poi", "485,271"]
 exec(open(ROOT + "/scripts/paraview/windhazard_check.py").read())

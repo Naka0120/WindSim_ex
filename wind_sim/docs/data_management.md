@@ -3,6 +3,7 @@
 2026-12-09 作成（Phase 3 完了時点）。Git（GitHub）で管理するもの・しないものの区別は `.gitignore`。容量の調査・分類の記録は `outputs/reports/storage_inventory_2026-12-09.md`。
 
 ## 1. 方針
+- 2026-12-23 からこのシステムはリポジトリ直下の `wind_sim/` にある。本書・記録（report JSON・ログ等）の相対パスは `wind_sim/` からの相対パス。2026-12-23 より前に作られた Git 管理外の記録（`cases/*/windhazard_report.json` 等）には移動前の絶対パス（`.../WindSim_ex/...`）が残っている（記録として残すだけで、コードは読み戻さない）。
 - GitHub には、ソースコード・設定・テンプレート・スクリプト・テスト・文書・検証記録（report JSON、比較結果、図、小さいログ）と、マップ表示開発用のサンプル（PNG・GeoTIFF の全部、CSV は代表 2 個）を置く。
 - OpenFOAM のケース（メッシュ・場・スナップショット）、アーカイブ（`*.tar.zst`）、入力の公開データ、中間データ（`*.npy`）、仮想環境・キャッシュは置かない。これらは作成者の Mac（ホスト）と VM `openfoam` にだけある。**別の場所に複製はない**（ホストの故障に備えるなら外部ストレージ等への複製が必要。未実施）。
 - **2026-12-09 ユーザー決定: 当面データは削除しない。** VM を停止して Mac を再起動した結果、ホストの空きが約 3.4 GB → 約 42 GB に増えた（主に macOS のスワップ領域 13.3 → 3.1 GB の解放）ため。削除候補・ハードリンクへの置き換え案は実施せず、調査記録を将来の容量整理のために残す。長時間の計算の後は、VM の停止または Mac の再起動でスワップを解放する（8 GB の Mac で 4.8 GiB の VM を動かすとスワップが 10 GB 以上になった）。
@@ -43,7 +44,7 @@ mkdir -p restore && tar --zstd -xf outputs/archive/vm_cases/usj_z0_0p1.tar.zst -
 | `USJ_270deg_8714d17e_diag` | 隙間のみメッシュの診断計算 3 本 | 凹部の発散の診断（**他に複製なし**） |
 
 ## 4. 別の計算機（スパコン等）での計算の再開・再現
-- 必要なもの: OpenFOAM Foundation 13、Python 3.11 以上と本リポジトリ（`pip install -e .`）、`openfoam/src/windhazardWallFunctions`（粗度壁関数。初回の計算時に `wmake libso` で自動ビルド）、`data/raw/plateau`（`windhazard fetch`）。
+- 必要なもの: OpenFOAM Foundation 13、Python 3.11 以上と本リポジトリの `wind_sim/`（`cd wind_sim && pip install -e .`）、`openfoam/src/windhazardWallFunctions`（粗度壁関数。初回の計算時に `wmake libso` で自動ビルド）、`data/raw/plateau`（`windhazard fetch`）。
 - 設定（地域の YAML で上書き）: `openfoam.runner: local`、`openfoam.bashrc: <OpenFOAM の etc/bashrc>`、`openfoam.remote_workdir: <計算ディレクトリ>`、`openfoam.n_procs`。**現在のコードはジョブスケジューラ（PBS・Slurm 等）に対応していない**（`mpirun -np N foamRun -parallel` を直接実行する）。ジョブスクリプトの中で `windhazard run` を実行する形が必要（未検証）。`LocalRunner` は単体テストのみで、実際の OpenFOAM での動作は未確認。
 - **4,000 反復からの再開**: `USJ_270deg_a0d23acd_it3001-4000.tar.zst` を `remote_workdir` に展開・照合し、`windhazard run -c config/usj.yaml --stages case,solve,post --restart-from USJ_270deg_a0d23acd --restart-time 4000 --end-time <E>`。分割数は元と同じ 4（`openfoam.n_procs: 4`）でなければ拒否される（分割数を変える場合は reconstructPar → decomposePar が必要で、コードは未対応）。再開は厳密な継続ではない（SIMPLE の内部状態は引き継がれない）。ユーザーは同一条件の追加反復を行わない決定をしている（2026-12-04）。
 - **同じメッシュで別条件を 0 反復から**: 基準ケースを展開して `windhazard run -c <config> --mesh-from USJ_270deg_80994664`（メッシュ辞書・STL・領域が一致しないと拒否）。基準ケースの全体は VM にのみある（ホストの `cases/USJ_270deg_80994664` はメッシュ・2,000 反復の場・ログを含む）。
