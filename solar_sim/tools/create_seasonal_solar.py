@@ -27,7 +27,7 @@ def main():
     nx, ny = len(np.unique(grid.x)), len(np.unique(grid.y))
     destination = ROOT / "viewer/assets"
     destination.mkdir(parents=True, exist_ok=True)
-    metadata = {"location": config["location"], "time_step_min": sim["time_step_min"], "scale_max_kwh_m2_day": SCALE_MAX, "seasons": []}
+    metadata = {"location": config["location"], "time_step_min": sim["time_step_min"], "mesh_resolution_m": sim["mesh_resolution_m"], "grid_shape": [nx, ny], "scale_max_kwh_m2_day": SCALE_MAX, "seasons": []}
     for season in seasons:
         values, _ = calculate_solar_for_grid(mesh, grid, season, config["location"], sim["time_step_min"])
         array = np.where(grid.valid, values, np.nan).reshape(nx, ny).T[::-1]

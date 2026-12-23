@@ -12,7 +12,8 @@ location:
   timezone: "Asia/Tokyo"
 
 simulation:
-  mesh_resolution_m: 2.5
+  # Match the wind map's evaluation grid spacing (config/usj.yaml: 2.0 m).
+  mesh_resolution_m: 2.0
   time_step_min: 30
   target_surface: "all"  # "ground" evaluates the lowest upward-facing surface per cell.
   z_offset_m: 0.1

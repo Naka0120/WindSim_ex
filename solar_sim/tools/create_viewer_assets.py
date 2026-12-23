@@ -19,7 +19,7 @@ destination.mkdir(parents=True, exist_ok=True)
 Image.fromarray(pixels).save(destination / "solar_winter.png")
 print(destination / "solar_winter.png")
 
-# The 2.5 m grid's upper surface approximates a building footprint wherever
+# The configured grid's upper surface approximates a building footprint wherever
 # it is more than 1.5 m above the assumed flat ground. Keep only the inner
 # one-cell edge so the underlying solar / comfort colors remain visible.
 z = data.z.to_numpy().reshape(len(xs), len(ys)).T[::-1]

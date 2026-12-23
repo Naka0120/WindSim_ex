@@ -5,6 +5,7 @@ positions. Output is not a heatstroke, cold-injury, ice, or comfort assessment.
 """
 from pathlib import Path
 import sys
+import yaml
 
 import numpy as np
 from matplotlib.colors import LinearSegmentedColormap
@@ -64,7 +65,13 @@ def wind_from_image(screenshot, target_shape):
 
 def main():
     mesh = load_mesh(str(ROOT / "data/input_model.stl"))
-    grid = generate_surface_grid(mesh, 2.5, {}, 0.1, fallback_ground_z_m=0)
+    config = yaml.safe_load((ROOT / "config/params.yaml").read_text(encoding="utf-8"))
+    sim = config["simulation"]
+    grid = generate_surface_grid(
+        mesh, sim["mesh_resolution_m"], config.get("grid_bounds", {}),
+        sim["z_offset_m"], sim.get("target_surface", "all"),
+        sim.get("fallback_ground_z_m"),
+    )
     xs, ys = np.unique(grid.x), np.unique(grid.y)
     screenshot = np.asarray(Image.open(WIND_PATH).convert("RGB"))
     wind_image = wind_from_image(screenshot, (len(ys), len(xs)))
